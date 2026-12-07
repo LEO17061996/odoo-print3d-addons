@@ -6,4 +6,8 @@
     'author': 'Leo',
     'license': 'LGPL-3',
     'depends': ['repair'],
+    'data': [
+        'security/security.xml',
+        'security/ir.model.access.csv',
+    ],
 }
