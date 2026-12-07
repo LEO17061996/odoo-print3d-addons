@@ -1,0 +1,249 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* print3d_warranty
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20261203\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-07 12:58+0000\n"
+"PO-Revision-Date: 2026-12-07 12:58+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: print3d_warranty
+#: model:product.template,name:print3d_warranty.product_anycubic_kobra_3
+msgid "Anycubic Kobra 3"
+msgstr ""
+
+#. module: print3d_warranty
+#: model:product.template,name:print3d_warranty.product_bambu_lab_a1
+msgid "Bambu Lab A1"
+msgstr ""
+
+#. module: print3d_warranty
+#: model:ir.model.fields,field_description:print3d_warranty.field_stock_lot__warranty_partner_id
+msgid "Buyer"
+msgstr ""
+
+#. module: print3d_warranty
+#: model:ir.model.fields,field_description:print3d_warranty.field_stock_lot__can_exchange
+msgid "Can Exchange"
+msgstr ""
+
+#. module: print3d_warranty
+#: model_terms:ir.ui.view,arch_db:print3d_warranty.stock_lot_view_form_warranty
+msgid "Can be exchanged for a new unit until"
+msgstr ""
+
+#. module: print3d_warranty
+#: model:ir.ui.menu,name:print3d_warranty.warranty_menu_configuration
+msgid "Configuration"
+msgstr ""
+
+#. module: print3d_warranty
+#: model:product.template,name:print3d_warranty.product_creality_k1c
+msgid "Creality K1C"
+msgstr ""
+
+#. module: print3d_warranty
+#: model:ir.model.fields,field_description:print3d_warranty.field_stock_lot__warranty_days_left
+msgid "Days Left"
+msgstr ""
+
+#. module: print3d_warranty
+#: model:ir.model.fields,field_description:print3d_warranty.field_stock_lot__warranty_start_date
+msgid "Delivered On"
+msgstr ""
+
+#. module: print3d_warranty
+#: model:ir.model.fields,field_description:print3d_warranty.field_print3d_warranty_demo__display_name
+#: model:ir.model.fields,field_description:print3d_warranty.field_product_template__display_name
+#: model:ir.model.fields,field_description:print3d_warranty.field_stock_lot__display_name
+#: model:ir.model.fields,field_description:print3d_warranty.field_stock_move__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: print3d_warranty
+#: model:product.template,name:print3d_warranty.product_elegoo_saturn_4
+msgid "Elegoo Saturn 4"
+msgstr ""
+
+#. module: print3d_warranty
+#: model:ir.model.fields,field_description:print3d_warranty.field_stock_lot__exchange_end_date
+msgid "Exchange Ends"
+msgstr ""
+
+#. module: print3d_warranty
+#: model:ir.model.constraint,message:print3d_warranty.constraint_product_template_exchange_days_not_negative
+#: model:ir.model.constraint,message:print3d_warranty.constraint_stock_lot_exchange_days_not_negative
+msgid "Exchange days cannot be negative."
+msgstr ""
+
+#. module: print3d_warranty
+#: model:ir.model.fields,field_description:print3d_warranty.field_product_product__exchange_days
+#: model:ir.model.fields,field_description:print3d_warranty.field_product_template__exchange_days
+#: model:ir.model.fields,field_description:print3d_warranty.field_stock_lot__exchange_days
+msgid "Exchange for New Within (days)"
+msgstr ""
+
+#. module: print3d_warranty
+#: model:ir.model.fields.selection,name:print3d_warranty.selection__stock_lot__warranty_state__expired
+#: model_terms:ir.ui.view,arch_db:print3d_warranty.stock_lot_view_search_lookup
+msgid "Expired"
+msgstr ""
+
+#. module: print3d_warranty
+#: model:ir.model.fields,field_description:print3d_warranty.field_print3d_warranty_demo__id
+#: model:ir.model.fields,field_description:print3d_warranty.field_product_template__id
+#: model:ir.model.fields,field_description:print3d_warranty.field_stock_lot__id
+#: model:ir.model.fields,field_description:print3d_warranty.field_stock_move__id
+msgid "ID"
+msgstr ""
+
+#. module: print3d_warranty
+#: model:ir.model.fields.selection,name:print3d_warranty.selection__stock_lot__warranty_state__active
+#: model_terms:ir.ui.view,arch_db:print3d_warranty.stock_lot_view_search_lookup
+msgid "In Warranty"
+msgstr ""
+
+#. module: print3d_warranty
+#: model:ir.model,name:print3d_warranty.model_stock_lot
+msgid "Lot/Serial"
+msgstr ""
+
+#. module: print3d_warranty
+#: model:res.groups,name:print3d_warranty.group_warranty_manager
+msgid "Manager"
+msgstr ""
+
+#. module: print3d_warranty
+#: model:ir.model.fields.selection,name:print3d_warranty.selection__stock_lot__warranty_state__none
+msgid "No Warranty"
+msgstr ""
+
+#. module: print3d_warranty
+#: model_terms:ir.actions.act_window,help:print3d_warranty.stock_lot_lookup_action
+msgid "No serial numbers yet"
+msgstr ""
+
+#. module: print3d_warranty
+#: model_terms:ir.actions.act_window,help:print3d_warranty.product_template_warranty_action
+msgid "No storable products yet"
+msgstr ""
+
+#. module: print3d_warranty
+#: model:ir.model.fields.selection,name:print3d_warranty.selection__stock_lot__warranty_state__not_sold
+#: model_terms:ir.ui.view,arch_db:print3d_warranty.stock_lot_view_search_lookup
+msgid "Not Sold"
+msgstr ""
+
+#. module: print3d_warranty
+#. odoo-python
+#: code:addons/print3d_warranty/models/stock_lot.py:0
+msgid ""
+"Only warranty managers can change the warranty details of a serial number."
+msgstr ""
+
+#. module: print3d_warranty
+#: model:ir.model,name:print3d_warranty.model_product_template
+#: model_terms:ir.ui.view,arch_db:print3d_warranty.stock_lot_view_search_lookup
+msgid "Product"
+msgstr ""
+
+#. module: print3d_warranty
+#: model_terms:ir.ui.view,arch_db:print3d_warranty.stock_lot_view_list_lookup
+msgid "Repairs"
+msgstr ""
+
+#. module: print3d_warranty
+#: model:ir.model.fields,field_description:print3d_warranty.field_stock_lot__warranty_sale_order_id
+msgid "Sale Order"
+msgstr ""
+
+#. module: print3d_warranty
+#: model:ir.actions.act_window,name:print3d_warranty.stock_lot_lookup_action
+#: model:ir.ui.menu,name:print3d_warranty.warranty_menu_lookup
+msgid "Serial Lookup"
+msgstr ""
+
+#. module: print3d_warranty
+#: model_terms:ir.ui.view,arch_db:print3d_warranty.stock_lot_view_list_lookup
+#: model_terms:ir.ui.view,arch_db:print3d_warranty.stock_lot_view_search_lookup
+msgid "Serial Number"
+msgstr ""
+
+#. module: print3d_warranty
+#: model_terms:ir.ui.view,arch_db:print3d_warranty.stock_lot_view_list_lookup
+msgid "Serial Numbers"
+msgstr ""
+
+#. module: print3d_warranty
+#: model_terms:ir.actions.act_window,help:print3d_warranty.stock_lot_lookup_action
+msgid ""
+"Serial numbers show up here once a product tracked by serial number is "
+"received."
+msgstr ""
+
+#. module: print3d_warranty
+#: model_terms:ir.actions.act_window,help:print3d_warranty.product_template_warranty_action
+msgid "Set the warranty period of each printer and spare part here."
+msgstr ""
+
+#. module: print3d_warranty
+#: model:res.groups,name:print3d_warranty.group_warranty_user
+msgid "Staff"
+msgstr ""
+
+#. module: print3d_warranty
+#: model:ir.model,name:print3d_warranty.model_stock_move
+msgid "Stock Move"
+msgstr ""
+
+#. module: print3d_warranty
+#: model:ir.model.fields,field_description:print3d_warranty.field_stock_lot__warranty_state
+#: model:ir.ui.menu,name:print3d_warranty.warranty_menu_root
+#: model:res.groups.privilege,name:print3d_warranty.res_groups_privilege_warranty
+#: model_terms:ir.ui.view,arch_db:print3d_warranty.product_template_form_view_warranty
+#: model_terms:ir.ui.view,arch_db:print3d_warranty.stock_lot_view_form_warranty
+msgid "Warranty"
+msgstr ""
+
+#. module: print3d_warranty
+#: model:ir.model.fields,field_description:print3d_warranty.field_product_product__warranty_months
+#: model:ir.model.fields,field_description:print3d_warranty.field_product_template__warranty_months
+#: model:ir.model.fields,field_description:print3d_warranty.field_stock_lot__warranty_months
+msgid "Warranty (months)"
+msgstr ""
+
+#. module: print3d_warranty
+#: model:ir.model.fields,field_description:print3d_warranty.field_stock_lot__warranty_can_edit
+msgid "Warranty Can Edit"
+msgstr ""
+
+#. module: print3d_warranty
+#: model:ir.model.fields,field_description:print3d_warranty.field_stock_lot__warranty_end_date
+msgid "Warranty Ends"
+msgstr ""
+
+#. module: print3d_warranty
+#: model:ir.actions.act_window,name:print3d_warranty.product_template_warranty_action
+#: model:ir.ui.menu,name:print3d_warranty.warranty_menu_products
+#: model_terms:ir.ui.view,arch_db:print3d_warranty.product_template_view_list_warranty
+msgid "Warranty Products"
+msgstr ""
+
+#. module: print3d_warranty
+#: model:ir.model,name:print3d_warranty.model_print3d_warranty_demo
+msgid "Warranty demo data"
+msgstr ""
+
+#. module: print3d_warranty
+#: model:ir.model.constraint,message:print3d_warranty.constraint_product_template_warranty_months_not_negative
+#: model:ir.model.constraint,message:print3d_warranty.constraint_stock_lot_warranty_months_not_negative
+msgid "Warranty months cannot be negative."
+msgstr ""
