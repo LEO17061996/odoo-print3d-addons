@@ -16,15 +16,33 @@ Lấy từ bộ NVIDIA Nemotron-Personas-Vietnam, giấy phép CC BY 4.0.
 
 ## Phường, xã
 
-Lấy từ vietnamese-provinces-database của ThangLeQuoc, bản v5.2.0 (commit `62b1abdfe39625289c37a58ef6678e9db3d37f84`), tệp `json/full_json_generated_data_vn_units.json`. Mỗi khách được gán một phường hoặc xã của đúng tỉnh, chọn cố định theo `source_uuid`, nên không phải nơi ở trong đoạn mô tả. Tên đơn vị trong cột `ward` giữ như bộ này ghi, nên có cả xã.
+Lấy từ vietnamese-provinces-database của ThangLeQuoc, bản v5.2.0 (commit `62b1abdfe39625289c37a58ef6678e9db3d37f84`), tệp `json/full_json_generated_data_vn_units.json`. Bộ Nemotron chỉ ghi tỉnh và khu vực (đô thị hay nông thôn), không ghi phường. Vì vậy mỗi khách được gán một đơn vị của đúng tỉnh: người ở đô thị lấy một phường, người ở nông thôn lấy một xã, chọn cố định theo `source_uuid`. Đơn vị này không phải nơi ở trong đoạn mô tả.
+
+Giấy phép của bộ này:
 
 ```
 MIT License
 
 Copyright (c) 2021 Thang Le Quoc
-```
 
-Toàn văn giấy phép: https://github.com/ThangLeQuoc/vietnamese-provinces-database/blob/62b1abdfe39625289c37a58ef6678e9db3d37f84/LICENSE
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
 
 ## Tỉnh trong Odoo
 
@@ -40,4 +58,4 @@ Ba cột `phone`, `email`, `street` là chuỗi đã che (`09•• ••• �
 python -I -X utf8 tools/demo_data/fetch_customers.py
 ```
 
-Cần Python 3.11 và kết nối mạng, không cần cài thêm gói. Script đọc từng trang 100 dòng của bộ Nemotron qua API xem trước của Hugging Face, bắt đầu từ offset 0, và dừng khi đủ 30 người: 20 ở TP.HCM, 5 ở Đồng Nai, 5 ở Tây Ninh, vùng Đông Nam Bộ, tuổi 18 đến 65. Lần chạy đã ghi tệp này quét offset 0 đến 1600 (17 trang). Chạy lại ra đúng tệp `customers.csv` đang có. Script tự kiểm mỗi tên có nguyên văn trong đoạn mô tả của người đó, và danh sách có cả nam lẫn nữ. File phường tải về được lưu ở thư mục tạm của máy.
+Cần Python 3.11 và kết nối mạng, không cần cài thêm gói. Script đọc từng trang 100 dòng của bộ Nemotron qua API xem trước của Hugging Face, bắt đầu từ offset 0, và dừng khi đủ 30 người: 20 ở TP.HCM, 5 ở Đồng Nai, 5 ở Tây Ninh, vùng Đông Nam Bộ, tuổi 18 đến 65. Lần chạy đã ghi tệp này quét offset 0 đến 1600 (17 trang). Chạy lại ra đúng tệp `customers.csv` đang có. File phường tải về được lưu ở thư mục tạm của máy.

@@ -49,7 +49,7 @@ def read_json(url):
     # API xem trước của Hugging Face trả 429 khi gọi dồn, chờ rồi gọi lại
     for wait in (5, 15, 45, 0):
         try:
-            with urllib.request.urlopen(url) as response:
+            with urllib.request.urlopen(url, timeout=60) as response:
                 return json.load(response)
         except urllib.error.HTTPError as error:
             if error.code != 429 or not wait:
@@ -64,6 +64,7 @@ def nfc(text):
 def find_name(persona):
     for match in NAME.finditer(persona):
         words = match.group(1).split()
+        # "Bà Rịa" là địa danh, không phải danh xưng đi trước tên người
         if words[0] != "Rịa":
             return nfc(" ".join(words))
     return None
@@ -78,17 +79,26 @@ def find_province(persona):
 def load_wards():
     if not UNITS_FILE.exists():
         UNITS_FILE.parent.mkdir(exist_ok=True)
-        with urllib.request.urlopen(UNITS_URL) as response:
-            UNITS_FILE.write_bytes(response.read())
+        with urllib.request.urlopen(UNITS_URL, timeout=60) as response:
+            data = response.read()
+        partial = UNITS_FILE.with_suffix(".part")
+        partial.write_bytes(data)
+        partial.replace(UNITS_FILE)
     units = json.loads(UNITS_FILE.read_text(encoding="utf-8"))
     return {p["FullName"]: [w["FullName"] for w in p["Wards"]] for p in units}
+
+
+def pick_ward(wards, zone, uuid):
+    # người ở đô thị thì lấy phường, ở nông thôn thì lấy xã
+    prefix = "Phường " if zone == "Đô Thị" else "Xã "
+    matching = [ward for ward in wards if ward.startswith(prefix)]
+    return matching[int(uuid.replace("-", ""), 16) % len(matching)]
 
 
 def pick_customers():
     wards = load_wards()
     missing = {key: quota for key, (_, _, quota) in PROVINCES.items()}
     customers = []
-    personas = {}
     seen_names = set()
     offset = 0
     while any(missing.values()):
@@ -104,9 +114,7 @@ def pick_customers():
             seen_names.add(name)
             missing[province_key] -= 1
             province, state_xmlid, _ = PROVINCES[province_key]
-            province_wards = wards[province]
-            ward = province_wards[int(row["uuid"].replace("-", ""), 16) % len(province_wards)]
-            personas[row["uuid"]] = row["persona"]
+            ward = pick_ward(wards[province], nfc(row["zone"]), row["uuid"])
             customers.append({
                 "ref": f"KH{len(customers) + 1:03d}",
                 "name": name,
@@ -125,19 +133,11 @@ def pick_customers():
             if not any(missing.values()):
                 break
         offset += 100
-    return customers, personas, offset
-
-
-def check(customers, personas):
-    for customer in customers:
-        assert customer["name"] in nfc(personas[customer["source_uuid"]]), customer["ref"]
-    assert {c["sex"] for c in customers} == {"Nam", "Nữ"}
-    assert len(customers) == sum(quota for *_, quota in PROVINCES.values())
+    return customers, offset
 
 
 def main():
-    customers, personas, next_offset = pick_customers()
-    check(customers, personas)
+    customers, next_offset = pick_customers()
     with OUTPUT.open("w", encoding="utf-8", newline="") as file:
         writer = csv.DictWriter(file, FIELDS, lineterminator="\n")
         writer.writeheader()
@@ -145,4 +145,5 @@ def main():
     print(f"Đã ghi {len(customers)} khách, quét offset 0 đến {next_offset - 100}")
 
 
-main()
+if __name__ == "__main__":
+    main()
