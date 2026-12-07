@@ -29,7 +29,7 @@ msgstr "Bambu Lab A1"
 #. module: print3d_warranty
 #: model:ir.model.fields,field_description:print3d_warranty.field_stock_lot__warranty_partner_id
 msgid "Buyer"
-msgstr "Khách mua"
+msgstr "Khách hàng"
 
 #. module: print3d_warranty
 #: model:ir.model.fields,field_description:print3d_warranty.field_stock_lot__can_exchange
@@ -120,7 +120,7 @@ msgstr "Lô/sê-ri"
 #. module: print3d_warranty
 #: model:res.groups,name:print3d_warranty.group_warranty_manager
 msgid "Manager"
-msgstr "Quản lý bảo hành"
+msgstr "Quản lý"
 
 #. module: print3d_warranty
 #: model:ir.model.fields.selection,name:print3d_warranty.selection__stock_lot__warranty_state__none
@@ -130,7 +130,7 @@ msgstr "Không bảo hành"
 #. module: print3d_warranty
 #: model_terms:ir.actions.act_window,help:print3d_warranty.stock_lot_lookup_action
 msgid "No serial numbers yet"
-msgstr "Chưa có số serial nào"
+msgstr "Chưa có số sê-ri nào"
 
 #. module: print3d_warranty
 #: model_terms:ir.actions.act_window,help:print3d_warranty.product_template_warranty_action
@@ -148,7 +148,7 @@ msgstr "Chưa bán"
 #: code:addons/print3d_warranty/models/stock_lot.py:0
 msgid ""
 "Only warranty managers can change the warranty details of a serial number."
-msgstr "Chỉ quản lý bảo hành mới sửa được thông tin bảo hành của số serial."
+msgstr "Chỉ quản lý bảo hành mới sửa được thông tin bảo hành của số sê-ri."
 
 #. module: print3d_warranty
 #: model:ir.model,name:print3d_warranty.model_product_template
@@ -164,31 +164,31 @@ msgstr "Số lần sửa"
 #. module: print3d_warranty
 #: model:ir.model.fields,field_description:print3d_warranty.field_stock_lot__warranty_sale_order_id
 msgid "Sale Order"
-msgstr "Đơn bán"
+msgstr "Đơn bán hàng"
 
 #. module: print3d_warranty
 #: model:ir.actions.act_window,name:print3d_warranty.stock_lot_lookup_action
 #: model:ir.ui.menu,name:print3d_warranty.warranty_menu_lookup
 msgid "Serial Lookup"
-msgstr "Tra serial"
+msgstr "Tra số sê-ri"
 
 #. module: print3d_warranty
 #: model_terms:ir.ui.view,arch_db:print3d_warranty.stock_lot_view_list_lookup
 #: model_terms:ir.ui.view,arch_db:print3d_warranty.stock_lot_view_search_lookup
 msgid "Serial Number"
-msgstr "Số serial"
+msgstr "Số sê-ri"
 
 #. module: print3d_warranty
 #: model_terms:ir.ui.view,arch_db:print3d_warranty.stock_lot_view_list_lookup
 msgid "Serial Numbers"
-msgstr "Số serial"
+msgstr "Số sê-ri"
 
 #. module: print3d_warranty
 #: model_terms:ir.actions.act_window,help:print3d_warranty.stock_lot_lookup_action
 msgid ""
 "Serial numbers show up here once a product tracked by serial number is "
 "received."
-msgstr "Số serial hiện ở đây sau khi nhập máy theo dõi bằng serial."
+msgstr "Số sê-ri hiện ở đây sau khi nhập máy theo dõi bằng số sê-ri."
 
 #. module: print3d_warranty
 #: model_terms:ir.actions.act_window,help:print3d_warranty.product_template_warranty_action
@@ -198,7 +198,7 @@ msgstr "Đặt thời hạn bảo hành cho từng máy in và linh kiện ở �
 #. module: print3d_warranty
 #: model:res.groups,name:print3d_warranty.group_warranty_user
 msgid "Staff"
-msgstr "Nhân viên bảo hành"
+msgstr "Nhân viên"
 
 #. module: print3d_warranty
 #: model:ir.model,name:print3d_warranty.model_stock_move

@@ -14,6 +14,9 @@
                     Can be exchanged for a new unit until <field name="exchange_end_date"/>
                 </div>
             </div>
+            <field name="partner_ids" position="attributes">
+                <attribute name="invisible">not partner_ids or not location_id or warranty_partner_id</attribute>
+            </field>
             <group name="inventory_group" position="after">
                 <group string="Warranty" name="warranty_group" invisible="not display_complete">
                     <field name="warranty_state" widget="badge"

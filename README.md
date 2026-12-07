@@ -6,7 +6,7 @@ Các module Odoo 19 Community cho cửa hàng bán và bảo hành máy in 3D. M
 
 | Thư mục | Việc làm |
 | --- | --- |
-| `print3d_warranty` | Hạn bảo hành theo số serial, phiếu tiếp nhận và sửa máy. Đang dựng khung. |
+| `print3d_warranty` | Hạn bảo hành theo số sê-ri, tra số sê-ri. Phiếu tiếp nhận và sửa máy đang làm. |
 
 ## Chạy bằng Docker
 

@@ -21,8 +21,8 @@
             <list string="Warranty Products" editable="bottom" create="0">
                 <field name="name" readonly="1"/>
                 <field name="tracking" readonly="1"/>
-                <field name="warranty_months"/>
-                <field name="exchange_days" readonly="tracking != 'serial'"/>
+                <field name="warranty_months" width="140"/>
+                <field name="exchange_days" readonly="tracking != 'serial'" width="180"/>
             </list>
         </field>
     </record>

@@ -10,7 +10,6 @@ class StockMove(models.Model):
         return moves
 
     def _set_warranty_on_delivery(self):
-        # ngày tính theo múi giờ người đang validate, trước khi chuyển sang sudo
         today = fields.Date.context_today(self)
         for move in self.filtered(lambda m: m.location_dest_id.usage == 'customer'):
             lots = move.move_line_ids.lot_id.filtered(lambda lot: not lot.warranty_start_date)

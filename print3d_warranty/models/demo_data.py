@@ -1,6 +1,7 @@
 from datetime import timedelta
 
 from odoo import Command, api, fields, models
+from odoo.exceptions import UserError
 
 # sản phẩm, mã trong số serial, các máy đã bán (khách, số ngày trước), số máy chưa bán
 DEMO_PLAN = [
@@ -18,7 +19,7 @@ class WarrantyDemo(models.AbstractModel):
     @api.model
     def _load(self):
         warehouse = self.env['stock.warehouse'].search([('company_id', '=', self.env.company.id)], limit=1)
-        today = fields.Date.context_today(self)
+        today = fields.Date.context_today(self.with_context(tz='Asia/Ho_Chi_Minh'))
         for xmlid, code, sales, unsold_count in DEMO_PLAN:
             product = self.env.ref(f'print3d_warranty.{xmlid}').product_variant_id
             lots = self.env['stock.lot'].create([{
@@ -54,4 +55,7 @@ class WarrantyDemo(models.AbstractModel):
             'picking_id': picking.id,
         })]})
         picking.move_ids.picked = True
+        # khách mẫu có số điện thoại nên stock_sms mở hộp hỏi gửi SMS thay vì validate luôn
         picking.with_context(skip_sms=True).button_validate()
+        if picking.state != 'done':
+            raise UserError(f'Demo delivery {picking.name} was not validated.')
