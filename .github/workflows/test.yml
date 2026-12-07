@@ -1,0 +1,26 @@
+name: test
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  odoo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Chạy test các module
+        run: |
+          modules=$(for m in */__manifest__.py; do dirname "$m"; done | paste -sd,)
+          tags=$(echo "$modules" | sed 's/\(^\|,\)/\1\//g')
+          docker compose up -d db
+          set +e
+          docker compose run --rm odoo odoo -d test -i "$modules" \
+            --test-enable --test-tags "$tags" --stop-after-init \
+            --workers 0 2>&1 | tee odoo.log
+          code=${PIPESTATUS[0]}
+          set -e
+          docker compose down -v
+          if [ "$code" -ne 0 ]; then echo "Odoo thoát với mã $code"; exit 1; fi
+          if grep -E ' (ERROR|CRITICAL) |^FAIL:' odoo.log; then exit 1; fi
