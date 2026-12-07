@@ -1,0 +1,332 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="KH001" model="res.partner">
+        <field name="name">Nguyễn Đức Thành</field>
+        <field name="function">Công nhân giày da</field>
+        <field name="street">•••</field>
+        <field name="street2">Phường An Phú Đông</field>
+        <field name="state_id" ref="base.state_vn_VN-SG"/>
+        <field name="country_id" ref="base.vn"/>
+        <field name="phone">09•• ••• •••</field>
+        <field name="email">•••@•••</field>
+    </record>
+
+    <record id="KH002" model="res.partner">
+        <field name="name">Phạm Văn Dũng</field>
+        <field name="function">Shipper giao hàng</field>
+        <field name="street">•••</field>
+        <field name="street2">Phường Tân Hải</field>
+        <field name="state_id" ref="base.state_vn_VN-SG"/>
+        <field name="country_id" ref="base.vn"/>
+        <field name="phone">09•• ••• •••</field>
+        <field name="email">•••@•••</field>
+    </record>
+
+    <record id="KH003" model="res.partner">
+        <field name="name">Nguyễn Văn Bảo</field>
+        <field name="function">Tư vấn tự do</field>
+        <field name="street">•••</field>
+        <field name="street2">Phường Chánh Hiệp</field>
+        <field name="state_id" ref="base.state_vn_VN-SG"/>
+        <field name="country_id" ref="base.vn"/>
+        <field name="phone">09•• ••• •••</field>
+        <field name="email">•••@•••</field>
+    </record>
+
+    <record id="KH004" model="res.partner">
+        <field name="name">Nguyễn Văn Long</field>
+        <field name="function">Cán bộ đoàn thể</field>
+        <field name="street">•••</field>
+        <field name="street2">Phường Long Bình</field>
+        <field name="state_id" ref="base.state_vn_VN-39"/>
+        <field name="country_id" ref="base.vn"/>
+        <field name="phone">09•• ••• •••</field>
+        <field name="email">•••@•••</field>
+    </record>
+
+    <record id="KH005" model="res.partner">
+        <field name="name">Nguyễn Trang</field>
+        <field name="function">Nhân viên khách sạn</field>
+        <field name="street">•••</field>
+        <field name="street2">Phường Tăng Nhơn Phú</field>
+        <field name="state_id" ref="base.state_vn_VN-SG"/>
+        <field name="country_id" ref="base.vn"/>
+        <field name="phone">09•• ••• •••</field>
+        <field name="email">•••@•••</field>
+    </record>
+
+    <record id="KH006" model="res.partner">
+        <field name="name">Vũ Thị Thúy</field>
+        <field name="function">Đang tìm việc làm</field>
+        <field name="street">•••</field>
+        <field name="street2">Xã Mộc Hoá</field>
+        <field name="state_id" ref="base.state_vn_VN-37"/>
+        <field name="country_id" ref="base.vn"/>
+        <field name="phone">09•• ••• •••</field>
+        <field name="email">•••@•••</field>
+    </record>
+
+    <record id="KH007" model="res.partner">
+        <field name="name">Trương Hoàng Hiếu</field>
+        <field name="function">Lập trình viên</field>
+        <field name="street">•••</field>
+        <field name="street2">Phường Bình Phú</field>
+        <field name="state_id" ref="base.state_vn_VN-SG"/>
+        <field name="country_id" ref="base.vn"/>
+        <field name="phone">09•• ••• •••</field>
+        <field name="email">•••@•••</field>
+    </record>
+
+    <record id="KH008" model="res.partner">
+        <field name="name">Võ Văn Thành</field>
+        <field name="function">Livestreamer</field>
+        <field name="street">•••</field>
+        <field name="street2">Phường Thuận Giao</field>
+        <field name="state_id" ref="base.state_vn_VN-SG"/>
+        <field name="country_id" ref="base.vn"/>
+        <field name="phone">09•• ••• •••</field>
+        <field name="email">•••@•••</field>
+    </record>
+
+    <record id="KH009" model="res.partner">
+        <field name="name">Nguyễn Văn Phúc</field>
+        <field name="function">Kế toán viên</field>
+        <field name="street">•••</field>
+        <field name="street2">Phường Thông Tây Hội</field>
+        <field name="state_id" ref="base.state_vn_VN-SG"/>
+        <field name="country_id" ref="base.vn"/>
+        <field name="phone">09•• ••• •••</field>
+        <field name="email">•••@•••</field>
+    </record>
+
+    <record id="KH010" model="res.partner">
+        <field name="name">Trương Thành Sơn</field>
+        <field name="function">Lao động thời vụ</field>
+        <field name="street">•••</field>
+        <field name="street2">Xã Nhà Bè</field>
+        <field name="state_id" ref="base.state_vn_VN-SG"/>
+        <field name="country_id" ref="base.vn"/>
+        <field name="phone">09•• ••• •••</field>
+        <field name="email">•••@•••</field>
+    </record>
+
+    <record id="KH011" model="res.partner">
+        <field name="name">Nguyễn Thanh Hà</field>
+        <field name="function">Lao động phổ thông</field>
+        <field name="street">•••</field>
+        <field name="street2">Phường Bình Trưng</field>
+        <field name="state_id" ref="base.state_vn_VN-SG"/>
+        <field name="country_id" ref="base.vn"/>
+        <field name="phone">09•• ••• •••</field>
+        <field name="email">•••@•••</field>
+    </record>
+
+    <record id="KH012" model="res.partner">
+        <field name="name">Nguyễn Văn Khánh</field>
+        <field name="function">Lái xe ôm</field>
+        <field name="street">•••</field>
+        <field name="street2">Xã Nghĩa Thành</field>
+        <field name="state_id" ref="base.state_vn_VN-SG"/>
+        <field name="country_id" ref="base.vn"/>
+        <field name="phone">09•• ••• •••</field>
+        <field name="email">•••@•••</field>
+    </record>
+
+    <record id="KH013" model="res.partner">
+        <field name="name">Đinh Trâm</field>
+        <field name="function">Đầu bếp</field>
+        <field name="street">•••</field>
+        <field name="street2">Xã Bình Giã</field>
+        <field name="state_id" ref="base.state_vn_VN-SG"/>
+        <field name="country_id" ref="base.vn"/>
+        <field name="phone">09•• ••• •••</field>
+        <field name="email">•••@•••</field>
+    </record>
+
+    <record id="KH014" model="res.partner">
+        <field name="name">Nguyễn Công Đức</field>
+        <field name="function">Thiết kế tự do</field>
+        <field name="street">•••</field>
+        <field name="street2">Phường Bình Phú</field>
+        <field name="state_id" ref="base.state_vn_VN-SG"/>
+        <field name="country_id" ref="base.vn"/>
+        <field name="phone">09•• ••• •••</field>
+        <field name="email">•••@•••</field>
+    </record>
+
+    <record id="KH015" model="res.partner">
+        <field name="name">Phan Văn Minh</field>
+        <field name="function">Công nhân chế biến thực phẩm</field>
+        <field name="street">•••</field>
+        <field name="street2">Phường Tân Bình</field>
+        <field name="state_id" ref="base.state_vn_VN-SG"/>
+        <field name="country_id" ref="base.vn"/>
+        <field name="phone">09•• ••• •••</field>
+        <field name="email">•••@•••</field>
+    </record>
+
+    <record id="KH016" model="res.partner">
+        <field name="name">Nguyễn Văn Hoàng</field>
+        <field name="function">Nhân viên kinh doanh</field>
+        <field name="street">•••</field>
+        <field name="street2">Phường Thông Tây Hội</field>
+        <field name="state_id" ref="base.state_vn_VN-SG"/>
+        <field name="country_id" ref="base.vn"/>
+        <field name="phone">09•• ••• •••</field>
+        <field name="email">•••@•••</field>
+    </record>
+
+    <record id="KH017" model="res.partner">
+        <field name="name">Nguyễn Văn Kiên</field>
+        <field name="function">Thợ xây</field>
+        <field name="street">•••</field>
+        <field name="street2">Phường Tây Thạnh</field>
+        <field name="state_id" ref="base.state_vn_VN-SG"/>
+        <field name="country_id" ref="base.vn"/>
+        <field name="phone">09•• ••• •••</field>
+        <field name="email">•••@•••</field>
+    </record>
+
+    <record id="KH018" model="res.partner">
+        <field name="name">Võ Thị Trinh</field>
+        <field name="function">Nhân viên hợp tác xã</field>
+        <field name="street">•••</field>
+        <field name="street2">Phường Tân Sơn Nhì</field>
+        <field name="state_id" ref="base.state_vn_VN-SG"/>
+        <field name="country_id" ref="base.vn"/>
+        <field name="phone">09•• ••• •••</field>
+        <field name="email">•••@•••</field>
+    </record>
+
+    <record id="KH019" model="res.partner">
+        <field name="name">Mai Xuân Hiếu</field>
+        <field name="function">Lao động thời vụ</field>
+        <field name="street">•••</field>
+        <field name="street2">Phường Phú Lợi</field>
+        <field name="state_id" ref="base.state_vn_VN-SG"/>
+        <field name="country_id" ref="base.vn"/>
+        <field name="phone">09•• ••• •••</field>
+        <field name="email">•••@•••</field>
+    </record>
+
+    <record id="KH020" model="res.partner">
+        <field name="name">Vương Thị Giang</field>
+        <field name="function">Chủ cửa hàng tạp hóa</field>
+        <field name="street">•••</field>
+        <field name="street2">Phường Nhơn Trạch</field>
+        <field name="state_id" ref="base.state_vn_VN-39"/>
+        <field name="country_id" ref="base.vn"/>
+        <field name="phone">09•• ••• •••</field>
+        <field name="email">•••@•••</field>
+    </record>
+
+    <record id="KH021" model="res.partner">
+        <field name="name">Tô Thị Hiền</field>
+        <field name="function">Nhân viên spa - làm đẹp</field>
+        <field name="street">•••</field>
+        <field name="street2">Xã Phú Lý</field>
+        <field name="state_id" ref="base.state_vn_VN-39"/>
+        <field name="country_id" ref="base.vn"/>
+        <field name="phone">09•• ••• •••</field>
+        <field name="email">•••@•••</field>
+    </record>
+
+    <record id="KH022" model="res.partner">
+        <field name="name">Nguyễn Thịnh</field>
+        <field name="function">Shipper giao hàng</field>
+        <field name="street">•••</field>
+        <field name="street2">Xã Phú Lý</field>
+        <field name="state_id" ref="base.state_vn_VN-39"/>
+        <field name="country_id" ref="base.vn"/>
+        <field name="phone">09•• ••• •••</field>
+        <field name="email">•••@•••</field>
+    </record>
+
+    <record id="KH023" model="res.partner">
+        <field name="name">Phạm Văn Quân</field>
+        <field name="function">Kỹ sư điện</field>
+        <field name="street">•••</field>
+        <field name="street2">Phường Bình Quới</field>
+        <field name="state_id" ref="base.state_vn_VN-SG"/>
+        <field name="country_id" ref="base.vn"/>
+        <field name="phone">09•• ••• •••</field>
+        <field name="email">•••@•••</field>
+    </record>
+
+    <record id="KH024" model="res.partner">
+        <field name="name">Nguyễn Thị Lan</field>
+        <field name="function">Pha chế / barista</field>
+        <field name="street">•••</field>
+        <field name="street2">Xã Bắc Tân Uyên</field>
+        <field name="state_id" ref="base.state_vn_VN-SG"/>
+        <field name="country_id" ref="base.vn"/>
+        <field name="phone">09•• ••• •••</field>
+        <field name="email">•••@•••</field>
+    </record>
+
+    <record id="KH025" model="res.partner">
+        <field name="name">Phạm Văn Bảo</field>
+        <field name="function">Đầu bếp</field>
+        <field name="street">•••</field>
+        <field name="street2">Phường Long Thành</field>
+        <field name="state_id" ref="base.state_vn_VN-39"/>
+        <field name="country_id" ref="base.vn"/>
+        <field name="phone">09•• ••• •••</field>
+        <field name="email">•••@•••</field>
+    </record>
+
+    <record id="KH026" model="res.partner">
+        <field name="name">Nguyễn Huy</field>
+        <field name="function">Lập trình viên</field>
+        <field name="street">•••</field>
+        <field name="street2">Phường Tân Uyên</field>
+        <field name="state_id" ref="base.state_vn_VN-SG"/>
+        <field name="country_id" ref="base.vn"/>
+        <field name="phone">09•• ••• •••</field>
+        <field name="email">•••@•••</field>
+    </record>
+
+    <record id="KH027" model="res.partner">
+        <field name="name">Bùi Tùng</field>
+        <field name="function">Cán bộ xã</field>
+        <field name="street">•••</field>
+        <field name="street2">Phường Tân An</field>
+        <field name="state_id" ref="base.state_vn_VN-37"/>
+        <field name="country_id" ref="base.vn"/>
+        <field name="phone">09•• ••• •••</field>
+        <field name="email">•••@•••</field>
+    </record>
+
+    <record id="KH028" model="res.partner">
+        <field name="name">Trần Văn Khánh</field>
+        <field name="function">Công nhân dệt sợi</field>
+        <field name="street">•••</field>
+        <field name="street2">Xã Cần Đước</field>
+        <field name="state_id" ref="base.state_vn_VN-37"/>
+        <field name="country_id" ref="base.vn"/>
+        <field name="phone">09•• ••• •••</field>
+        <field name="email">•••@•••</field>
+    </record>
+
+    <record id="KH029" model="res.partner">
+        <field name="name">Nguyễn Thành Minh</field>
+        <field name="function">Đại lý phân phối</field>
+        <field name="street">•••</field>
+        <field name="street2">Phường Tân Ninh</field>
+        <field name="state_id" ref="base.state_vn_VN-37"/>
+        <field name="country_id" ref="base.vn"/>
+        <field name="phone">09•• ••• •••</field>
+        <field name="email">•••@•••</field>
+    </record>
+
+    <record id="KH030" model="res.partner">
+        <field name="name">Nguyễn Khánh Quý</field>
+        <field name="function">Nội trợ toàn thời gian</field>
+        <field name="street">•••</field>
+        <field name="street2">Xã Vĩnh Châu</field>
+        <field name="state_id" ref="base.state_vn_VN-37"/>
+        <field name="country_id" ref="base.vn"/>
+        <field name="phone">09•• ••• •••</field>
+        <field name="email">•••@•••</field>
+    </record>
+</odoo>

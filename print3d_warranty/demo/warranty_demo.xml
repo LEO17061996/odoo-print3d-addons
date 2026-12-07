@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <function model="print3d.warranty.demo" name="_load"/>
+</odoo>

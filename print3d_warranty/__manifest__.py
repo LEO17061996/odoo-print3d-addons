@@ -13,5 +13,10 @@
         'views/product_template_views.xml',
         'views/menus.xml',
     ],
+    'demo': [
+        'demo/res_partner_demo.xml',
+        'demo/product_demo.xml',
+        'demo/warranty_demo.xml',
+    ],
     'application': True,
 }

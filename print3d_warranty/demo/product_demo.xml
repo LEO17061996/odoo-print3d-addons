@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="product_anycubic_kobra_3" model="product.template">
+        <field name="name">Anycubic Kobra 3</field>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="True"/>
+        <field name="tracking">serial</field>
+        <field name="list_price">299</field>
+        <field name="warranty_months">12</field>
+        <field name="exchange_days">1</field>
+    </record>
+
+    <record id="product_elegoo_saturn_4" model="product.template">
+        <field name="name">Elegoo Saturn 4</field>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="True"/>
+        <field name="tracking">serial</field>
+        <field name="list_price">249</field>
+        <field name="warranty_months">12</field>
+        <field name="exchange_days">1</field>
+    </record>
+
+    <record id="product_creality_k1c" model="product.template">
+        <field name="name">Creality K1C</field>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="True"/>
+        <field name="tracking">serial</field>
+        <field name="list_price">499</field>
+        <field name="warranty_months">12</field>
+        <field name="exchange_days">1</field>
+    </record>
+
+    <record id="product_bambu_lab_a1" model="product.template">
+        <field name="name">Bambu Lab A1</field>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="True"/>
+        <field name="tracking">serial</field>
+        <field name="list_price">399</field>
+        <field name="warranty_months">12</field>
+        <field name="exchange_days">1</field>
+    </record>
+</odoo>
