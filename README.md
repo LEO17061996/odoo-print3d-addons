@@ -23,3 +23,7 @@ docker compose run --rm odoo odoo -d test -i print3d_warranty --test-enable --te
 ```
 
 Giấy phép LGPL-3, xem tệp `LICENSE`.
+
+## Dữ liệu mẫu
+
+Khách mẫu nằm ở `tools/demo_data/customers.csv`. Họ tên, giới, tuổi, nghề và tỉnh lấy từ bộ Nemotron-Personas-Vietnam của NVIDIA (CC BY 4.0, https://huggingface.co/datasets/nvidia/Nemotron-Personas-Vietnam). Số điện thoại, email và số nhà đã được che. Nguồn đầy đủ, giấy phép và cách chạy lại script ở `tools/demo_data/NGUON.md`.

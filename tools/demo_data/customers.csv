@@ -1,0 +1,31 @@
+ref,name,sex,age,occupation,street,ward,province,state_xmlid,phone,email,source_uuid,source_offset
+KH001,Nguyễn Đức Thành,Nam,41,Công nhân giày da,•••,Phường Phú Thọ,Thành phố Hồ Chí Minh,base.state_vn_VN-SG,09•• ••• •••,•••@•••,49e92d9b-be2e-5578-8c13-ce2cf7477427,0
+KH002,Phạm Văn Dũng,Nam,61,Shipper giao hàng,•••,Phường Phú Lâm,Thành phố Hồ Chí Minh,base.state_vn_VN-SG,09•• ••• •••,•••@•••,eab751c9-b46e-587a-adea-70a229f5f188,0
+KH003,Nguyễn Văn Bảo,Nam,49,Tư vấn tự do,•••,Xã Châu Đức,Thành phố Hồ Chí Minh,base.state_vn_VN-SG,09•• ••• •••,•••@•••,02062771-8c6f-514e-b848-443f58addacf,0
+KH004,Nguyễn Văn Long,Nam,46,Cán bộ đoàn thể,•••,Xã Đak Lua,Thành phố Đồng Nai,base.state_vn_VN-39,09•• ••• •••,•••@•••,ec93e81c-8e72-57bb-8807-780cd09de7a3,0
+KH005,Nguyễn Trang,Nữ,40,Nhân viên khách sạn,•••,Phường Tân Thuận,Thành phố Hồ Chí Minh,base.state_vn_VN-SG,09•• ••• •••,•••@•••,5db1a31a-5a17-5387-a664-a66b5efc3cad,0
+KH006,Vũ Thị Thúy,Nữ,33,Đang tìm việc làm,•••,Xã Hưng Điền,Tỉnh Tây Ninh,base.state_vn_VN-37,09•• ••• •••,•••@•••,b490d1cd-26db-5021-ba50-a918d255e108,100
+KH007,Trương Hoàng Hiếu,Nam,34,Lập trình viên,•••,Phường Phú Thọ Hoà,Thành phố Hồ Chí Minh,base.state_vn_VN-SG,09•• ••• •••,•••@•••,459edd14-8edc-544b-9ddb-6e39eed9ed57,100
+KH008,Võ Văn Thành,Nam,39,Livestreamer,•••,Xã Xuân Sơn,Thành phố Hồ Chí Minh,base.state_vn_VN-SG,09•• ••• •••,•••@•••,78210dd1-83f9-5c14-84ed-bfa3734ba81d,200
+KH009,Nguyễn Văn Phúc,Nam,49,Kế toán viên,•••,Xã Bà Điểm,Thành phố Hồ Chí Minh,base.state_vn_VN-SG,09•• ••• •••,•••@•••,a6634733-121f-5855-8261-8a14eb18b432,200
+KH010,Trương Thành Sơn,Nam,57,Lao động thời vụ,•••,Phường Chánh Phú Hoà,Thành phố Hồ Chí Minh,base.state_vn_VN-SG,09•• ••• •••,•••@•••,a5307ad3-556b-57fc-8bf8-337a3bd33cac,200
+KH011,Nguyễn Thanh Hà,Nữ,63,Lao động phổ thông,•••,Phường Cầu Ông Lãnh,Thành phố Hồ Chí Minh,base.state_vn_VN-SG,09•• ••• •••,•••@•••,1490d840-ac40-570e-bf9f-f2f40e4c9ee5,200
+KH012,Nguyễn Văn Khánh,Nam,46,Lái xe ôm,•••,Phường An Nhơn,Thành phố Hồ Chí Minh,base.state_vn_VN-SG,09•• ••• •••,•••@•••,0a8ceb85-edec-5201-83df-96756df0eaa4,200
+KH013,Đinh Trâm,Nữ,58,Đầu bếp,•••,Xã Bình Hưng,Thành phố Hồ Chí Minh,base.state_vn_VN-SG,09•• ••• •••,•••@•••,10fc89a3-f961-585f-aec8-6b1156f8b727,200
+KH014,Nguyễn Công Đức,Nam,63,Thiết kế tự do,•••,Phường Tân Sơn,Thành phố Hồ Chí Minh,base.state_vn_VN-SG,09•• ••• •••,•••@•••,c4d34e4a-612a-5c13-901e-a13396d67d84,300
+KH015,Phan Văn Minh,Nam,51,Công nhân chế biến thực phẩm,•••,Xã Đất Đỏ,Thành phố Hồ Chí Minh,base.state_vn_VN-SG,09•• ••• •••,•••@•••,e8222056-60bd-5b03-8a6d-71b6434fac0a,300
+KH016,Nguyễn Văn Hoàng,Nam,57,Nhân viên kinh doanh,•••,Phường Thủ Đức,Thành phố Hồ Chí Minh,base.state_vn_VN-SG,09•• ••• •••,•••@•••,6ebeda07-77b7-594a-aa76-d325739a95f6,300
+KH017,Nguyễn Văn Kiên,Nam,41,Thợ xây,•••,Xã Xuân Thới Sơn,Thành phố Hồ Chí Minh,base.state_vn_VN-SG,09•• ••• •••,•••@•••,69787f01-b2ba-5d0d-9189-11feab0e9a61,400
+KH018,Võ Thị Trinh,Nữ,48,Nhân viên hợp tác xã,•••,Phường Thới Hoà,Thành phố Hồ Chí Minh,base.state_vn_VN-SG,09•• ••• •••,•••@•••,d0eb2fa3-f20c-5690-b873-d37952afa59f,400
+KH019,Mai Xuân Hiếu,Nam,50,Lao động thời vụ,•••,Xã Thái Mỹ,Thành phố Hồ Chí Minh,base.state_vn_VN-SG,09•• ••• •••,•••@•••,0660e1b0-60e7-5c9b-8e65-faf5f5766a53,400
+KH020,Vương Thị Giang,Nữ,31,Chủ cửa hàng tạp hóa,•••,Phường Tam Phước,Thành phố Đồng Nai,base.state_vn_VN-39,09•• ••• •••,•••@•••,0ec2bf88-5c86-5058-be45-e06f410340bd,400
+KH021,Tô Thị Hiền,Nữ,54,Nhân viên spa - làm đẹp,•••,Phường Hàng Gòn,Thành phố Đồng Nai,base.state_vn_VN-39,09•• ••• •••,•••@•••,6fd4b1d2-7a6a-5d9e-adaf-5314f3dad60f,400
+KH022,Nguyễn Thịnh,Nam,39,Shipper giao hàng,•••,Xã Tân Tiến,Thành phố Đồng Nai,base.state_vn_VN-39,09•• ••• •••,•••@•••,175a0106-47ff-50aa-9da4-5e683560a82b,400
+KH023,Phạm Văn Quân,Nam,45,Kỹ sư điện,•••,Phường An Hội Tây,Thành phố Hồ Chí Minh,base.state_vn_VN-SG,09•• ••• •••,•••@•••,dea98aca-05cf-5734-a0a5-aa2c803da4ce,400
+KH024,Nguyễn Thị Lan,Nữ,57,Pha chế / barista,•••,Phường Thạnh Mỹ Tây,Thành phố Hồ Chí Minh,base.state_vn_VN-SG,09•• ••• •••,•••@•••,ffa7876b-23a8-5bb6-ae89-0b3a2d9db45e,400
+KH025,Phạm Văn Bảo,Nam,52,Đầu bếp,•••,Phường Trảng Bom,Thành phố Đồng Nai,base.state_vn_VN-39,09•• ••• •••,•••@•••,e7a8ca4e-0453-56a6-9dd7-7b80fd018b8d,400
+KH026,Nguyễn Huy,Nam,56,Lập trình viên,•••,Phường Hoà Lợi,Thành phố Hồ Chí Minh,base.state_vn_VN-SG,09•• ••• •••,•••@•••,19e9404f-2f59-5743-9e17-fc4db88b4f60,500
+KH027,Bùi Tùng,Nam,46,Cán bộ xã,•••,Xã Đức Hoà,Tỉnh Tây Ninh,base.state_vn_VN-37,09•• ••• •••,•••@•••,0e456bf8-306c-5bbd-ac1b-a8e6b8fd201f,700
+KH028,Trần Văn Khánh,Nam,45,Công nhân dệt sợi,•••,Xã Thạnh Đức,Tỉnh Tây Ninh,base.state_vn_VN-37,09•• ••• •••,•••@•••,84c37410-937a-5886-ab83-83c94af70379,800
+KH029,Nguyễn Thành Minh,Nam,44,Đại lý phân phối,•••,Xã Vĩnh Châu,Tỉnh Tây Ninh,base.state_vn_VN-37,09•• ••• •••,•••@•••,7cac7536-92d8-5758-b031-8a67cb47b92a,900
+KH030,Nguyễn Khánh Quý,Nữ,26,Nội trợ toàn thời gian,•••,Phường Tân An,Tỉnh Tây Ninh,base.state_vn_VN-37,09•• ••• •••,•••@•••,9e1020ee-361b-5e10-b38c-809b66a8f165,1600
