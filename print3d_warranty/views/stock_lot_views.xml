@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="stock_lot_view_form_warranty" model="ir.ui.view">
+        <field name="name">stock.lot.form.warranty</field>
+        <field name="model">stock.lot</field>
+        <field name="inherit_id" ref="stock.view_production_lot_form"/>
+        <field name="arch" type="xml">
+            <div name="button_box" position="before">
+                <field name="can_exchange" invisible="1"/>
+                <field name="warranty_can_edit" invisible="1"/>
+            </div>
+            <div class="oe_title" position="after">
+                <div class="alert alert-info" role="alert" invisible="not can_exchange">
+                    Can be exchanged for a new unit until <field name="exchange_end_date"/>
+                </div>
+            </div>
+            <group name="inventory_group" position="after">
+                <group string="Warranty" name="warranty_group" invisible="not display_complete">
+                    <field name="warranty_state" widget="badge"
+                           decoration-success="warranty_state == 'active'"
+                           decoration-danger="warranty_state == 'expired'"
+                           decoration-warning="warranty_state == 'none'"
+                           decoration-muted="warranty_state == 'not_sold'"/>
+                    <field name="warranty_partner_id" readonly="not warranty_can_edit"/>
+                    <field name="warranty_sale_order_id" readonly="not warranty_can_edit"/>
+                    <field name="warranty_start_date" readonly="not warranty_can_edit"/>
+                    <field name="warranty_months" readonly="not warranty_can_edit"/>
+                    <field name="warranty_end_date"/>
+                    <field name="warranty_days_left" invisible="warranty_state != 'active'"/>
+                    <field name="exchange_days" readonly="not warranty_can_edit"/>
+                    <field name="exchange_end_date"/>
+                </group>
+            </group>
+        </field>
+    </record>
+
+    <record id="stock_lot_view_list_lookup" model="ir.ui.view">
+        <field name="name">stock.lot.list.lookup</field>
+        <field name="model">stock.lot</field>
+        <field name="arch" type="xml">
+            <list string="Serial Numbers">
+                <field name="name" string="Serial Number" decoration-bf="1"/>
+                <field name="product_id"/>
+                <field name="warranty_partner_id"/>
+                <field name="warranty_start_date"/>
+                <field name="warranty_end_date"/>
+                <field name="warranty_days_left" invisible="warranty_state != 'active'"/>
+                <field name="warranty_state" widget="badge"
+                       decoration-success="warranty_state == 'active'"
+                       decoration-danger="warranty_state == 'expired'"
+                       decoration-warning="warranty_state == 'none'"
+                       decoration-muted="warranty_state == 'not_sold'"/>
+                <field name="repaired_count" string="Repairs"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="stock_lot_view_search_lookup" model="ir.ui.view">
+        <field name="name">stock.lot.search.lookup</field>
+        <field name="model">stock.lot</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" string="Serial Number"/>
+                <field name="product_id"/>
+                <field name="warranty_partner_id"/>
+                <filter name="in_warranty" string="In Warranty" domain="[('warranty_state', '=', 'active')]"/>
+                <filter name="expired" string="Expired" domain="[('warranty_state', '=', 'expired')]"/>
+                <filter name="not_sold" string="Not Sold" domain="[('warranty_state', '=', 'not_sold')]"/>
+                <group>
+                    <filter name="group_product" string="Product" context="{'group_by': 'product_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="stock_lot_lookup_action" model="ir.actions.act_window">
+        <field name="name">Serial Lookup</field>
+        <field name="res_model">stock.lot</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="stock_lot_view_list_lookup"/>
+        <field name="search_view_id" ref="stock_lot_view_search_lookup"/>
+        <field name="domain">[('product_id.tracking', '=', 'serial')]</field>
+        <field name="context">{'display_complete': True}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No serial numbers yet
+            </p>
+            <p>
+                Serial numbers show up here once a product tracked by serial number is received.
+            </p>
+        </field>
+    </record>
+</odoo>

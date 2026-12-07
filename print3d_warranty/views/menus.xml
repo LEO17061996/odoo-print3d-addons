@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="warranty_menu_root" name="Warranty"
+              web_icon="print3d_warranty,static/description/icon.png"
+              groups="group_warranty_user" sequence="45"/>
+
+    <menuitem id="warranty_menu_lookup" name="Serial Lookup" parent="warranty_menu_root"
+              action="stock_lot_lookup_action" sequence="10"/>
+
+    <menuitem id="warranty_menu_configuration" name="Configuration" parent="warranty_menu_root"
+              groups="group_warranty_manager" sequence="20"/>
+
+    <menuitem id="warranty_menu_products" name="Warranty Products" parent="warranty_menu_configuration"
+              action="product_template_warranty_action" sequence="10"/>
+</odoo>

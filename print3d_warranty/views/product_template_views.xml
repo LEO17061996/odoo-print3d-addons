@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="product_template_form_view_warranty" model="ir.ui.view">
+        <field name="name">product.template.form.warranty</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="stock.view_template_property_form"/>
+        <field name="arch" type="xml">
+            <group name="traceability" position="after">
+                <group string="Warranty" name="warranty">
+                    <field name="warranty_months"/>
+                    <field name="exchange_days" invisible="tracking != 'serial'"/>
+                </group>
+            </group>
+        </field>
+    </record>
+
+    <record id="product_template_view_list_warranty" model="ir.ui.view">
+        <field name="name">product.template.list.warranty</field>
+        <field name="model">product.template</field>
+        <field name="arch" type="xml">
+            <list string="Warranty Products" editable="bottom" create="0">
+                <field name="name" readonly="1"/>
+                <field name="tracking" readonly="1"/>
+                <field name="warranty_months"/>
+                <field name="exchange_days" readonly="tracking != 'serial'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="product_template_warranty_action" model="ir.actions.act_window">
+        <field name="name">Warranty Products</field>
+        <field name="res_model">product.template</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="product_template_view_list_warranty"/>
+        <field name="domain">[('is_storable', '=', True)]</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No storable products yet
+            </p>
+            <p>
+                Set the warranty period of each printer and spare part here.
+            </p>
+        </field>
+    </record>
+</odoo>
