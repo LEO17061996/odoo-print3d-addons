@@ -180,6 +180,12 @@ msgstr "Kiểm lại số trên tem máy, hoặc máy chưa được nhập kho 
 #. module: print3d_warranty
 #. odoo-python
 #: code:addons/print3d_warranty/models/repair_order.py:0
+msgid "Choose a fault type before finishing the repair."
+msgstr "Chọn nhóm lỗi trước khi kết thúc sửa chữa."
+
+#. module: print3d_warranty
+#. odoo-python
+#: code:addons/print3d_warranty/models/repair_order.py:0
 msgid "Choose a refusal reason before going on with a refused repair."
 msgstr "Chọn lý do từ chối trước khi tiếp tục lệnh sửa chữa bị từ chối bảo hành."
 
