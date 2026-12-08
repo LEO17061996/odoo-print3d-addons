@@ -91,6 +91,9 @@
         <field name="model">repair.order</field>
         <field name="inherit_id" ref="repair.view_repair_order_form_filter"/>
         <field name="arch" type="xml">
+            <filter name="filter_late" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </filter>
             <filter name="filter_late" position="after">
                 <filter name="is_late" string="Late Return" domain="[('is_late', '=', True)]"/>
                 <filter name="was_late" string="Returned Late" domain="[('was_late', '=', True)]"/>
