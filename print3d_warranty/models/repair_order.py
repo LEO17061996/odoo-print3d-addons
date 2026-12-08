@@ -4,7 +4,7 @@ from datetime import timedelta
 from odoo import Command, api, fields, models
 from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.fields import Domain
-from odoo.tools import format_date
+from odoo.tools import SQL, format_date
 
 from .stock_lot import WARRANTY_STATES
 
@@ -330,6 +330,16 @@ class RepairOrder(models.Model):
             ('location_id.usage', '=', 'internal'),
             ('quantity', '>', 0),
         ], limit=1))
+
+    def _read_group_select(self, aggregate_spec, query):
+        # lệnh chưa xong không có số ngày xử lý, không tính vào trung bình
+        if aggregate_spec == 'processing_days:avg':
+            return SQL(
+                'AVG(%s) FILTER (WHERE %s IS NOT NULL)',
+                self._field_to_sql(self._table, 'processing_days', query),
+                self._field_to_sql(self._table, 'done_date', query),
+            )
+        return super()._read_group_select(aggregate_spec, query)
 
     def action_repair_cancel(self):
         if any(picking.state == 'done' for picking in self.exchange_picking_ids):
