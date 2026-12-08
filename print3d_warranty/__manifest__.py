@@ -16,6 +16,7 @@
         'views/repair_order_views.xml',
         'views/repair_vendor_views.xml',
         'views/exchange_wizard_views.xml',
+        'views/stock_picking_views.xml',
         'views/configuration_views.xml',
         'views/report_views.xml',
         'views/menus.xml',

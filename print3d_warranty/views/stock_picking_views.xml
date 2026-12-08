@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="stock_picking_view_form_exchange" model="ir.ui.view">
+        <field name="name">stock.picking.form.exchange</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <field name="backorder_id" position="after">
+                <field name="repair_exchange_id" invisible="not repair_exchange_id"/>
+            </field>
+            <xpath expr="//field[@name='picking_type_id'][@options]" position="attributes">
+                <attribute name="readonly">state in ('done', 'cancel') or repair_exchange_id</attribute>
+            </xpath>
+            <xpath expr="//field[@name='location_id'][@groups='stock.group_stock_multi_locations']" position="attributes">
+                <attribute name="readonly">state == 'done' or repair_exchange_id</attribute>
+            </xpath>
+            <xpath expr="//field[@name='location_dest_id'][@groups='stock.group_stock_multi_locations']" position="attributes">
+                <attribute name="readonly">state == 'done' or repair_exchange_id</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>
