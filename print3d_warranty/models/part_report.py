@@ -23,14 +23,14 @@ class WarrantyPartReport(models.Model):
         'stock.move': [
             'repair_id', 'product_id', 'repair_line_type', 'state', 'quantity', 'warranty_covered', 'sale_line_id',
         ],
-        'sale.order.line': ['order_id', 'price_unit'],
+        'sale.order.line': ['order_id', 'price_unit', 'discount'],
         'sale.order': ['state'],
         'res.company': ['currency_id'],
     }
 
     @property
     def _table_query(self):
-        # mỗi dòng là một move linh kiện thêm vào của phiếu đã xong; tiền lấy theo dòng báo giá
+        # mỗi dòng là một move linh kiện thêm vào của phiếu đã xong; tiền lấy theo dòng báo giá, sau chiết khấu
         return SQL("""
             SELECT move.id AS id,
                    move.repair_id AS repair_id,
@@ -42,7 +42,7 @@ class WarrantyPartReport(models.Model):
                    repair.done_date AS date,
                    move.quantity AS quantity,
                    CASE WHEN move.warranty_covered OR quote.state = 'cancel' THEN 0
-                        ELSE COALESCE(line.price_unit, 0) * move.quantity END AS amount
+                        ELSE COALESCE(line.price_unit * (1 - line.discount / 100), 0) * move.quantity END AS amount
               FROM stock_move move
               JOIN repair_order repair ON repair.id = move.repair_id
               JOIN res_company company ON company.id = repair.company_id
