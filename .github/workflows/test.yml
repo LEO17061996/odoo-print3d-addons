@@ -10,17 +10,23 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Chạy test các module
+      - name: Chạy test các module, không và có dữ liệu mẫu
         run: |
           modules=$(for m in */__manifest__.py; do dirname "$m"; done | paste -sd,)
           tags=$(echo "$modules" | sed 's/\(^\|,\)/\1\//g')
           docker compose up -d db
-          set +e
-          docker compose run --rm odoo odoo -d test -i "$modules" \
-            --test-enable --test-tags "$tags" --stop-after-init \
-            --workers 0 2>&1 | tee odoo.log
-          code=${PIPESTATUS[0]}
-          set -e
+          failed=0
+          for demo in "" "--with-demo"; do
+            db="test${demo:+_demo}"
+            set +e
+            docker compose run --rm odoo odoo -d "$db" -i "$modules" $demo \
+              --test-enable --test-tags "$tags" --stop-after-init \
+              --workers 0 2>&1 | tee "$db.log"
+            code=${PIPESTATUS[0]}
+            set -e
+            if [ "$code" -ne 0 ]; then echo "Odoo thoát với mã $code"; failed=1; fi
+            # Odoo chỉ cảnh báo, không báo lỗi, khi dữ liệu mẫu hỏng và tự cài như không có
+            if grep -E ' (ERROR|CRITICAL) |^FAIL:|installed without demo data' "$db.log"; then failed=1; fi
+          done
           docker compose down -v
-          if [ "$code" -ne 0 ]; then echo "Odoo thoát với mã $code"; exit 1; fi
-          if grep -E ' (ERROR|CRITICAL) |^FAIL:' odoo.log; then exit 1; fi
+          exit $failed
