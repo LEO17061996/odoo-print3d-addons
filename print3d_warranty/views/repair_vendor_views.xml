@@ -27,7 +27,7 @@
                         <field name="vendor_sent_date" readonly="state in ('done', 'cancel')"/>
                         <field name="vendor_case_ref" readonly="state in ('done', 'cancel')"/>
                         <field name="vendor_returned_date" readonly="state in ('done', 'cancel')"/>
-                        <field name="vendor_state" widget="badge"
+                        <field name="vendor_state" string="Vendor Status" widget="badge"
                                decoration-warning="vendor_state == 'at_vendor'"
                                decoration-success="vendor_state == 'returned'"
                                decoration-muted="vendor_state == 'none'"/>
@@ -59,9 +59,10 @@
         <field name="model">repair.order</field>
         <field name="inherit_id" ref="repair.view_repair_order_form_filter"/>
         <field name="arch" type="xml">
-            <filter name="filter_cancel" position="after">
+            <filter name="returned" position="after">
                 <separator/>
-                <filter name="at_vendor" string="At Vendor" domain="[('vendor_state', '=', 'at_vendor')]"/>
+                <filter name="at_vendor" string="At Vendor"
+                        domain="[('vendor_state', '=', 'at_vendor'), ('state', '!=', 'cancel')]"/>
                 <filter name="vendor_overdue" string="Vendor Overdue" domain="[('vendor_overdue', '=', True)]"/>
             </filter>
         </field>

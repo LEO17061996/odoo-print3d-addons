@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261203\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 15:37+0000\n"
-"PO-Revision-Date: 2026-12-08 15:37+0000\n"
+"POT-Creation-Date: 2026-12-08 18:23+0000\n"
+"PO-Revision-Date: 2026-12-08 18:23+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -160,6 +160,12 @@ msgid "Choose a refusal reason before going on with a refused repair."
 msgstr ""
 
 #. module: print3d_warranty
+#. odoo-python
+#: code:addons/print3d_warranty/models/repair_order.py:0
+msgid "Choose the serial number of the machine before exchanging it."
+msgstr ""
+
+#. module: print3d_warranty
 #: model:ir.ui.menu,name:print3d_warranty.warranty_menu_configuration
 msgid "Configuration"
 msgstr ""
@@ -249,6 +255,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:print3d_warranty.field_repair_order__display_name
 #: model:ir.model.fields,field_description:print3d_warranty.field_stock_lot__display_name
 #: model:ir.model.fields,field_description:print3d_warranty.field_stock_move__display_name
+#: model:ir.model.fields,field_description:print3d_warranty.field_stock_move_line__display_name
 #: model:ir.model.fields,field_description:print3d_warranty.field_stock_picking__display_name
 msgid "Display Name"
 msgstr ""
@@ -301,6 +308,8 @@ msgid "Exchange Ends"
 msgstr ""
 
 #. module: print3d_warranty
+#. odoo-python
+#: code:addons/print3d_warranty/models/repair_order.py:0
 #: model:ir.model.fields,field_description:print3d_warranty.field_repair_order__exchange_picking_ids
 msgid "Exchange Transfers"
 msgstr ""
@@ -369,6 +378,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:print3d_warranty.field_repair_order__id
 #: model:ir.model.fields,field_description:print3d_warranty.field_stock_lot__id
 #: model:ir.model.fields,field_description:print3d_warranty.field_stock_move__id
+#: model:ir.model.fields,field_description:print3d_warranty.field_stock_move_line__id
 #: model:ir.model.fields,field_description:print3d_warranty.field_stock_picking__id
 msgid "ID"
 msgstr ""
@@ -566,6 +576,11 @@ msgid "Product"
 msgstr ""
 
 #. module: print3d_warranty
+#: model:ir.model,name:print3d_warranty.model_stock_move_line
+msgid "Product Moves (Stock Move Line)"
+msgstr ""
+
+#. module: print3d_warranty
 #: model:ir.model,name:print3d_warranty.model_product_product
 msgid "Product Variant"
 msgstr ""
@@ -613,6 +628,15 @@ msgstr ""
 #. module: print3d_warranty
 #: model:ir.model.fields,field_description:print3d_warranty.field_print3d_warranty_exchange__repair_id
 msgid "Repair"
+msgstr ""
+
+#. module: print3d_warranty
+#. odoo-python
+#: code:addons/print3d_warranty/models/stock_move.py:0
+msgid ""
+"Repair %(repair)s exchanges the machine for serial number %(expected)s, but "
+"this transfer delivers %(delivered)s. Change the serial number on the "
+"transfer lines to %(expected)s."
 msgstr ""
 
 #. module: print3d_warranty
@@ -676,6 +700,15 @@ msgid "Serial Numbers"
 msgstr ""
 
 #. module: print3d_warranty
+#. odoo-python
+#: code:addons/print3d_warranty/models/stock_move.py:0
+msgid ""
+"Serial number %(lot)s is held for repair %(repair)s, which waits for an "
+"exchange delivery. Deliver it with that transfer, or cancel that transfer "
+"first."
+msgstr ""
+
+#. module: print3d_warranty
 #: model_terms:ir.actions.act_window,help:print3d_warranty.stock_lot_lookup_action
 msgid ""
 "Serial numbers show up here once a product tracked by serial number is "
@@ -715,6 +748,47 @@ msgstr ""
 #. module: print3d_warranty
 #. odoo-python
 #: code:addons/print3d_warranty/models/repair_order.py:0
+msgid ""
+"The decision is not \"Covered by Warranty\". Only covered machines can be "
+"exchanged."
+msgstr ""
+
+#. module: print3d_warranty
+#. odoo-python
+#: code:addons/print3d_warranty/models/repair_order.py:0
+#: code:addons/print3d_warranty/models/stock_lot.py:0
+#: code:addons/print3d_warranty/models/stock_picking.py:0
+msgid "The exchange links are set only by the \"Exchange for New Unit\" button."
+msgstr ""
+
+#. module: print3d_warranty
+#. odoo-python
+#: code:addons/print3d_warranty/models/stock_move.py:0
+msgid ""
+"The exchange transfer for repair %(repair)s has no line for the new machine."
+" Cancel this transfer and exchange again."
+msgstr ""
+
+#. module: print3d_warranty
+#. odoo-python
+#: code:addons/print3d_warranty/models/stock_move.py:0
+msgid ""
+"The exchange transfer for repair %(repair)s must deliver the machine to the "
+"customer. Cancel this transfer and exchange again."
+msgstr ""
+
+#. module: print3d_warranty
+#. odoo-python
+#: code:addons/print3d_warranty/models/stock_move.py:0
+#: code:addons/print3d_warranty/models/stock_move_line.py:0
+msgid ""
+"The lines of an exchange transfer cannot move to another transfer. Cancel "
+"the exchange transfer if the machine will not be exchanged."
+msgstr ""
+
+#. module: print3d_warranty
+#. odoo-python
+#: code:addons/print3d_warranty/models/repair_order.py:0
 msgid "The machine cannot be sent to the vendor before it was received."
 msgstr ""
 
@@ -729,6 +803,51 @@ msgstr ""
 msgid ""
 "The machine is still at the vendor. Enter the date the vendor returned it "
 "before ending the repair."
+msgstr ""
+
+#. module: print3d_warranty
+#. odoo-python
+#: code:addons/print3d_warranty/models/repair_order.py:0
+msgid ""
+"The machine was already exchanged and an exchange transfer is done, so it "
+"cannot be exchanged again."
+msgstr ""
+
+#. module: print3d_warranty
+#. odoo-python
+#: code:addons/print3d_warranty/models/repair_order.py:0
+msgid ""
+"The machine was already exchanged and an exchange transfer is done, so this "
+"repair cannot be cancelled."
+msgstr ""
+
+#. module: print3d_warranty
+#. odoo-python
+#: code:addons/print3d_warranty/models/repair_order.py:0
+msgid "The machine was not sold, so there is no exchange period."
+msgstr ""
+
+#. module: print3d_warranty
+#. odoo-python
+#: code:addons/print3d_warranty/models/repair_order.py:0
+msgid ""
+"The machine was received on %(received)s, after the exchange period ended on"
+" %(end)s."
+msgstr ""
+
+#. module: print3d_warranty
+#. odoo-python
+#: code:addons/print3d_warranty/models/stock_picking.py:0
+msgid ""
+"The operation type and the locations of an exchange transfer cannot change. "
+"Cancel the exchange transfer if the machine will not be exchanged."
+msgstr ""
+
+#. module: print3d_warranty
+#. odoo-python
+#: code:addons/print3d_warranty/models/repair_order.py:0
+msgid ""
+"The repair is finished or cancelled, so the machine cannot be exchanged."
 msgstr ""
 
 #. module: print3d_warranty
@@ -767,20 +886,32 @@ msgstr ""
 #. module: print3d_warranty
 #: model_terms:ir.ui.view,arch_db:print3d_warranty.exchange_wizard_view_form
 msgid ""
-"This creates a receipt for the defective machine and a delivery for the new "
-"one. The warehouse confirms them when the machines move."
-msgstr ""
-
-#. module: print3d_warranty
-#. odoo-python
-#: code:addons/print3d_warranty/models/repair_order.py:0
-msgid "This repair cannot be exchanged for a new machine."
+"This creates a receipt for the defective machine and a delivery order for "
+"the new one. The warehouse confirms them when the machines move."
 msgstr ""
 
 #. module: print3d_warranty
 #. odoo-python
 #: code:addons/print3d_warranty/models/exchange_wizard.py:0
-msgid "This serial number is not available for an exchange."
+msgid ""
+"This machine is no longer free in stock: it is sold, reserved or already "
+"used for another exchange. Choose another one."
+msgstr ""
+
+#. module: print3d_warranty
+#. odoo-python
+#: code:addons/print3d_warranty/models/repair_order.py:0
+msgid ""
+"This machine was already exchanged. Cancel both exchange transfers to "
+"exchange again."
+msgstr ""
+
+#. module: print3d_warranty
+#. odoo-python
+#: code:addons/print3d_warranty/models/repair_order.py:0
+msgid ""
+"This product has no exchange period. A manager can set the exchange days on "
+"the product."
 msgstr ""
 
 #. module: print3d_warranty
@@ -803,6 +934,11 @@ msgstr ""
 #: model:ir.model.fields,field_description:print3d_warranty.field_repair_order__vendor_overdue
 #: model_terms:ir.ui.view,arch_db:print3d_warranty.repair_order_view_search_vendor
 msgid "Vendor Overdue"
+msgstr ""
+
+#. module: print3d_warranty
+#: model_terms:ir.ui.view,arch_db:print3d_warranty.repair_order_view_form_vendor
+msgid "Vendor Status"
 msgstr ""
 
 #. module: print3d_warranty

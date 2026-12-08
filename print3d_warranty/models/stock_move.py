@@ -3,6 +3,7 @@ from contextlib import contextmanager
 from dateutil.relativedelta import relativedelta
 
 from odoo import api, fields, models
+from odoo.exceptions import UserError
 
 
 class StockMove(models.Model):
@@ -54,7 +55,63 @@ class StockMove(models.Model):
                 # giữ nguyên technical_price_unit để đổi số lượng không tính lại giá
                 line.price_unit = 0.0
 
+    def write(self, vals):
+        if 'picking_id' in vals and not self.env.su and any(
+            move.picking_id.sudo().repair_exchange_id and move.picking_id.id != vals['picking_id'] for move in self
+        ):
+            raise UserError(self.env._(
+                'The lines of an exchange transfer cannot move to another transfer. '
+                'Cancel the exchange transfer if the machine will not be exchanged.'
+            ))
+        return super().write(vals)
+
+    def _check_exchange_delivery(self):
+        # lệnh giao đổi máy phải còn dòng máy, đi tới khách và chỉ giao đúng số sê-ri đã chọn
+        exchange_deliveries = self.picking_id.sudo().filtered(
+            lambda picking: picking.repair_exchange_id and picking.picking_type_code == 'outgoing'
+        )
+        for picking in exchange_deliveries:
+            repair = picking.repair_exchange_id
+            machine_moves = picking.move_ids.filtered(
+                lambda move: move.product_id == repair.product_id and move.state != 'cancel'
+            )
+            if not machine_moves:
+                raise UserError(self.env._(
+                    'The exchange transfer for repair %(repair)s has no line for the new machine. '
+                    'Cancel this transfer and exchange again.', repair=repair.name,
+                ))
+            for move in machine_moves.filtered(lambda move: move.id in self.ids):
+                if move.location_dest_id.usage != 'customer':
+                    raise UserError(self.env._(
+                        'The exchange transfer for repair %(repair)s must deliver the machine to the customer. '
+                        'Cancel this transfer and exchange again.', repair=repair.name,
+                    ))
+                lots = move.move_line_ids.filtered(lambda line: line.quantity).lot_id
+                if lots != repair.exchange_lot_id:
+                    raise UserError(self.env._(
+                        'Repair %(repair)s exchanges the machine for serial number %(expected)s, but this transfer '
+                        'delivers %(delivered)s. Change the serial number on the transfer lines to %(expected)s.',
+                        repair=repair.name, expected=repair.exchange_lot_id.name,
+                        delivered=', '.join(lots.mapped('name')) or '-',
+                    ))
+        # máy đang dành cho một lần đổi chỉ giao bằng lệnh giao đổi máy đó
+        deliveries = self.filtered(lambda move: move.location_dest_id.usage == 'customer')
+        lots = deliveries.move_line_ids.filtered(lambda line: line.quantity).lot_id
+        held_by = self.env['stock.picking']._live_exchange_deliveries(lots) if lots else self.env['stock.picking']
+        for picking in held_by:
+            repair = picking.repair_exchange_id
+            if any(
+                move.picking_id != picking and repair.exchange_lot_id in move.move_line_ids.filtered('quantity').lot_id
+                for move in deliveries
+            ):
+                raise UserError(self.env._(
+                    'Serial number %(lot)s is held for repair %(repair)s, which waits for an exchange delivery. '
+                    'Deliver it with that transfer, or cancel that transfer first.',
+                    lot=repair.exchange_lot_id.name, repair=repair.name,
+                ))
+
     def _action_done(self, cancel_backorder=False):
+        self._check_exchange_delivery()
         moves = super()._action_done(cancel_backorder=cancel_backorder)
         moves._set_warranty_on_delivery()
         return moves
@@ -63,9 +120,10 @@ class StockMove(models.Model):
         today = fields.Date.context_today(self)
         for move in self.filtered(lambda m: m.location_dest_id.usage == 'customer'):
             lots = move.move_line_ids.lot_id.filtered(lambda lot: not lot.warranty_start_date)
-            old_lot = move.picking_id.sudo().repair_exchange_id.lot_id
-            if old_lot:
+            repair = move.picking_id.sudo().repair_exchange_id
+            if repair and move.product_id == repair.product_id:
                 # máy đổi mới giữ nguyên hạn của máy cũ
+                old_lot = repair.lot_id
                 terms = {
                     'warranty_partner_id': old_lot.warranty_partner_id.id,
                     'warranty_sale_order_id': old_lot.warranty_sale_order_id.id,

@@ -4,6 +4,7 @@ from datetime import timedelta
 from odoo import Command, api, fields, models
 from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.fields import Domain
+from odoo.tools import format_date
 
 from .stock_lot import WARRANTY_STATES
 
@@ -22,6 +23,8 @@ VENDOR_STATES = [
     ('returned', 'Returned by Vendor'),
 ]
 VENDOR_OVERDUE_DAYS = 30
+# chỉ luồng đổi máy (sudo hẹp) được nối hay gỡ các liên kết này
+EXCHANGE_LINK_FIELDS = {'exchange_lot_id', 'exchange_picking_ids'}
 
 
 class RepairOrder(models.Model):
@@ -137,14 +140,7 @@ class RepairOrder(models.Model):
     )
     def _compute_can_exchange(self):
         for repair in self:
-            lot = repair.lot_id
-            repair.can_exchange = bool(
-                lot.warranty_start_date and lot.exchange_end_date
-                and repair.received_date <= lot.exchange_end_date
-                and repair.warranty_decision == 'in_warranty'
-                and repair.state not in ('done', 'cancel')
-                and not repair._has_live_exchange()
-            )
+            repair.can_exchange = not repair._exchange_blocker()
 
     @api.depends('lot_id.warranty_start_date', 'lot_id.warranty_end_date', 'received_date')
     def _compute_received_warranty_state(self):
@@ -207,6 +203,7 @@ class RepairOrder(models.Model):
 
     @api.model_create_multi
     def create(self, vals_list):
+        self._check_exchange_links(vals_list)
         repairs = super().create(vals_list)
         for repair, vals in zip(repairs, vals_list):
             if 'warranty_decision' in vals:
@@ -216,6 +213,9 @@ class RepairOrder(models.Model):
         return repairs
 
     def write(self, vals):
+        self._check_exchange_links([vals])
+        if vals.get('state') == 'done':
+            self._check_not_at_vendor()
         if VENDOR_FIELDS & vals.keys() and any(repair.state in ('done', 'cancel') for repair in self):
             raise UserError(self.env._('The vendor details can no longer change on a finished or cancelled repair.'))
         if 'lot_id' in vals and any(
@@ -253,14 +253,26 @@ class RepairOrder(models.Model):
             if repair.warranty_decision != repair.warranty_suggestion:
                 super(RepairOrder, repair).write({'warranty_decision': repair.warranty_suggestion})
 
-    def action_repair_end(self):
+    def action_repair_done(self):
+        self._check_not_at_vendor()
+        return super().action_repair_done()
+
+    def _check_not_at_vendor(self):
         if any(repair.vendor_state == 'at_vendor' for repair in self):
             raise UserError(self.env._(
                 'The machine is still at the vendor. Enter the date the vendor returned it before ending the repair.'
             ))
-        return super().action_repair_end()
+
+    def _check_exchange_links(self, vals_list):
+        if not self.env.su and any(EXCHANGE_LINK_FIELDS & vals.keys() for vals in vals_list):
+            raise AccessError(self.env._('The exchange links are set only by the "Exchange for New Unit" button.'))
 
     def action_repair_cancel(self):
+        if any(picking.state == 'done' for picking in self.exchange_picking_ids):
+            raise UserError(self.env._(
+                'The machine was already exchanged and an exchange transfer is done, '
+                'so this repair cannot be cancelled.'
+            ))
         if any(repair._has_live_exchange() for repair in self):
             raise UserError(self.env._('Cancel the exchange transfers before cancelling this repair.'))
         return super().action_repair_cancel()
@@ -299,21 +311,56 @@ class RepairOrder(models.Model):
         if not self._can_decide():
             raise AccessError(self.env._('Only warranty managers can exchange a machine for a new one.'))
 
+    def _exchange_blocker(self):
+        # lý do đầu tiên không đổi máy được, rỗng khi đổi được
+        lot = self.lot_id
+        if self.state in ('done', 'cancel'):
+            return self.env._('The repair is finished or cancelled, so the machine cannot be exchanged.')
+        if any(picking.state == 'done' for picking in self.exchange_picking_ids):
+            return self.env._(
+                'The machine was already exchanged and an exchange transfer is done, so it cannot be exchanged again.'
+            )
+        if self._has_live_exchange():
+            return self.env._('This machine was already exchanged. Cancel both exchange transfers to exchange again.')
+        if not lot:
+            return self.env._('Choose the serial number of the machine before exchanging it.')
+        if not lot.warranty_start_date:
+            return self.env._('The machine was not sold, so there is no exchange period.')
+        if not lot.exchange_end_date:
+            return self.env._(
+                'This product has no exchange period. A manager can set the exchange days on the product.'
+            )
+        if self.received_date > lot.exchange_end_date:
+            return self.env._(
+                'The machine was received on %(received)s, after the exchange period ended on %(end)s.',
+                received=format_date(self.env, self.received_date), end=format_date(self.env, lot.exchange_end_date),
+            )
+        if self.warranty_decision != 'in_warranty':
+            return self.env._('The decision is not "Covered by Warranty". Only covered machines can be exchanged.')
+        return False
+
     def _check_can_exchange(self):
-        if not self.can_exchange:
-            raise UserError(self.env._('This repair cannot be exchanged for a new machine.'))
+        reason = self._exchange_blocker()
+        if reason:
+            raise UserError(reason)
 
     def _exchangeable_quants(self):
+        # chỉ máy còn trống thật: chưa bán, chưa giữ chỗ, không đang dành cho một lần đổi khác
         self.ensure_one()
-        return self.env['stock.quant'].search([
+        held = self.env['stock.picking']._live_exchange_deliveries().filtered(
+            lambda picking: picking.repair_exchange_id.product_id == self.product_id
+        ).repair_exchange_id.exchange_lot_id
+        quants = self.env['stock.quant'].search([
             ('product_id', '=', self.product_id.id),
             ('lot_id', '!=', False),
             ('lot_id', '!=', self.lot_id.id),
+            ('lot_id', 'not in', held.ids),
             ('lot_id.warranty_start_date', '=', False),
             ('quantity', '>', 0),
             ('location_id.usage', '=', 'internal'),
             ('company_id', '=', self.company_id.id),
         ], order='quantity desc, id')
+        return quants.filtered(lambda quant: quant.available_quantity > 0)
 
     def action_exchange(self):
         self.ensure_one()
@@ -338,6 +385,8 @@ class RepairOrder(models.Model):
             self._exchange_picking_vals(warehouse.in_type_id, customers, self.location_id),
             self._exchange_picking_vals(warehouse.out_type_id, source, customers),
         ])
+        # nối liên kết đổi máy bằng sudo hẹp, người gọi không có quyền ghi trực tiếp
+        (receipt + delivery).sudo().repair_exchange_id = self
         for picking, lot in ((receipt, old_lot), (delivery, new_lot)):
             picking.action_confirm()
             # core chọn số sê-ri theo thứ tự tồn kho, ở đây phải đúng máy đã chọn
@@ -351,9 +400,9 @@ class RepairOrder(models.Model):
                 'location_dest_id': picking.location_dest_id.id,
                 'picking_id': picking.id,
             })]})
-        self.exchange_lot_id = new_lot
-        old_lot.exchanged_to_lot_id = new_lot
-        new_lot.exchanged_from_lot_id = old_lot
+        self.sudo().exchange_lot_id = new_lot
+        old_lot.sudo().exchanged_to_lot_id = new_lot
+        new_lot.sudo().exchanged_from_lot_id = old_lot
 
     def _exchange_picking_vals(self, picking_type, source, destination):
         return {
@@ -362,7 +411,6 @@ class RepairOrder(models.Model):
             'origin': self.name,
             'location_id': source.id,
             'location_dest_id': destination.id,
-            'repair_exchange_id': self.id,
             'move_ids': [Command.create({
                 'product_id': self.product_id.id,
                 'product_uom_qty': 1,
@@ -373,13 +421,18 @@ class RepairOrder(models.Model):
         }
 
     def _undo_exchange_if_cancelled(self):
+        # mọi phiếu kho đổi máy đã huỷ thì coi như chưa đổi; chỉ gỡ liên kết còn trỏ đúng lần này
         for repair in self.filtered(lambda r: r.exchange_lot_id and not r._has_live_exchange()):
-            repair.exchange_lot_id.exchanged_from_lot_id = False
-            repair.lot_id.exchanged_to_lot_id = False
+            old_lot, new_lot = repair.lot_id, repair.exchange_lot_id
+            if new_lot.exchanged_from_lot_id == old_lot:
+                new_lot.exchanged_from_lot_id = False
+            if old_lot.exchanged_to_lot_id == new_lot:
+                old_lot.exchanged_to_lot_id = False
             repair.exchange_lot_id = False
 
     def action_view_exchange_pickings(self):
         self.ensure_one()
         action = self.env['ir.actions.act_window']._for_xml_id('stock.action_picking_tree_all')
+        action['name'] = action['display_name'] = self.env._('Exchange Transfers')
         action['domain'] = [('id', 'in', self.exchange_picking_ids.ids)]
         return action

@@ -8,6 +8,7 @@ WARRANTY_FIELDS = {
     'warranty_partner_id', 'warranty_sale_order_id', 'warranty_start_date',
     'warranty_months', 'exchange_days',
 }
+EXCHANGE_LINK_FIELDS = {'exchanged_to_lot_id', 'exchanged_from_lot_id'}
 WARRANTY_STATES = [
     ('not_sold', 'Not Sold'),
     ('none', 'No Warranty'),
@@ -111,13 +112,19 @@ class StockLot(models.Model):
         if not self._can_edit_warranty() and any(WARRANTY_FIELDS & vals.keys() for vals in vals_list):
             raise AccessError(self.env._('Only warranty managers can change the warranty details of a serial number.'))
 
+    def _check_exchange_links(self, vals_list):
+        if not self.env.su and any(EXCHANGE_LINK_FIELDS & vals.keys() for vals in vals_list):
+            raise AccessError(self.env._('The exchange links are set only by the "Exchange for New Unit" button.'))
+
     @api.model_create_multi
     def create(self, vals_list):
         self._check_warranty_edit(vals_list)
+        self._check_exchange_links(vals_list)
         return super().create(vals_list)
 
     def write(self, vals):
         self._check_warranty_edit([vals])
+        self._check_exchange_links([vals])
         if not {'warranty_start_date', 'warranty_months'} & vals.keys():
             return super().write(vals)
         # phiếu sửa của máy này tính lại kết luận và giá linh kiện theo hạn mới

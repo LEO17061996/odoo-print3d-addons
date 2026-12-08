@@ -194,7 +194,7 @@ class WarrantyDemo(models.AbstractModel):
         # 8. gửi hãng quá 30 ngày mà hãng chưa trả
         order = repair(
             'DEMO-K1C-0003', 45, 'Máy không khởi động được sau khi cập nhật firmware, quạt quay rồi tắt.',
-            [], promised_in=-5, error_code='0500-0300-0001-0002',
+            [], promised_in=-5,
             vendor_sent_date=today - timedelta(days=40), vendor_case_ref='CR-RMA-88213',
             accessory_ids=[Command.set([ref('accessory_power_cord').id, ref('accessory_original_box').id])],
         )

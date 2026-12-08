@@ -24,6 +24,9 @@ class ExchangeWizard(models.TransientModel):
         repair._check_exchange_rights()
         repair._check_can_exchange()
         if self.lot_id not in repair._exchangeable_quants().lot_id:
-            raise UserError(self.env._('This serial number is not available for an exchange.'))
+            raise UserError(self.env._(
+                'This machine is no longer free in stock: it is sold, reserved or already used for another exchange. '
+                'Choose another one.'
+            ))
         repair._exchange_for(self.lot_id)
         return {'type': 'ir.actions.act_window_close'}

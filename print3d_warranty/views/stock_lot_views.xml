@@ -10,7 +10,7 @@
                 <field name="warranty_can_edit" invisible="1"/>
             </div>
             <div class="oe_title" position="after">
-                <div class="alert alert-info" role="alert" invisible="not can_exchange">
+                <div class="alert alert-info" role="alert" invisible="not can_exchange or exchanged_to_lot_id">
                     Can be exchanged for a new unit until <field name="exchange_end_date"/>
                 </div>
             </div>

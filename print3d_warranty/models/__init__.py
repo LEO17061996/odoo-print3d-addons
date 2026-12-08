@@ -5,6 +5,7 @@ from . import product_product
 from . import stock_lot
 from . import repair_order
 from . import stock_move
+from . import stock_move_line
 from . import stock_picking
 from . import exchange_wizard
 from . import demo_data

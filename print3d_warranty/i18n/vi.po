@@ -161,6 +161,12 @@ msgid "Choose a refusal reason before going on with a refused repair."
 msgstr "Chọn lý do từ chối trước khi tiếp tục lệnh sửa chữa bị từ chối bảo hành."
 
 #. module: print3d_warranty
+#. odoo-python
+#: code:addons/print3d_warranty/models/repair_order.py:0
+msgid "Choose the serial number of the machine before exchanging it."
+msgstr "Chọn số sê-ri của máy trước khi đổi."
+
+#. module: print3d_warranty
 #: model:ir.ui.menu,name:print3d_warranty.warranty_menu_configuration
 msgid "Configuration"
 msgstr "Cấu hình"
@@ -250,6 +256,7 @@ msgstr "Huỷ bỏ"
 #: model:ir.model.fields,field_description:print3d_warranty.field_repair_order__display_name
 #: model:ir.model.fields,field_description:print3d_warranty.field_stock_lot__display_name
 #: model:ir.model.fields,field_description:print3d_warranty.field_stock_move__display_name
+#: model:ir.model.fields,field_description:print3d_warranty.field_stock_move_line__display_name
 #: model:ir.model.fields,field_description:print3d_warranty.field_stock_picking__display_name
 msgid "Display Name"
 msgstr "Tên hiển thị"
@@ -302,6 +309,8 @@ msgid "Exchange Ends"
 msgstr "Hết hạn đổi máy"
 
 #. module: print3d_warranty
+#. odoo-python
+#: code:addons/print3d_warranty/models/repair_order.py:0
 #: model:ir.model.fields,field_description:print3d_warranty.field_repair_order__exchange_picking_ids
 msgid "Exchange Transfers"
 msgstr "Phiếu kho đổi máy"
@@ -370,6 +379,7 @@ msgstr "Cuộn nhựa"
 #: model:ir.model.fields,field_description:print3d_warranty.field_repair_order__id
 #: model:ir.model.fields,field_description:print3d_warranty.field_stock_lot__id
 #: model:ir.model.fields,field_description:print3d_warranty.field_stock_move__id
+#: model:ir.model.fields,field_description:print3d_warranty.field_stock_move_line__id
 #: model:ir.model.fields,field_description:print3d_warranty.field_stock_picking__id
 msgid "ID"
 msgstr "ID"
@@ -567,6 +577,11 @@ msgid "Product"
 msgstr "Sản phẩm"
 
 #. module: print3d_warranty
+#: model:ir.model,name:print3d_warranty.model_stock_move_line
+msgid "Product Moves (Stock Move Line)"
+msgstr "Điều chuyển sản phẩm (Dòng điều chuyển tồn kho)"
+
+#. module: print3d_warranty
 #: model:ir.model,name:print3d_warranty.model_product_product
 msgid "Product Variant"
 msgstr "Biến thể sản phẩm"
@@ -615,6 +630,15 @@ msgstr "Lý do từ chối"
 #: model:ir.model.fields,field_description:print3d_warranty.field_print3d_warranty_exchange__repair_id
 msgid "Repair"
 msgstr "Lệnh sửa chữa"
+
+#. module: print3d_warranty
+#. odoo-python
+#: code:addons/print3d_warranty/models/stock_move.py:0
+msgid ""
+"Repair %(repair)s exchanges the machine for serial number %(expected)s, but "
+"this transfer delivers %(delivered)s. Change the serial number on the "
+"transfer lines to %(expected)s."
+msgstr "Lệnh sửa chữa %(repair)s đổi sang máy số sê-ri %(expected)s, nhưng phiếu này đang giao %(delivered)s. Đổi số sê-ri trên dòng của phiếu thành %(expected)s."
 
 #. module: print3d_warranty
 #: model:ir.model,name:print3d_warranty.model_repair_order
@@ -677,6 +701,15 @@ msgid "Serial Numbers"
 msgstr "Số sê-ri"
 
 #. module: print3d_warranty
+#. odoo-python
+#: code:addons/print3d_warranty/models/stock_move.py:0
+msgid ""
+"Serial number %(lot)s is held for repair %(repair)s, which waits for an "
+"exchange delivery. Deliver it with that transfer, or cancel that transfer "
+"first."
+msgstr "Máy số sê-ri %(lot)s đang giữ cho lệnh sửa chữa %(repair)s để đổi máy. Giao máy này bằng lệnh giao đổi máy đó, hoặc huỷ lệnh đó trước."
+
+#. module: print3d_warranty
 #: model_terms:ir.actions.act_window,help:print3d_warranty.stock_lot_lookup_action
 msgid ""
 "Serial numbers show up here once a product tracked by serial number is "
@@ -716,6 +749,47 @@ msgstr "Tự tháo máy hoặc nhờ người khác sửa"
 #. module: print3d_warranty
 #. odoo-python
 #: code:addons/print3d_warranty/models/repair_order.py:0
+msgid ""
+"The decision is not \"Covered by Warranty\". Only covered machines can be "
+"exchanged."
+msgstr "Kết luận chưa phải \"Bảo hành\". Chỉ máy có kết luận bảo hành mới đổi được."
+
+#. module: print3d_warranty
+#. odoo-python
+#: code:addons/print3d_warranty/models/repair_order.py:0
+#: code:addons/print3d_warranty/models/stock_lot.py:0
+#: code:addons/print3d_warranty/models/stock_picking.py:0
+msgid "The exchange links are set only by the \"Exchange for New Unit\" button."
+msgstr "Không ghi trực tiếp liên kết đổi máy được. Dùng nút \"Đổi máy mới\" trên lệnh sửa chữa."
+
+#. module: print3d_warranty
+#. odoo-python
+#: code:addons/print3d_warranty/models/stock_move.py:0
+msgid ""
+"The exchange transfer for repair %(repair)s has no line for the new machine."
+" Cancel this transfer and exchange again."
+msgstr "Lệnh giao đổi máy của lệnh sửa chữa %(repair)s không còn dòng máy mới. Huỷ lệnh giao này rồi đổi máy lại."
+
+#. module: print3d_warranty
+#. odoo-python
+#: code:addons/print3d_warranty/models/stock_move.py:0
+msgid ""
+"The exchange transfer for repair %(repair)s must deliver the machine to the "
+"customer. Cancel this transfer and exchange again."
+msgstr "Lệnh giao đổi máy của lệnh sửa chữa %(repair)s phải giao máy cho khách. Huỷ lệnh giao này rồi đổi máy lại."
+
+#. module: print3d_warranty
+#. odoo-python
+#: code:addons/print3d_warranty/models/stock_move.py:0
+#: code:addons/print3d_warranty/models/stock_move_line.py:0
+msgid ""
+"The lines of an exchange transfer cannot move to another transfer. Cancel "
+"the exchange transfer if the machine will not be exchanged."
+msgstr "Dòng hàng của phiếu kho đổi máy không chuyển sang phiếu khác được. Muốn bỏ lần đổi, huỷ phiếu kho đổi máy."
+
+#. module: print3d_warranty
+#. odoo-python
+#: code:addons/print3d_warranty/models/repair_order.py:0
 msgid "The machine cannot be sent to the vendor before it was received."
 msgstr "Ngày gửi hãng không được trước ngày nhận máy."
 
@@ -731,6 +805,51 @@ msgid ""
 "The machine is still at the vendor. Enter the date the vendor returned it "
 "before ending the repair."
 msgstr "Máy còn ở hãng. Ghi ngày hãng trả trước khi kết thúc sửa chữa."
+
+#. module: print3d_warranty
+#. odoo-python
+#: code:addons/print3d_warranty/models/repair_order.py:0
+msgid ""
+"The machine was already exchanged and an exchange transfer is done, so it "
+"cannot be exchanged again."
+msgstr "Lệnh sửa chữa này đã đổi máy và có phiếu kho đã xong, nên không đổi lại được."
+
+#. module: print3d_warranty
+#. odoo-python
+#: code:addons/print3d_warranty/models/repair_order.py:0
+msgid ""
+"The machine was already exchanged and an exchange transfer is done, so this "
+"repair cannot be cancelled."
+msgstr "Lệnh sửa chữa này đã đổi máy và có phiếu kho đã xong, nên không huỷ được."
+
+#. module: print3d_warranty
+#. odoo-python
+#: code:addons/print3d_warranty/models/repair_order.py:0
+msgid "The machine was not sold, so there is no exchange period."
+msgstr "Máy chưa bán nên chưa có hạn đổi máy mới."
+
+#. module: print3d_warranty
+#. odoo-python
+#: code:addons/print3d_warranty/models/repair_order.py:0
+msgid ""
+"The machine was received on %(received)s, after the exchange period ended on"
+" %(end)s."
+msgstr "Máy nhận ngày %(received)s, sau khi hết hạn đổi máy mới ngày %(end)s."
+
+#. module: print3d_warranty
+#. odoo-python
+#: code:addons/print3d_warranty/models/stock_picking.py:0
+msgid ""
+"The operation type and the locations of an exchange transfer cannot change. "
+"Cancel the exchange transfer if the machine will not be exchanged."
+msgstr "Không đổi được loại hoạt động và địa điểm của phiếu kho đổi máy. Muốn bỏ lần đổi, huỷ phiếu kho đổi máy."
+
+#. module: print3d_warranty
+#. odoo-python
+#: code:addons/print3d_warranty/models/repair_order.py:0
+msgid ""
+"The repair is finished or cancelled, so the machine cannot be exchanged."
+msgstr "Lệnh sửa chữa đã xong hoặc đã huỷ nên không đổi máy được."
 
 #. module: print3d_warranty
 #. odoo-python
@@ -768,21 +887,33 @@ msgstr "Lệnh sửa chữa đã xong hoặc đã huỷ thì không đổi đư�
 #. module: print3d_warranty
 #: model_terms:ir.ui.view,arch_db:print3d_warranty.exchange_wizard_view_form
 msgid ""
-"This creates a receipt for the defective machine and a delivery for the new "
-"one. The warehouse confirms them when the machines move."
-msgstr "Tạo một phiếu nhập kho cho máy lỗi và một phiếu giao hàng cho máy mới. Nhân viên kho xác nhận khi máy thật đi hoặc về."
-
-#. module: print3d_warranty
-#. odoo-python
-#: code:addons/print3d_warranty/models/repair_order.py:0
-msgid "This repair cannot be exchanged for a new machine."
-msgstr "Lệnh sửa chữa này không đổi được máy mới."
+"This creates a receipt for the defective machine and a delivery order for "
+"the new one. The warehouse confirms them when the machines move."
+msgstr "Tạo một phiếu nhập kho cho máy lỗi và một lệnh giao hàng cho máy mới. Nhân viên kho xác nhận khi máy thật đi hoặc về."
 
 #. module: print3d_warranty
 #. odoo-python
 #: code:addons/print3d_warranty/models/exchange_wizard.py:0
-msgid "This serial number is not available for an exchange."
-msgstr "Số sê-ri này không dùng để đổi được."
+msgid ""
+"This machine is no longer free in stock: it is sold, reserved or already "
+"used for another exchange. Choose another one."
+msgstr "Máy này không còn trống trong kho: đã bán, đã giữ chỗ hoặc đã dùng để đổi cho lệnh khác. Chọn máy khác."
+
+#. module: print3d_warranty
+#. odoo-python
+#: code:addons/print3d_warranty/models/repair_order.py:0
+msgid ""
+"This machine was already exchanged. Cancel both exchange transfers to "
+"exchange again."
+msgstr "Lệnh sửa chữa này đã đổi máy. Muốn đổi lại, huỷ cả hai phiếu kho đổi máy trước."
+
+#. module: print3d_warranty
+#. odoo-python
+#: code:addons/print3d_warranty/models/repair_order.py:0
+msgid ""
+"This product has no exchange period. A manager can set the exchange days on "
+"the product."
+msgstr "Sản phẩm này không có hạn đổi máy mới. Quản lý đặt số ngày đổi trên sản phẩm nếu muốn cho đổi."
 
 #. module: print3d_warranty
 #: model:ir.model,name:print3d_warranty.model_stock_picking
@@ -805,6 +936,11 @@ msgstr "Mã hồ sơ của hãng"
 #: model_terms:ir.ui.view,arch_db:print3d_warranty.repair_order_view_search_vendor
 msgid "Vendor Overdue"
 msgstr "Hãng trả trễ"
+
+#. module: print3d_warranty
+#: model_terms:ir.ui.view,arch_db:print3d_warranty.repair_order_view_form_vendor
+msgid "Vendor Status"
+msgstr "Tình trạng ở hãng"
 
 #. module: print3d_warranty
 #: model:ir.model.fields,field_description:print3d_warranty.field_stock_lot__warranty_state
