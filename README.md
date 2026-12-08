@@ -102,6 +102,7 @@ Giá của dòng linh kiện trên báo giá nháp đi theo kết luận. Mỗi 
 - Nhóm lỗi chỉ bị đòi ở form khi lệnh đang sửa. Nhập qua API hay nhập tệp vẫn kết thúc được lệnh không có nhóm lỗi.
 - Ngày trả máy chỉ ghi khi lệnh chuyển sang xong, không sửa tay được. Lệnh đã xong không mở lại được trong `repair` của Odoo 19.
 - Báo cáo linh kiện tính tiền theo dòng báo giá sau chiết khấu, một tiền tệ của công ty; không đối chiếu với hoá đơn hay thanh toán.
+- Một số chữ do `repair` và `stock` của Odoo sinh ra vẫn là tiếng Anh hoặc viết hoa mỗi chữ, ví dụ "Missing required fields" và "Lỗi Truy Cập". Module chỉ dịch chữ của mình.
 - Chỉ thử trên Odoo 19 Community.
 
 ## Dữ liệu mẫu
