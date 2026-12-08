@@ -1,7 +1,9 @@
 from contextlib import contextmanager, nullcontext
+from datetime import timedelta
 
 from odoo import api, fields, models
 from odoo.exceptions import UserError, ValidationError
+from odoo.fields import Domain
 
 from .stock_lot import WARRANTY_STATES
 
@@ -13,6 +15,13 @@ DECISIONS = [
 # những field làm đổi kết luận hoặc là chính kết luận, khoá khi phiếu đã xong hoặc huỷ
 CONCLUSION_FIELDS = {'warranty_decision', 'refusal_reason_id', 'lot_id', 'received_date', 'seal_broken'}
 MANAGER_GROUP = 'print3d_warranty.group_warranty_manager'
+VENDOR_FIELDS = {'vendor_sent_date', 'vendor_case_ref', 'vendor_returned_date'}
+VENDOR_STATES = [
+    ('none', 'Not Sent'),
+    ('at_vendor', 'At Vendor'),
+    ('returned', 'Returned by Vendor'),
+]
+VENDOR_OVERDUE_DAYS = 30
 
 
 class RepairOrder(models.Model):
@@ -52,6 +61,15 @@ class RepairOrder(models.Model):
         'print3d.warranty.refusal.reason', string='Refusal Reason', tracking=True, copy=False,
     )
 
+    vendor_sent_date = fields.Date(string='Sent to Vendor On', tracking=True, copy=False)
+    vendor_case_ref = fields.Char(string='Vendor Case Reference', tracking=True, copy=False)
+    vendor_returned_date = fields.Date(string='Returned by Vendor On', tracking=True, copy=False)
+    vendor_state = fields.Selection(
+        VENDOR_STATES, string='Vendor', compute='_compute_vendor_state', store=True,
+    )
+    vendor_days = fields.Integer(string='Days at Vendor', compute='_compute_vendor_overdue')
+    vendor_overdue = fields.Boolean(compute='_compute_vendor_overdue', search='_search_vendor_overdue')
+
     @api.depends('promised_date', 'state')
     @api.depends_context('tz', 'uid')
     def _compute_is_overdue(self):
@@ -61,6 +79,51 @@ class RepairOrder(models.Model):
                 repair.promised_date and repair.promised_date < today
                 and repair.state not in ('done', 'cancel')
             )
+
+    @api.depends('vendor_sent_date', 'vendor_returned_date')
+    def _compute_vendor_state(self):
+        for repair in self:
+            if not repair.vendor_sent_date:
+                repair.vendor_state = 'none'
+            elif repair.vendor_returned_date:
+                repair.vendor_state = 'returned'
+            else:
+                repair.vendor_state = 'at_vendor'
+
+    @api.depends('vendor_state', 'vendor_sent_date', 'state')
+    @api.depends_context('tz', 'uid')
+    def _compute_vendor_overdue(self):
+        today = fields.Date.context_today(self)
+        for repair in self:
+            at_vendor = repair.vendor_state == 'at_vendor' and repair.state not in ('done', 'cancel')
+            repair.vendor_days = (today - repair.vendor_sent_date).days if at_vendor else 0
+            repair.vendor_overdue = repair.vendor_days > VENDOR_OVERDUE_DAYS
+
+    def _search_vendor_overdue(self, operator, value):
+        if operator not in ('=', '!=') or not isinstance(value, bool):
+            return NotImplemented
+        cutoff = fields.Date.context_today(self) - timedelta(days=VENDOR_OVERDUE_DAYS)
+        overdue = Domain([
+            ('vendor_state', '=', 'at_vendor'), ('state', 'not in', ('done', 'cancel')),
+            ('vendor_sent_date', '<', cutoff),
+        ])
+        if (operator == '=') == value:
+            return overdue
+        return (
+            Domain('vendor_state', '!=', 'at_vendor') | Domain('state', 'in', ('done', 'cancel'))
+            | Domain('vendor_sent_date', '>=', cutoff)
+        )
+
+    @api.constrains('vendor_sent_date', 'vendor_returned_date', 'received_date')
+    def _check_vendor_dates(self):
+        for repair in self:
+            sent, returned = repair.vendor_sent_date, repair.vendor_returned_date
+            if returned and not sent:
+                raise ValidationError(self.env._('Enter the date the machine was sent to the vendor first.'))
+            if returned and returned < sent:
+                raise ValidationError(self.env._('The vendor cannot return the machine before it was sent.'))
+            if sent and repair.received_date and sent < repair.received_date:
+                raise ValidationError(self.env._('The machine cannot be sent to the vendor before it was received.'))
 
     @api.depends('lot_id.warranty_start_date', 'lot_id.warranty_end_date', 'received_date')
     def _compute_received_warranty_state(self):
@@ -132,6 +195,8 @@ class RepairOrder(models.Model):
         return repairs
 
     def write(self, vals):
+        if VENDOR_FIELDS & vals.keys() and any(repair.state in ('done', 'cancel') for repair in self):
+            raise UserError(self.env._('The vendor details can no longer change on a finished or cancelled repair.'))
         changes_conclusion = CONCLUSION_FIELDS & vals.keys()
         if not changes_conclusion and 'state' not in vals:
             return super().write(vals)
@@ -162,6 +227,13 @@ class RepairOrder(models.Model):
         for repair in followers.exists():
             if repair.warranty_decision != repair.warranty_suggestion:
                 super(RepairOrder, repair).write({'warranty_decision': repair.warranty_suggestion})
+
+    def action_repair_end(self):
+        if any(repair.vendor_state == 'at_vendor' for repair in self):
+            raise UserError(self.env._(
+                'The machine is still at the vendor. Enter the date the vendor returned it before ending the repair.'
+            ))
+        return super().action_repair_end()
 
     def action_repair_cancel_draft(self):
         # trong lúc huỷ, số sê-ri có thể đã đổi: mở lại thì kết luận và giá theo gợi ý hiện tại
