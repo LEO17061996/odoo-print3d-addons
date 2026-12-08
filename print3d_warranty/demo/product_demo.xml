@@ -1,42 +1,165 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
+    <!-- giá minh hoạ bằng tiền đồng, không phải giá bán thật -->
     <record id="product_anycubic_kobra_3" model="product.template">
+        <field name="company_id" ref="company_thu_duc"/>
         <field name="name">Anycubic Kobra 3</field>
         <field name="type">consu</field>
         <field name="is_storable" eval="True"/>
         <field name="tracking">serial</field>
-        <field name="list_price">299</field>
+        <field name="list_price">5900000</field>
         <field name="warranty_months">12</field>
         <field name="exchange_days">1</field>
     </record>
 
     <record id="product_elegoo_saturn_4" model="product.template">
+        <field name="company_id" ref="company_thu_duc"/>
         <field name="name">Elegoo Saturn 4</field>
         <field name="type">consu</field>
         <field name="is_storable" eval="True"/>
         <field name="tracking">serial</field>
-        <field name="list_price">249</field>
+        <field name="list_price">6500000</field>
         <field name="warranty_months">12</field>
         <field name="exchange_days">1</field>
     </record>
 
     <record id="product_creality_k1c" model="product.template">
+        <field name="company_id" ref="company_thu_duc"/>
         <field name="name">Creality K1C</field>
         <field name="type">consu</field>
         <field name="is_storable" eval="True"/>
         <field name="tracking">serial</field>
-        <field name="list_price">499</field>
+        <field name="list_price">12000000</field>
         <field name="warranty_months">12</field>
         <field name="exchange_days">1</field>
     </record>
 
     <record id="product_bambu_lab_a1" model="product.template">
+        <field name="company_id" ref="company_thu_duc"/>
         <field name="name">Bambu Lab A1</field>
         <field name="type">consu</field>
         <field name="is_storable" eval="True"/>
         <field name="tracking">serial</field>
-        <field name="list_price">399</field>
+        <field name="list_price">10500000</field>
         <field name="warranty_months">12</field>
         <field name="exchange_days">1</field>
     </record>
+
+    <record id="part_a1_hotend" model="product.template">
+        <field name="company_id" ref="company_thu_duc"/>
+        <field name="name">Bambu Lab A1 Hotend Assembly</field>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="True"/>
+        <field name="list_price">590000</field>
+        <field name="warranty_months">3</field>
+    </record>
+
+    <record id="part_a1_nozzle" model="product.template">
+        <field name="company_id" ref="company_thu_duc"/>
+        <field name="name">Bambu Lab A1 Nozzle 0.4 mm</field>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="True"/>
+        <field name="list_price">90000</field>
+        <field name="warranty_months">0</field>
+    </record>
+
+    <record id="part_a1_pei" model="product.template">
+        <field name="company_id" ref="company_thu_duc"/>
+        <field name="name">Bambu Lab A1 Textured PEI Plate</field>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="True"/>
+        <field name="list_price">520000</field>
+        <field name="warranty_months">0</field>
+    </record>
+
+    <record id="part_a1_mainboard" model="product.template">
+        <field name="company_id" ref="company_thu_duc"/>
+        <field name="name">Bambu Lab A1 Mainboard</field>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="True"/>
+        <field name="list_price">1450000</field>
+        <field name="warranty_months">12</field>
+    </record>
+
+    <record id="part_k3_hotend" model="product.template">
+        <field name="company_id" ref="company_thu_duc"/>
+        <field name="name">Anycubic Kobra 3 Print Head with Hotend</field>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="True"/>
+        <field name="list_price">680000</field>
+        <field name="warranty_months">3</field>
+    </record>
+
+    <record id="part_k3_heatbed" model="product.template">
+        <field name="company_id" ref="company_thu_duc"/>
+        <field name="name">Anycubic Kobra 3 Heatbed</field>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="True"/>
+        <field name="list_price">750000</field>
+        <field name="warranty_months">6</field>
+    </record>
+
+    <record id="part_k3_plate" model="product.template">
+        <field name="company_id" ref="company_thu_duc"/>
+        <field name="name">Anycubic Kobra 3 Magnetic Build Plate</field>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="True"/>
+        <field name="list_price">420000</field>
+        <field name="warranty_months">3</field>
+    </record>
+
+    <record id="part_s4_lcd" model="product.template">
+        <field name="company_id" ref="company_thu_duc"/>
+        <field name="name">Elegoo Saturn 4 LCD Screen</field>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="True"/>
+        <field name="list_price">1650000</field>
+        <field name="warranty_months">3</field>
+    </record>
+
+    <record id="part_s4_fep" model="product.template">
+        <field name="company_id" ref="company_thu_duc"/>
+        <field name="name">Elegoo Saturn 4 FEP Film</field>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="True"/>
+        <field name="list_price">180000</field>
+        <field name="warranty_months">0</field>
+    </record>
+
+    <record id="part_s4_board" model="product.template">
+        <field name="company_id" ref="company_thu_duc"/>
+        <field name="name">Elegoo Saturn 4 Mainboard</field>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="True"/>
+        <field name="list_price">1250000</field>
+        <field name="warranty_months">12</field>
+    </record>
+
+    <record id="part_k1c_hotend" model="product.template">
+        <field name="company_id" ref="company_thu_duc"/>
+        <field name="name">Creality K1C Hotend</field>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="True"/>
+        <field name="list_price">780000</field>
+        <field name="warranty_months">3</field>
+    </record>
+
+    <record id="part_k1c_belt" model="product.template">
+        <field name="company_id" ref="company_thu_duc"/>
+        <field name="name">Creality K1C Belt</field>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="True"/>
+        <field name="list_price">150000</field>
+        <field name="warranty_months">6</field>
+    </record>
+
+    <record id="part_k1c_board" model="product.template">
+        <field name="company_id" ref="company_thu_duc"/>
+        <field name="name">Creality K1C Mainboard</field>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="True"/>
+        <field name="list_price">1600000</field>
+        <field name="warranty_months">12</field>
+    </record>
+
 </odoo>

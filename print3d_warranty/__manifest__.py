@@ -19,7 +19,9 @@
     ],
     'demo': [
         'demo/res_partner_demo.xml',
+        'demo/company_demo.xml',
         'demo/product_demo.xml',
+        'demo/intake_demo.xml',
         'demo/warranty_demo.xml',
     ],
     'application': True,

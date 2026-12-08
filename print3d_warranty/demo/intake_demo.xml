@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="accessory_power_cord" model="print3d.warranty.accessory">
+        <field name="name">Power cord</field>
+    </record>
+    <record id="accessory_build_plate" model="print3d.warranty.accessory">
+        <field name="name">Build plate</field>
+    </record>
+    <record id="accessory_ams" model="print3d.warranty.accessory">
+        <field name="name">AMS</field>
+    </record>
+    <record id="accessory_memory_card" model="print3d.warranty.accessory">
+        <field name="name">Memory card</field>
+    </record>
+    <record id="accessory_original_box" model="print3d.warranty.accessory">
+        <field name="name">Original box</field>
+    </record>
+    <record id="accessory_filament_spool" model="print3d.warranty.accessory">
+        <field name="name">Filament spool</field>
+    </record>
+</odoo>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="base.VND" model="res.currency">
+        <field name="active" eval="True"/>
+    </record>
+
+    <!-- công ty mẫu của Odoo là công ty Mỹ dùng USD và đã có bút toán nên không đổi tiền được -->
+    <record id="company_thu_duc" model="res.company">
+        <field name="name">Cửa hàng máy in 3D Thủ Đức</field>
+        <field name="street">25 đường Nguyễn Duy Trinh</field>
+        <field name="street2">Phường Bình Trưng</field>
+        <field name="logo" type="base64" file="print3d_warranty/static/description/icon.png"/>
+        <field name="state_id" ref="base.state_vn_VN-SG"/>
+        <field name="country_id" ref="base.vn"/>
+        <field name="currency_id" ref="base.VND"/>
+        <field name="user_ids" eval="[(4, ref('base.user_admin'))]"/>
+    </record>
+
+    <!-- stock chỉ tự tạo kho cho công ty mới khi đang chạy test -->
+    <record id="warehouse_thu_duc" model="stock.warehouse">
+        <field name="name">Cửa hàng máy in 3D Thủ Đức</field>
+        <field name="code">CHTD</field>
+        <field name="company_id" ref="company_thu_duc"/>
+    </record>
+
+    <record id="base.user_admin" model="res.users">
+        <field name="company_id" ref="company_thu_duc"/>
+        <field name="tz">Asia/Ho_Chi_Minh</field>
+    </record>
+
+    <!-- wkhtmltopdf chạy trong container, vào cổng 8070 của máy chủ thì không tới được nên mất CSS của phiếu in -->
+    <function model="ir.config_parameter" name="set_param" eval="('report.url', 'http://localhost:8069')"/>
+</odoo>
