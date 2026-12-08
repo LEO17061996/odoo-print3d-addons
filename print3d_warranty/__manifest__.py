@@ -2,7 +2,7 @@
     'name': 'Bảo hành máy in 3D',
     'version': '19.0.1.0.0',
     'category': 'Supply Chain/Inventory',
-    'summary': 'Bảo hành và sửa máy in 3D theo số serial',
+    'summary': 'Bảo hành và sửa máy in 3D theo số sê-ri',
     'author': 'Leo',
     'license': 'LGPL-3',
     'depends': ['repair'],
