@@ -5,10 +5,19 @@ from odoo.exceptions import UserError
 
 # sản phẩm, mã trong số serial, các máy đã bán (khách, số ngày trước), số máy chưa bán
 DEMO_PLAN = [
-    ('product_bambu_lab_a1', 'A1', [('KH001', 0), ('KH005', 355), ('KH009', 120), ('KH012', 5)], 2),
-    ('product_anycubic_kobra_3', 'K3', [('KH002', 1), ('KH006', 425)], 1),
-    ('product_elegoo_saturn_4', 'S4', [('KH003', 90), ('KH007', 600)], 1),
-    ('product_creality_k1c', 'K1C', [('KH004', 200), ('KH008', 370), ('KH011', 100)], 1),
+    ('product_bambu_lab_a1', 'A1', [
+        ('KH001', 0), ('KH005', 355), ('KH009', 120), ('KH012', 5),
+        ('KH013', 150), ('KH014', 240), ('KH015', 60), ('KH016', 400), ('KH017', 30),
+    ], 2),
+    ('product_anycubic_kobra_3', 'K3', [
+        ('KH002', 1), ('KH006', 425), ('KH018', 200), ('KH019', 280), ('KH020', 500),
+    ], 1),
+    ('product_elegoo_saturn_4', 'S4', [
+        ('KH003', 90), ('KH007', 600), ('KH021', 100), ('KH022', 180), ('KH023', 450), ('KH027', 120),
+    ], 1),
+    ('product_creality_k1c', 'K1C', [
+        ('KH004', 200), ('KH008', 370), ('KH011', 100), ('KH024', 130), ('KH025', 330), ('KH026', 70), ('KH028', 45),
+    ], 1),
 ]
 # linh kiện và số lượng tồn
 DEMO_PARTS = {
@@ -97,7 +106,7 @@ class WarrantyDemo(models.AbstractModel):
 
         admin = self.env.ref('base.user_admin')
 
-        def repair(serial, days_ago, issue, parts, promised_in=None, **values):
+        def repair(serial, days_ago, issue, parts, fault, promised_in=None, **values):
             lot = lots[serial]
             return self.env['repair.order'].create({
                 'product_id': lot.product_id.id,
@@ -105,8 +114,9 @@ class WarrantyDemo(models.AbstractModel):
                 'picking_type_id': warehouse.repair_type_id.id,
                 'user_id': admin.id,
                 'received_date': today - timedelta(days=days_ago),
-                'promised_date': promised_in and today + timedelta(days=promised_in),
+                'promised_date': promised_in is not None and today + timedelta(days=promised_in),
                 'reported_issue': issue,
+                'fault_type_id': ref(fault).id,
                 'move_ids': [Command.create({
                     'product_id': ref(part).product_variant_id.id,
                     'product_uom_qty': 1,
@@ -118,7 +128,8 @@ class WarrantyDemo(models.AbstractModel):
 
         # 1. còn bảo hành, linh kiện chính miễn phí
         order = repair(
-            'DEMO-K1C-0001', 2, 'Máy không lên nguồn, màn hình không sáng.', ['part_k1c_board'], promised_in=5,
+            'DEMO-K1C-0001', 2, 'Máy không lên nguồn, màn hình không sáng.', ['part_k1c_board'], 'fault_board',
+            promised_in=5,
             accessory_ids=[Command.set([ref('accessory_power_cord').id, ref('accessory_original_box').id])],
             condition_note='Vỏ máy còn mới, không trầy.',
         )
@@ -129,7 +140,7 @@ class WarrantyDemo(models.AbstractModel):
         order = repair(
             'DEMO-A1-0002', 3,
             'Bàn nóng không lên nhiệt, màn hình báo lỗi nhiệt độ bàn nóng. Đầu phun hay bị nghẹt.',
-            ['part_a1_mainboard', 'part_a1_hotend', 'part_a1_nozzle'], promised_in=4,
+            ['part_a1_mainboard', 'part_a1_hotend', 'part_a1_nozzle'], 'fault_bed', promised_in=4,
             error_code='0300-0100-0001-0008', intake_channel='courier',
             accessory_ids=[Command.set([ref('accessory_power_cord').id, ref('accessory_build_plate').id])],
         )
@@ -139,7 +150,7 @@ class WarrantyDemo(models.AbstractModel):
         # 3. hết hạn, ngoài bảo hành có báo giá
         order = repair(
             'DEMO-S4-0002', 1, 'Màn LCD bị sọc, in ra có vùng bị mất chi tiết. Film FEP đã đục.',
-            ['part_s4_lcd', 'part_s4_fep'], promised_in=7,
+            ['part_s4_lcd', 'part_s4_fep'], 'fault_screen', promised_in=7,
             accessory_ids=[Command.set([ref('accessory_power_cord').id])],
             condition_note='Nắp che có vết nứt nhỏ.',
         )
@@ -149,7 +160,7 @@ class WarrantyDemo(models.AbstractModel):
         # 4. tem rách nên gợi ý từ chối
         order = repair(
             'DEMO-S4-0001', 1, 'Máy không hiển thị gì khi bật, khách đã tháo máy ra kiểm tra.',
-            ['part_s4_lcd'], promised_in=6, seal_broken=True,
+            ['part_s4_lcd'], 'fault_board', promised_in=6, seal_broken=True,
             refusal_reason_id=ref('reason_seal_broken').id,
             intake_channel='onsite',
         )
@@ -159,7 +170,7 @@ class WarrantyDemo(models.AbstractModel):
         # 5. máy hết hạn vài ngày, quản lý chốt bảo hành ưu đãi
         order = repair(
             'DEMO-K1C-0002', 4, 'Báo lỗi nhiệt độ đầu in, hotend không nóng.',
-            ['part_k1c_hotend', 'part_k1c_belt', 'part_k1c_board'], promised_in=3,
+            ['part_k1c_hotend', 'part_k1c_belt', 'part_k1c_board'], 'fault_nozzle', promised_in=3,
             accessory_ids=[Command.set([ref('accessory_power_cord').id, ref('accessory_memory_card').id])],
         )
         days_over = (order.received_date - order.lot_id.warranty_end_date).days
@@ -174,7 +185,7 @@ class WarrantyDemo(models.AbstractModel):
         # 6. quá hẹn trả mà chưa xong
         order = repair(
             'DEMO-K3-0002', 12, 'Bàn nhiệt không lên nhiệt, máy báo lỗi nhiệt độ bàn.',
-            ['part_k3_heatbed'], promised_in=-4,
+            ['part_k3_heatbed'], 'fault_bed', promised_in=-4,
             accessory_ids=[Command.set([ref('accessory_power_cord').id, ref('accessory_build_plate').id])],
         )
         order.action_create_sale_order()
@@ -184,7 +195,7 @@ class WarrantyDemo(models.AbstractModel):
         order = repair(
             'DEMO-A1-0003', 30,
             'Máy báo tắc đầu phun liên tục dù đã thay đầu phun mới, hotend nóng không đều.',
-            [], promised_in=3, intake_channel='courier',
+            [], 'fault_nozzle', promised_in=3, intake_channel='courier',
             vendor_sent_date=today - timedelta(days=28), vendor_case_ref='BL-RMA-20417',
             vendor_returned_date=today - timedelta(days=14),
             accessory_ids=[Command.set([ref('accessory_power_cord').id, ref('accessory_build_plate').id])],
@@ -194,7 +205,7 @@ class WarrantyDemo(models.AbstractModel):
         # 8. gửi hãng quá 30 ngày mà hãng chưa trả
         order = repair(
             'DEMO-K1C-0003', 45, 'Máy không khởi động được sau khi cập nhật firmware, quạt quay rồi tắt.',
-            [], promised_in=-5,
+            [], 'fault_software', promised_in=-5,
             vendor_sent_date=today - timedelta(days=40), vendor_case_ref='CR-RMA-88213',
             accessory_ids=[Command.set([ref('accessory_power_cord').id, ref('accessory_original_box').id])],
         )
@@ -203,12 +214,120 @@ class WarrantyDemo(models.AbstractModel):
         # 9. máy mới mua lỗi phần cứng, đổi máy mới ngay trong hạn đổi
         order = repair(
             'DEMO-A1-0004', 3, 'Màn hình cảm ứng không nhận chạm, bàn in lệch ngay từ lần in đầu tiên.',
-            [], promised_in=1,
+            [], 'fault_sensor', promised_in=1,
             accessory_ids=[Command.set([ref('accessory_power_cord').id, ref('accessory_original_box').id])],
             condition_note='Máy còn nguyên hộp, vỏ không trầy.',
         )
-        order._exchange_for(lots['DEMO-A1-0005'])
+        order._exchange_for(lots['DEMO-A1-0010'])
         for picking in order.exchange_picking_ids:
             self._validate(picking)
         order.action_repair_start()
         order.action_repair_end()
+
+        def finished(serial, days_ago, took, promised, issue, parts, fault, **values):
+            # đã xong sau `took` ngày kể từ ngày nhận, hẹn trả sau `promised` ngày
+            order = repair(serial, days_ago, issue, parts, fault, promised_in=promised - days_ago, **values)
+            if parts:
+                order.action_create_sale_order()
+            order.action_repair_start()
+            order.action_repair_end()
+            order.done_date = order.received_date + timedelta(days=took)
+            return order
+
+        finished(
+            'DEMO-A1-0006', 172, 3, 4, 'Đầu in tắc liên tục, đùn nhựa không đều.',
+            ['part_a1_hotend'], 'fault_nozzle',
+        )
+        finished(
+            'DEMO-S4-0005', 165, 5, 4, 'Film FEP bị đục, mặt in dính không đều.',
+            ['part_s4_fep'], 'fault_screen',
+        )
+        finished(
+            'DEMO-K1C-0005', 160, 2, 3, 'Đầu in tắc, máy báo lỗi nhiệt độ hotend.',
+            ['part_k1c_hotend'], 'fault_nozzle',
+        )
+        finished(
+            'DEMO-K3-0005', 158, 4, 5, 'Bàn nhiệt không nóng, máy báo lỗi nhiệt độ bàn.',
+            ['part_k3_heatbed'], 'fault_bed', intake_channel='courier',
+        )
+        finished(
+            'DEMO-A1-0008', 148, 3, 3, 'Đầu phun nghẹt, hotend nóng không đều.',
+            ['part_a1_hotend', 'part_a1_nozzle'], 'fault_nozzle',
+        )
+        finished(
+            'DEMO-K1C-0004', 125, 6, 4, 'Dây đai trục X bị chùng, bản in bị lệch lớp.',
+            ['part_k1c_belt'], 'fault_mechanical',
+        )
+        finished(
+            'DEMO-S4-0004', 140, 2, 3, 'Màn LCD bị sọc dọc, mất chi tiết khi in.',
+            ['part_s4_lcd'], 'fault_screen',
+        )
+        finished(
+            'DEMO-K3-0003', 133, 3, 3, 'Đầu in tắc, nhựa không ra.',
+            ['part_k3_hotend'], 'fault_nozzle',
+        )
+        finished(
+            'DEMO-A1-0005', 115, 4, 3, 'Máy tự khởi động lại giữa lúc in, nghi lỗi bo mạch.',
+            ['part_a1_mainboard'], 'fault_board',
+        )
+        finished(
+            'DEMO-K3-0004', 110, 2, 3, 'Tấm in từ tính bong, bản in không dính.',
+            ['part_k3_plate'], 'fault_mechanical', intake_channel='onsite',
+        )
+        finished(
+            'DEMO-S4-0006', 100, 3, 5, 'Màn LCD không sáng một nửa, film FEP rách.',
+            ['part_s4_lcd', 'part_s4_fep'], 'fault_screen',
+        )
+        finished(
+            'DEMO-K1C-0004', 75, 3, 3, 'Máy không lên nguồn sau khi mất điện.',
+            ['part_k1c_board'], 'fault_board',
+        )
+        finished(
+            'DEMO-K3-0002', 70, 5, 4, 'Đầu in tắc, máy dừng giữa chừng.',
+            ['part_k3_hotend'], 'fault_nozzle',
+        )
+        finished(
+            'DEMO-K1C-0001', 55, 2, 3, 'Máy treo ở logo sau khi cập nhật firmware.',
+            [], 'fault_software',
+        )
+        finished(
+            'DEMO-A1-0007', 45, 2, 3, 'Máy báo lỗi AMS không nhận cuộn nhựa, đã thử cập nhật firmware.',
+            [], 'fault_software',
+        )
+        finished(
+            'DEMO-K1C-0007', 40, 3, 3, 'Đầu in không lên nhiệt, quạt hotend kêu to.',
+            ['part_k1c_hotend'], 'fault_nozzle',
+        )
+        finished(
+            'DEMO-A1-0005', 35, 2, 3, 'Máy báo lỗi cảm biến, tem bảo hành đã bị bóc.',
+            [], 'fault_sensor', seal_broken=True, refusal_reason_id=ref('reason_opened').id,
+        )
+        finished(
+            'DEMO-A1-0009', 20, 1, 2, 'Bàn in lệch, cần cân bàn lại.',
+            [], 'fault_sensor', intake_channel='onsite',
+        )
+        finished(
+            'DEMO-S4-0003', 18, 4, 3, 'Máy không nhận lệnh in, màn hình đứng hình.',
+            ['part_s4_board'], 'fault_board',
+        )
+
+        order = repair(
+            'DEMO-K3-0003', 6, 'Đầu in lại tắc sau lần sửa trước.', ['part_k3_hotend'], 'fault_nozzle',
+            promised_in=2,
+        )
+        order.action_create_sale_order()
+        order.action_repair_start()
+
+        order = repair(
+            'DEMO-K1C-0005', 5, 'Dây đai trục Y kêu và trượt khi in nhanh.', ['part_k1c_belt'], 'fault_mechanical',
+            promised_in=-2,
+        )
+        order.action_create_sale_order()
+        order._action_repair_confirm()
+
+        repair(
+            'DEMO-S4-0004', 28, 'Khách hỏi giá thay màn LCD rồi không sửa nữa.', [], 'fault_screen',
+        ).action_repair_cancel()
+        repair(
+            'DEMO-K3-0004', 14, 'Khách tự xử lý được lỗi cân bàn nên huỷ lệnh.', [], 'fault_sensor',
+        ).action_repair_cancel()
