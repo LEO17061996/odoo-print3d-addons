@@ -15,7 +15,8 @@ class WarrantyPartReport(models.Model):
     warranty_covered = fields.Boolean(string='Covered by Warranty', readonly=True)
     date = fields.Date(string='Returned On', readonly=True)
     quantity = fields.Float(string='Quantity', readonly=True)
-    amount = fields.Float(string='Amount', readonly=True)
+    currency_id = fields.Many2one('res.currency', readonly=True)
+    amount = fields.Monetary(string='Amount', readonly=True)
 
     _depends = {
         'repair.order': ['product_id', 'company_id', 'state', 'done_date'],
@@ -24,6 +25,7 @@ class WarrantyPartReport(models.Model):
         ],
         'sale.order.line': ['order_id', 'price_unit'],
         'sale.order': ['state'],
+        'res.company': ['currency_id'],
     }
 
     @property
@@ -35,6 +37,7 @@ class WarrantyPartReport(models.Model):
                    move.product_id AS product_id,
                    repair.product_id AS repair_product_id,
                    repair.company_id AS company_id,
+                   company.currency_id AS currency_id,
                    move.warranty_covered AS warranty_covered,
                    repair.done_date AS date,
                    move.quantity AS quantity,
@@ -42,6 +45,7 @@ class WarrantyPartReport(models.Model):
                         ELSE COALESCE(line.price_unit, 0) * move.quantity END AS amount
               FROM stock_move move
               JOIN repair_order repair ON repair.id = move.repair_id
+              JOIN res_company company ON company.id = repair.company_id
               LEFT JOIN sale_order_line line ON line.id = move.sale_line_id
               LEFT JOIN sale_order quote ON quote.id = line.order_id
              WHERE repair.state = 'done' AND move.state = 'done' AND move.repair_line_type = 'add'
