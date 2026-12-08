@@ -233,6 +233,7 @@ class RepairOrder(models.Model):
     @api.model_create_multi
     def create(self, vals_list):
         self._check_exchange_links(vals_list)
+        self._check_done_date_by_hand(vals_list)
         repairs = super().create(vals_list)
         for repair, vals in zip(repairs, vals_list):
             if 'warranty_decision' in vals:
@@ -243,9 +244,9 @@ class RepairOrder(models.Model):
 
     def write(self, vals):
         self._check_exchange_links([vals])
-        if 'done_date' in vals and not self.env.su:
-            raise UserError(self.env._('The return date is set when the repair is done and cannot be changed by hand.'))
+        self._check_done_date_by_hand([vals])
         finishing = self.filtered(lambda r: r.state != 'done') if vals.get('state') == 'done' else self.browse()
+        leaving = self.filtered(lambda r: r.state == 'done') if vals.get('state', 'done') != 'done' else self.browse()
         if vals.get('state') == 'done':
             self._check_not_at_vendor()
         if VENDOR_FIELDS & vals.keys() and any(repair.state in ('done', 'cancel') for repair in self):
@@ -276,6 +277,8 @@ class RepairOrder(models.Model):
             res = super().write(vals)
         if finishing:
             super(RepairOrder, finishing).write({'done_date': fields.Date.context_today(self)})
+        if leaving:
+            super(RepairOrder, leaving).write({'done_date': False})
         self._clear_unneeded_reason()
         self.filtered(lambda r: r.state not in ('draft', 'cancel'))._check_refusal_reason()
         return res
@@ -300,6 +303,10 @@ class RepairOrder(models.Model):
             raise UserError(self.env._(
                 'The machine is still at the vendor. Enter the date the vendor returned it before ending the repair.'
             ))
+
+    def _check_done_date_by_hand(self, vals_list):
+        if not self.env.su and any('done_date' in vals for vals in vals_list):
+            raise UserError(self.env._('The return date is set when the repair is done and cannot be changed by hand.'))
 
     def _check_exchange_links(self, vals_list):
         if not self.env.su and any(EXCHANGE_LINK_FIELDS & vals.keys() for vals in vals_list):
