@@ -94,6 +94,7 @@
             <filter name="filter_late" position="after">
                 <filter name="is_late" string="Late Return" domain="[('is_late', '=', True)]"/>
                 <filter name="was_late" string="Returned Late" domain="[('was_late', '=', True)]"/>
+                <filter name="received_date" string="Received On" date="received_date"/>
             </filter>
             <filter name="status" position="after">
                 <filter name="group_fault_type" string="Fault Type" domain="[]"

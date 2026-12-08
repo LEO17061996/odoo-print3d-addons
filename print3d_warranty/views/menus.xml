@@ -10,6 +10,15 @@
     <menuitem id="warranty_menu_lookup" name="Serial Lookup" parent="warranty_menu_root"
               action="stock_lot_lookup_action" sequence="10"/>
 
+    <menuitem id="warranty_menu_reports" name="Reports" parent="warranty_menu_root"
+              groups="group_warranty_manager" sequence="15"/>
+
+    <menuitem id="warranty_menu_report_repairs" name="Repair Orders" parent="warranty_menu_reports"
+              action="warranty_report_repair_action" groups="group_warranty_manager" sequence="10"/>
+
+    <menuitem id="warranty_menu_report_parts" name="Replaced Parts" parent="warranty_menu_reports"
+              action="warranty_report_part_action" groups="group_warranty_manager" sequence="20"/>
+
     <menuitem id="warranty_menu_configuration" name="Configuration" parent="warranty_menu_root"
               groups="group_warranty_manager" sequence="20"/>
 

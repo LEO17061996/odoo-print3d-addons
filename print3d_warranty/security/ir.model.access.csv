@@ -7,3 +7,4 @@ access_warranty_refusal_reason_manager,print3d.warranty.refusal.reason manager,m
 access_warranty_exchange_manager,print3d.warranty.exchange manager,model_print3d_warranty_exchange,group_warranty_manager,1,1,1,1
 access_warranty_fault_type_user,print3d.warranty.fault.type user,model_print3d_warranty_fault_type,group_warranty_user,1,0,0,0
 access_warranty_fault_type_manager,print3d.warranty.fault.type manager,model_print3d_warranty_fault_type,group_warranty_manager,1,1,1,1
+access_warranty_part_report_manager,print3d.warranty.part.report manager,model_print3d_warranty_part_report,group_warranty_manager,1,0,0,0
