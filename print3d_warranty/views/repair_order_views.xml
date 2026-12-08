@@ -41,6 +41,8 @@
                         <field name="fault_type_id" options="{'no_create': True}"
                                readonly="state in ('done', 'cancel')"
                                required="state == 'under_repair'"/>
+                        <field name="done_date" invisible="not done_date"/>
+                        <field name="processing_days" invisible="not done_date"/>
                     </group>
                 </group>
             </xpath>
@@ -56,10 +58,10 @@
         <field name="inherit_id" ref="repair.view_repair_order_tree"/>
         <field name="arch" type="xml">
             <list position="attributes">
-                <attribute name="decoration-danger">is_overdue</attribute>
+                <attribute name="decoration-danger">is_late</attribute>
             </list>
             <field name="name" position="after">
-                <field name="is_overdue" column_invisible="1"/>
+                <field name="is_late" column_invisible="1"/>
                 <field name="received_date" optional="show"/>
                 <field name="promised_date" optional="show"/>
             </field>
@@ -81,6 +83,26 @@
                        decoration-warning="warranty_decision == 'out_of_warranty'"
                        decoration-danger="warranty_decision == 'refused'"/>
             </field>
+        </field>
+    </record>
+
+    <record id="repair_order_view_search_warranty" model="ir.ui.view">
+        <field name="name">repair.order.search.warranty</field>
+        <field name="model">repair.order</field>
+        <field name="inherit_id" ref="repair.view_repair_order_form_filter"/>
+        <field name="arch" type="xml">
+            <filter name="filter_late" position="after">
+                <filter name="is_late" string="Late Return" domain="[('is_late', '=', True)]"/>
+                <filter name="was_late" string="Returned Late" domain="[('was_late', '=', True)]"/>
+            </filter>
+            <filter name="status" position="after">
+                <filter name="group_fault_type" string="Fault Type" domain="[]"
+                        context="{'group_by': 'fault_type_id'}"/>
+                <filter name="group_decision" string="Decision" domain="[]"
+                        context="{'group_by': 'warranty_decision'}"/>
+                <filter name="group_received_month" string="Received Month" domain="[]"
+                        context="{'group_by': 'received_date:month'}"/>
+            </filter>
         </field>
     </record>
 

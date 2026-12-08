@@ -47,7 +47,12 @@ class RepairOrder(models.Model):
     condition_note = fields.Text(string='Outside Condition')
     seal_broken = fields.Boolean(string='Warranty Seal Broken or Missing')
     promised_date = fields.Date(string='Promised Return')
-    is_overdue = fields.Boolean(compute='_compute_is_overdue')
+    is_late = fields.Boolean(string='Late Return', compute='_compute_is_late', search='_search_is_late')
+    done_date = fields.Date(string='Returned On', readonly=True, copy=False)
+    processing_days = fields.Integer(
+        string='Processing Days', compute='_compute_processing_days', store=True, aggregator='avg',
+    )
+    was_late = fields.Boolean(string='Returned Late', compute='_compute_was_late', store=True)
     warranty_can_decide = fields.Boolean(compute='_compute_warranty_can_decide')
 
     received_warranty_state = fields.Selection(
@@ -84,13 +89,34 @@ class RepairOrder(models.Model):
 
     @api.depends('promised_date', 'state')
     @api.depends_context('tz', 'uid')
-    def _compute_is_overdue(self):
+    def _compute_is_late(self):
         today = fields.Date.context_today(self)
         for repair in self:
-            repair.is_overdue = bool(
+            repair.is_late = bool(
                 repair.promised_date and repair.promised_date < today
                 and repair.state not in ('done', 'cancel')
             )
+
+    def _search_is_late(self, operator, value):
+        if operator not in ('=', '!=') or not isinstance(value, bool):
+            return NotImplemented
+        today = fields.Date.context_today(self)
+        if (operator == '=') == value:
+            return Domain([('promised_date', '<', today), ('state', 'not in', ('done', 'cancel'))])
+        return (
+            Domain('promised_date', '=', False) | Domain('promised_date', '>=', today)
+            | Domain('state', 'in', ('done', 'cancel'))
+        )
+
+    @api.depends('done_date', 'received_date')
+    def _compute_processing_days(self):
+        for repair in self:
+            repair.processing_days = (repair.done_date - repair.received_date).days if repair.done_date else 0
+
+    @api.depends('done_date', 'promised_date')
+    def _compute_was_late(self):
+        for repair in self:
+            repair.was_late = bool(repair.done_date and repair.promised_date and repair.done_date > repair.promised_date)
 
     @api.depends('vendor_sent_date', 'vendor_returned_date')
     def _compute_vendor_state(self):
@@ -217,6 +243,9 @@ class RepairOrder(models.Model):
 
     def write(self, vals):
         self._check_exchange_links([vals])
+        if 'done_date' in vals and not self.env.su:
+            raise UserError(self.env._('The return date is set when the repair is done and cannot be changed by hand.'))
+        finishing = self.filtered(lambda r: r.state != 'done') if vals.get('state') == 'done' else self.browse()
         if vals.get('state') == 'done':
             self._check_not_at_vendor()
         if VENDOR_FIELDS & vals.keys() and any(repair.state in ('done', 'cancel') for repair in self):
@@ -245,6 +274,8 @@ class RepairOrder(models.Model):
                 self._check_decision_rights()
         else:
             res = super().write(vals)
+        if finishing:
+            super(RepairOrder, finishing).write({'done_date': fields.Date.context_today(self)})
         self._clear_unneeded_reason()
         self.filtered(lambda r: r.state not in ('draft', 'cancel'))._check_refusal_reason()
         return res
