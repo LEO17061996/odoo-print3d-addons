@@ -249,8 +249,7 @@ class RepairOrder(models.Model):
         leaving = self.filtered(lambda r: r.state == 'done') if vals.get('state', 'done') != 'done' else self.browse()
         if vals.get('state') == 'done':
             self._check_not_at_vendor()
-            if not vals.get('fault_type_id'):
-                self._check_fault_type_chosen()
+            self._check_fault_type_chosen(vals)
         if VENDOR_FIELDS & vals.keys() and any(repair.state in ('done', 'cancel') for repair in self):
             raise UserError(self.env._('The vendor details can no longer change on a finished or cancelled repair.'))
         if 'lot_id' in vals and any(
@@ -306,8 +305,14 @@ class RepairOrder(models.Model):
                 'The machine is still at the vendor. Enter the date the vendor returned it before ending the repair.'
             ))
 
-    def _check_fault_type_chosen(self):
-        if not self.env.su and any(not repair.fault_type_id for repair in self):
+    def _check_fault_type_chosen(self, vals):
+        if self.env.su:
+            return
+        if 'fault_type_id' in vals:
+            chosen = bool(vals['fault_type_id'])
+        else:
+            chosen = all(repair.fault_type_id for repair in self)
+        if not chosen:
             raise UserError(self.env._('Choose a fault type before finishing the repair.'))
 
     def _check_done_date_by_hand(self, vals_list):
