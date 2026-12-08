@@ -163,10 +163,6 @@ class RepairOrder(models.Model):
             if repair.warranty_decision != repair.warranty_suggestion:
                 super(RepairOrder, repair).write({'warranty_decision': repair.warranty_suggestion})
 
-    def _action_repair_confirm(self):
-        self.filtered(lambda r: r.state == 'draft')._check_refusal_reason()
-        return super()._action_repair_confirm()
-
     def _can_decide(self):
         return self.env.su or self.env.user.has_group(MANAGER_GROUP)
 
