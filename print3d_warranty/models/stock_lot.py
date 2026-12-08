@@ -46,6 +46,8 @@ class StockLot(models.Model):
     warranty_days_left = fields.Integer(string='Days Left', compute='_compute_warranty_status')
     can_exchange = fields.Boolean(compute='_compute_warranty_status')
     warranty_can_edit = fields.Boolean(compute='_compute_warranty_can_edit')
+    exchanged_to_lot_id = fields.Many2one('stock.lot', string='Exchanged To', readonly=True, copy=False)
+    exchanged_from_lot_id = fields.Many2one('stock.lot', string='Exchanged From', readonly=True, copy=False)
 
     @api.depends('warranty_start_date', 'warranty_months')
     def _compute_warranty_end_date(self):
