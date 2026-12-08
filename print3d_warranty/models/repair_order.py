@@ -63,6 +63,9 @@ class RepairOrder(models.Model):
     refusal_reason_id = fields.Many2one(
         'print3d.warranty.refusal.reason', string='Refusal Reason', tracking=True, copy=False,
     )
+    fault_type_id = fields.Many2one(
+        'print3d.warranty.fault.type', string='Fault Type', tracking=True, copy=False,
+    )
 
     vendor_sent_date = fields.Date(string='Sent to Vendor On', tracking=True, copy=False)
     vendor_case_ref = fields.Char(string='Vendor Case Reference', tracking=True, copy=False)
@@ -222,6 +225,10 @@ class RepairOrder(models.Model):
             repair._has_live_exchange() and repair.lot_id.id != vals['lot_id'] for repair in self
         ):
             raise UserError(self.env._('The serial number cannot change after the machine was exchanged.'))
+        if 'fault_type_id' in vals and any(
+            repair.state in ('done', 'cancel') and repair.fault_type_id.id != vals['fault_type_id'] for repair in self
+        ):
+            raise UserError(self.env._('The fault type can no longer change on a finished or cancelled repair.'))
         changes_conclusion = CONCLUSION_FIELDS & vals.keys()
         if not changes_conclusion and 'state' not in vals:
             return super().write(vals)

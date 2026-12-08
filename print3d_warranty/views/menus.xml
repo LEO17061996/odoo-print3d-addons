@@ -21,4 +21,7 @@
 
     <menuitem id="warranty_menu_refusal_reasons" name="Warranty Refusal Reasons" parent="warranty_menu_configuration"
               action="warranty_refusal_reason_action" sequence="30"/>
+
+    <menuitem id="warranty_menu_fault_types" name="Fault Types" parent="warranty_menu_configuration"
+              action="warranty_fault_type_action" sequence="40"/>
 </odoo>

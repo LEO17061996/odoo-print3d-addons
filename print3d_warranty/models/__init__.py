@@ -1,5 +1,6 @@
 from . import accessory
 from . import refusal_reason
+from . import fault_type
 from . import product_template
 from . import product_product
 from . import stock_lot

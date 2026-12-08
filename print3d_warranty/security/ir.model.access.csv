@@ -5,3 +5,5 @@ access_warranty_accessory_manager,print3d.warranty.accessory manager,model_print
 access_warranty_refusal_reason_user,print3d.warranty.refusal.reason user,model_print3d_warranty_refusal_reason,group_warranty_user,1,0,0,0
 access_warranty_refusal_reason_manager,print3d.warranty.refusal.reason manager,model_print3d_warranty_refusal_reason,group_warranty_manager,1,1,1,1
 access_warranty_exchange_manager,print3d.warranty.exchange manager,model_print3d_warranty_exchange,group_warranty_manager,1,1,1,1
+access_warranty_fault_type_user,print3d.warranty.fault.type user,model_print3d_warranty_fault_type,group_warranty_user,1,0,0,0
+access_warranty_fault_type_manager,print3d.warranty.fault.type manager,model_print3d_warranty_fault_type,group_warranty_manager,1,1,1,1

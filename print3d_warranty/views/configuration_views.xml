@@ -47,4 +47,28 @@
             </p>
         </field>
     </record>
+
+    <record id="warranty_fault_type_view_list" model="ir.ui.view">
+        <field name="name">print3d.warranty.fault.type.list</field>
+        <field name="model">print3d.warranty.fault.type</field>
+        <field name="arch" type="xml">
+            <list string="Fault Types" editable="bottom">
+                <field name="name"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="warranty_fault_type_action" model="ir.actions.act_window">
+        <field name="name">Fault Types</field>
+        <field name="res_model">print3d.warranty.fault.type</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No fault types yet
+            </p>
+            <p>
+                Add the kinds of faults staff can choose while inspecting a machine.
+            </p>
+        </field>
+    </record>
 </odoo>
