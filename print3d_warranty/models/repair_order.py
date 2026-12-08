@@ -163,6 +163,15 @@ class RepairOrder(models.Model):
             if repair.warranty_decision != repair.warranty_suggestion:
                 super(RepairOrder, repair).write({'warranty_decision': repair.warranty_suggestion})
 
+    def action_repair_cancel_draft(self):
+        # trong lúc huỷ, số sê-ri có thể đã đổi: mở lại thì kết luận và giá theo gợi ý hiện tại
+        with self.move_ids._reprice_on_change():
+            res = super().action_repair_cancel_draft()
+            for repair in self.filtered(lambda r: r.warranty_decision != r.warranty_suggestion):
+                super(RepairOrder, repair).write({'warranty_decision': repair.warranty_suggestion})
+        self._clear_unneeded_reason()
+        return res
+
     def _can_decide(self):
         return self.env.su or self.env.user.has_group(MANAGER_GROUP)
 

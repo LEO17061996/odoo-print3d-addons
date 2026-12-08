@@ -11,7 +11,7 @@ class StockMove(models.Model):
     warranty_covered = fields.Boolean(string='Warranty', compute='_compute_warranty_covered', store=True)
 
     @api.depends(
-        'repair_line_type', 'product_id.warranty_months',
+        'repair_line_type', 'product_id.warranty_months', 'repair_id.state',
         'repair_id.warranty_decision', 'repair_id.warranty_suggestion',
         'repair_id.received_date', 'repair_id.lot_id.warranty_start_date',
     )
