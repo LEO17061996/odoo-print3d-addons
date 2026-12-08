@@ -7,7 +7,7 @@
             <pivot string="Repair Orders">
                 <field name="product_id" type="row"/>
                 <field name="warranty_decision" type="col"/>
-                <field name="processing_days" type="measure"/>
+                <field name="processing_days" type="measure" widget="float"/>
             </pivot>
         </field>
     </record>
@@ -19,6 +19,7 @@
             <graph string="Repair Orders" type="bar" stacked="1">
                 <field name="product_id"/>
                 <field name="warranty_decision"/>
+                <field name="processing_days" type="measure" widget="float"/>
             </graph>
         </field>
     </record>
@@ -28,7 +29,8 @@
         <field name="res_model">repair.order</field>
         <field name="view_mode">pivot,graph,list</field>
         <field name="search_view_id" ref="repair.view_repair_order_form_filter"/>
-        <field name="context">{'search_default_filter_done': 1, 'pivot_measures': ['__count', 'processing_days']}</field>
+        <field name="context">{'search_default_filter_done': 1, 'pivot_measures': ['__count', 'processing_days'],
+            'graph_measure': '__count'}</field>
     </record>
 
     <record id="warranty_report_repair_action_pivot" model="ir.actions.act_window.view">
