@@ -11,7 +11,7 @@
             </div>
             <div class="oe_title" position="after">
                 <div class="alert alert-info" role="alert" invisible="not can_exchange or exchanged_to_lot_id">
-                    Can be exchanged for a new unit until <field name="exchange_end_date"/>
+                    Can be exchanged for a new unit until <field name="exchange_end_date" options="{'numeric': True}"/>
                 </div>
             </div>
             <field name="partner_ids" position="attributes">
