@@ -27,7 +27,7 @@ msgstr "'Phiếu tiếp nhận - %s' % object.name"
 msgid ""
 "A repair cannot be created as finished. Create it as a draft, then go "
 "through the steps."
-msgstr "Không tạo lệnh sửa chữa ở trạng thái đã sửa. Tạo ở nháp rồi làm theo từng bước."
+msgstr "Không tạo được lệnh sửa chữa ở trạng thái Đã sửa. Tạo lệnh ở trạng thái Mới rồi làm lần lượt từng bước."
 
 #. module: print3d_warranty
 #: model:print3d.warranty.accessory,name:print3d_warranty.accessory_ams
