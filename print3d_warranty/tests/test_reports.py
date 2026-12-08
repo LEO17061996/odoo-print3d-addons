@@ -6,7 +6,7 @@ from lxml import etree
 
 from odoo import Command, fields
 from odoo.exceptions import AccessError, UserError
-from odoo.tests import new_test_user, tagged
+from odoo.tests import Form, new_test_user, tagged
 from odoo.tests.common import TransactionCase
 from odoo.tools.safe_eval import safe_eval
 
@@ -166,17 +166,6 @@ class TestReports(TransactionCase):
             'draft': False, 'confirmed': False, 'under_repair': True, 'done': False, 'cancel': False,
         })
 
-    def test_server_does_not_block_finishing_without_fault_type(self):
-        # kiểm bắt buộc chỉ ở giao diện, vì test M2 và M3 kết thúc phiếu không có nhóm lỗi
-        for step in ('action_repair_end', 'action_repair_done'):
-            with self.subTest(step=step):
-                repair = self._under_repair()
-                getattr(repair, step)()
-                self.assertEqual(repair.state, 'done')
-        written = self._under_repair()
-        written.write({'state': 'done'})
-        self.assertEqual(written.state, 'done')
-
     def test_can_finish_with_fault_type_by_every_path(self):
         by_button = self._under_repair(fault_type_id=self.fault.id)
         by_button.action_repair_end()
@@ -186,6 +175,98 @@ class TestReports(TransactionCase):
         by_write.write({'state': 'done'})
         for repair in (by_button, by_done, by_write):
             self.assertEqual(repair.state, 'done')
+
+    def test_staff_can_save_a_new_repair_from_the_form(self):
+        # form gửi cả `exchange_picking_ids` rỗng khi lưu lệnh mới
+        lot = self._lot()
+        form = Form(self.env['repair.order'].with_user(self.staff))
+        form.product_id = self.printer
+        form.lot_id = lot
+        repair = form.save()
+        self.assertTrue(repair.id)
+        self.assertEqual(repair.lot_id, lot)
+        self.assertEqual(repair.state, 'draft')
+        self.assertFalse(repair.exchange_picking_ids)
+        self.assertFalse(repair.exchange_lot_id)
+
+    def test_staff_still_cannot_write_exchange_links(self):
+        lot = self._lot()
+        picking = self.env['stock.picking'].create({'picking_type_id': self.warehouse.int_type_id.id})
+        repair = self._repair(lot)
+        for values in ({'exchange_lot_id': lot.id}, {'exchange_picking_ids': [Command.set(picking.ids)]}):
+            with self.subTest(values=list(values)):
+                with self.assertRaises(AccessError):
+                    repair.with_user(self.staff).write(values)
+                with self.assertRaises(AccessError):
+                    self.env['repair.order'].with_user(self.staff).create({
+                        'product_id': self.printer.id, 'lot_id': lot.id, **values,
+                    })
+        self.assertFalse(repair.exchange_picking_ids)
+        self.assertFalse(repair.exchange_lot_id)
+
+    def test_server_blocks_finishing_without_fault_type(self):
+        for user in (self.staff, self.manager):
+            for how in ('button', 'write'):
+                with self.subTest(user=user.login, how=how):
+                    repair = self._under_repair().with_user(user)
+                    with self.assertRaises(UserError) as caught:
+                        if how == 'button':
+                            repair.action_repair_end()
+                        else:
+                            repair.write({'state': 'done'})
+                    self.assertNotIsInstance(caught.exception, AccessError)
+                    self.assertEqual(repair.state, 'under_repair')
+                    self.assertFalse(repair.done_date)
+
+    def test_user_can_finish_once_the_fault_type_is_chosen(self):
+        for user in (self.staff, self.manager):
+            for how in ('button', 'write'):
+                with self.subTest(user=user.login, how=how):
+                    repair = self._under_repair().with_user(user)
+                    repair.fault_type_id = self.fault
+                    if how == 'button':
+                        repair.action_repair_end()
+                    else:
+                        repair.write({'state': 'done'})
+                    self.assertEqual(repair.state, 'done')
+
+    def test_superuser_can_finish_without_fault_type(self):
+        # dữ liệu mẫu chạy với quyền su
+        by_button = self._under_repair().sudo()
+        by_button.action_repair_end()
+        by_write = self._under_repair().sudo()
+        by_write.write({'state': 'done'})
+        for repair in (by_button, by_write):
+            self.assertEqual(repair.state, 'done')
+            self.assertFalse(repair.fault_type_id)
+
+    # --- xác nhận sửa chữa: máy của khách và hộp thiếu tồn kho ---
+
+    def _customer_lot(self):
+        lot = self._lot(SOLD)
+        self.env['stock.quant']._update_available_quantity(self.printer, self.stock_location, -1.0, lot_id=lot)
+        return lot
+
+    def test_validate_customer_machine_confirms_without_dialog(self):
+        for user in (self.staff, self.manager):
+            with self.subTest(user=user.login):
+                repair = self._repair(self._customer_lot()).with_user(user)
+                result = repair.action_validate()
+                self.assertNotIsInstance(result, dict)
+                self.assertEqual(repair.state, 'confirmed')
+
+    def test_validate_machine_in_own_stock_is_left_to_core(self):
+        lot = self._lot(SOLD)
+        repair = self._repair(lot)
+        self.assertNotIsInstance(repair.action_validate(), dict)
+        self.assertEqual(repair.state, 'confirmed')
+        other_shelf = self.env['stock.location'].create({
+            'name': 'Report other shelf', 'location_id': self.stock_location.id, 'usage': 'internal',
+        })
+        elsewhere = self._repair(self._lot(SOLD), product_location_src_id=other_shelf.id)
+        result = elsewhere.action_validate()
+        self.assertEqual(result['res_model'], 'stock.warn.insufficient.qty.repair')
+        self.assertEqual(elsewhere.state, 'draft')
 
     def test_cancelling_does_not_need_a_fault_type(self):
         repair = self._repair()

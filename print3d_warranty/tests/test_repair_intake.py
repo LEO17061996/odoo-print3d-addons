@@ -399,6 +399,7 @@ class TestRepairIntake(TransactionCase):
         self.assertEqual(repair.refusal_reason_id, self.reason)
         repair.write({'refusal_reason_id': self.reason_2.id})
         self.assertEqual(repair.refusal_reason_id, self.reason_2)
+        repair.fault_type_id = self.env.ref('print3d_warranty.fault_other')
         repair.action_repair_end()
         self.assertEqual(repair.state, 'done')
 
@@ -427,6 +428,7 @@ class TestRepairIntake(TransactionCase):
     def _finish(self, repair):
         repair.action_validate()
         repair.action_repair_start()
+        repair.fault_type_id = self.env.ref('print3d_warranty.fault_other')
         repair.action_repair_end()
         self.assertEqual(repair.state, 'done')
 

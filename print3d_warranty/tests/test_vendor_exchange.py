@@ -141,6 +141,7 @@ class TestVendorExchange(TransactionCase):
     def _finish(self, repair):
         repair.action_validate()
         repair.action_repair_start()
+        repair.fault_type_id = self.env.ref('print3d_warranty.fault_other')
         repair.action_repair_end()
         self.assertEqual(repair.state, 'done')
 
@@ -273,7 +274,9 @@ class TestVendorExchange(TransactionCase):
         self.assertFalse(repair.vendor_overdue)
         repair.action_validate()
         repair.action_repair_start()
-        self._assert_user_error(repair.action_repair_end)
+        repair.fault_type_id = self.env.ref('print3d_warranty.fault_other')
+        with self.assertRaisesRegex(UserError, 'still at the vendor'):
+            repair.action_repair_end()
         self.assertEqual(repair.state, 'under_repair')
         repair.vendor_returned_date = RECEIVED + timedelta(days=14)
         repair.action_repair_end()
@@ -659,6 +662,7 @@ class TestVendorExchange(TransactionCase):
         repair.action_repair_start()
         self._exchange(repair, new)
         self.assertEqual(repair.state, 'under_repair')
+        repair.fault_type_id = self.env.ref('print3d_warranty.fault_other')
         repair.action_repair_end()
         self.assertEqual(repair.state, 'done')
 
