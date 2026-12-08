@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261203\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 18:23+0000\n"
-"PO-Revision-Date: 2026-12-08 18:23+0000\n"
+"POT-Creation-Date: 2026-12-08 20:09+0000\n"
+"PO-Revision-Date: 2026-12-08 20:09+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -45,14 +45,25 @@ msgstr ""
 
 #. module: print3d_warranty
 #: model:ir.model.fields,field_description:print3d_warranty.field_print3d_warranty_accessory__active
+#: model:ir.model.fields,field_description:print3d_warranty.field_print3d_warranty_fault_type__active
 #: model:ir.model.fields,field_description:print3d_warranty.field_print3d_warranty_refusal_reason__active
 msgid "Active"
+msgstr ""
+
+#. module: print3d_warranty
+#: model_terms:ir.actions.act_window,help:print3d_warranty.warranty_fault_type_action
+msgid "Add the kinds of faults staff can choose while inspecting a machine."
 msgstr ""
 
 #. module: print3d_warranty
 #: model_terms:ir.actions.act_window,help:print3d_warranty.warranty_refusal_reason_action
 msgid ""
 "Add the reasons staff can pick when a repair is refused under warranty."
+msgstr ""
+
+#. module: print3d_warranty
+#: model:ir.model.fields,field_description:print3d_warranty.field_print3d_warranty_part_report__amount
+msgid "Amount"
 msgstr ""
 
 #. module: print3d_warranty
@@ -117,6 +128,11 @@ msgid "Bambu Lab A1 Textured PEI Plate"
 msgstr ""
 
 #. module: print3d_warranty
+#: model:print3d.warranty.fault.type,name:print3d_warranty.fault_bed
+msgid "Bed not heating or wrong temperature"
+msgstr ""
+
+#. module: print3d_warranty
 #: model_terms:ir.ui.view,arch_db:print3d_warranty.report_repair_intake_document
 msgid "Broken or missing"
 msgstr ""
@@ -166,13 +182,25 @@ msgid "Choose the serial number of the machine before exchanging it."
 msgstr ""
 
 #. module: print3d_warranty
+#: model:print3d.warranty.fault.type,name:print3d_warranty.fault_nozzle
+msgid "Clogged or leaking nozzle"
+msgstr ""
+
+#. module: print3d_warranty
+#: model:ir.model.fields,field_description:print3d_warranty.field_print3d_warranty_part_report__company_id
+msgid "Company"
+msgstr ""
+
+#. module: print3d_warranty
 #: model:ir.ui.menu,name:print3d_warranty.warranty_menu_configuration
 msgid "Configuration"
 msgstr ""
 
 #. module: print3d_warranty
+#: model:ir.model.fields,field_description:print3d_warranty.field_print3d_warranty_part_report__warranty_covered
 #: model:ir.model.fields.selection,name:print3d_warranty.selection__repair_order__warranty_decision__in_warranty
 #: model:ir.model.fields.selection,name:print3d_warranty.selection__repair_order__warranty_suggestion__in_warranty
+#: model_terms:ir.ui.view,arch_db:print3d_warranty.warranty_part_report_view_search
 msgid "Covered by Warranty"
 msgstr ""
 
@@ -204,6 +232,7 @@ msgstr ""
 #. module: print3d_warranty
 #: model:ir.model.fields,field_description:print3d_warranty.field_print3d_warranty_accessory__create_uid
 #: model:ir.model.fields,field_description:print3d_warranty.field_print3d_warranty_exchange__create_uid
+#: model:ir.model.fields,field_description:print3d_warranty.field_print3d_warranty_fault_type__create_uid
 #: model:ir.model.fields,field_description:print3d_warranty.field_print3d_warranty_refusal_reason__create_uid
 msgid "Created by"
 msgstr ""
@@ -211,6 +240,7 @@ msgstr ""
 #. module: print3d_warranty
 #: model:ir.model.fields,field_description:print3d_warranty.field_print3d_warranty_accessory__create_date
 #: model:ir.model.fields,field_description:print3d_warranty.field_print3d_warranty_exchange__create_date
+#: model:ir.model.fields,field_description:print3d_warranty.field_print3d_warranty_fault_type__create_date
 #: model:ir.model.fields,field_description:print3d_warranty.field_print3d_warranty_refusal_reason__create_date
 msgid "Created on"
 msgstr ""
@@ -232,6 +262,7 @@ msgstr ""
 
 #. module: print3d_warranty
 #: model:ir.model.fields,field_description:print3d_warranty.field_repair_order__warranty_decision
+#: model_terms:ir.ui.view,arch_db:print3d_warranty.repair_order_view_search_warranty
 msgid "Decision"
 msgstr ""
 
@@ -249,6 +280,8 @@ msgstr ""
 #: model:ir.model.fields,field_description:print3d_warranty.field_print3d_warranty_accessory__display_name
 #: model:ir.model.fields,field_description:print3d_warranty.field_print3d_warranty_demo__display_name
 #: model:ir.model.fields,field_description:print3d_warranty.field_print3d_warranty_exchange__display_name
+#: model:ir.model.fields,field_description:print3d_warranty.field_print3d_warranty_fault_type__display_name
+#: model:ir.model.fields,field_description:print3d_warranty.field_print3d_warranty_part_report__display_name
 #: model:ir.model.fields,field_description:print3d_warranty.field_print3d_warranty_refusal_reason__display_name
 #: model:ir.model.fields,field_description:print3d_warranty.field_product_product__display_name
 #: model:ir.model.fields,field_description:print3d_warranty.field_product_template__display_name
@@ -364,6 +397,19 @@ msgid "Expired"
 msgstr ""
 
 #. module: print3d_warranty
+#: model:ir.model.fields,field_description:print3d_warranty.field_repair_order__fault_type_id
+#: model_terms:ir.ui.view,arch_db:print3d_warranty.repair_order_view_search_warranty
+msgid "Fault Type"
+msgstr ""
+
+#. module: print3d_warranty
+#: model:ir.actions.act_window,name:print3d_warranty.warranty_fault_type_action
+#: model:ir.ui.menu,name:print3d_warranty.warranty_menu_fault_types
+#: model_terms:ir.ui.view,arch_db:print3d_warranty.warranty_fault_type_view_list
+msgid "Fault Types"
+msgstr ""
+
+#. module: print3d_warranty
 #: model:print3d.warranty.accessory,name:print3d_warranty.accessory_filament_spool
 msgid "Filament spool"
 msgstr ""
@@ -372,6 +418,8 @@ msgstr ""
 #: model:ir.model.fields,field_description:print3d_warranty.field_print3d_warranty_accessory__id
 #: model:ir.model.fields,field_description:print3d_warranty.field_print3d_warranty_demo__id
 #: model:ir.model.fields,field_description:print3d_warranty.field_print3d_warranty_exchange__id
+#: model:ir.model.fields,field_description:print3d_warranty.field_print3d_warranty_fault_type__id
+#: model:ir.model.fields,field_description:print3d_warranty.field_print3d_warranty_part_report__id
 #: model:ir.model.fields,field_description:print3d_warranty.field_print3d_warranty_refusal_reason__id
 #: model:ir.model.fields,field_description:print3d_warranty.field_product_product__id
 #: model:ir.model.fields,field_description:print3d_warranty.field_product_template__id
@@ -406,13 +454,9 @@ msgid "Intake"
 msgstr ""
 
 #. module: print3d_warranty
-#: model:ir.model.fields,field_description:print3d_warranty.field_repair_order__is_overdue
-msgid "Is Overdue"
-msgstr ""
-
-#. module: print3d_warranty
 #: model:ir.model.fields,field_description:print3d_warranty.field_print3d_warranty_accessory__write_uid
 #: model:ir.model.fields,field_description:print3d_warranty.field_print3d_warranty_exchange__write_uid
+#: model:ir.model.fields,field_description:print3d_warranty.field_print3d_warranty_fault_type__write_uid
 #: model:ir.model.fields,field_description:print3d_warranty.field_print3d_warranty_refusal_reason__write_uid
 msgid "Last Updated by"
 msgstr ""
@@ -420,8 +464,15 @@ msgstr ""
 #. module: print3d_warranty
 #: model:ir.model.fields,field_description:print3d_warranty.field_print3d_warranty_accessory__write_date
 #: model:ir.model.fields,field_description:print3d_warranty.field_print3d_warranty_exchange__write_date
+#: model:ir.model.fields,field_description:print3d_warranty.field_print3d_warranty_fault_type__write_date
 #: model:ir.model.fields,field_description:print3d_warranty.field_print3d_warranty_refusal_reason__write_date
 msgid "Last Updated on"
+msgstr ""
+
+#. module: print3d_warranty
+#: model:ir.model.fields,field_description:print3d_warranty.field_repair_order__is_late
+#: model_terms:ir.ui.view,arch_db:print3d_warranty.repair_order_view_search_warranty
+msgid "Late Return"
 msgstr ""
 
 #. module: print3d_warranty
@@ -437,9 +488,20 @@ msgid "Lot/Serial"
 msgstr ""
 
 #. module: print3d_warranty
+#: model:ir.model.fields,field_description:print3d_warranty.field_print3d_warranty_part_report__repair_product_id
+#: model_terms:ir.ui.view,arch_db:print3d_warranty.warranty_part_report_view_search
+msgid "Machine"
+msgstr ""
+
+#. module: print3d_warranty
 #: model:ir.actions.report,name:print3d_warranty.action_report_repair_intake
 #: model_terms:ir.ui.view,arch_db:print3d_warranty.report_repair_intake_document
 msgid "Machine Intake Slip"
+msgstr ""
+
+#. module: print3d_warranty
+#: model:print3d.warranty.fault.type,name:print3d_warranty.fault_board
+msgid "Mainboard or power supply"
 msgstr ""
 
 #. module: print3d_warranty
@@ -448,12 +510,23 @@ msgid "Manager"
 msgstr ""
 
 #. module: print3d_warranty
+#: model:print3d.warranty.fault.type,name:print3d_warranty.fault_mechanical
+msgid "Mechanics, belts, axes"
+msgstr ""
+
+#. module: print3d_warranty
 #: model:print3d.warranty.accessory,name:print3d_warranty.accessory_memory_card
 msgid "Memory card"
 msgstr ""
 
 #. module: print3d_warranty
+#: model_terms:ir.ui.view,arch_db:print3d_warranty.warranty_part_report_view_search
+msgid "Month"
+msgstr ""
+
+#. module: print3d_warranty
 #: model:ir.model.fields,field_description:print3d_warranty.field_print3d_warranty_accessory__name
+#: model:ir.model.fields,field_description:print3d_warranty.field_print3d_warranty_fault_type__name
 #: model:ir.model.fields,field_description:print3d_warranty.field_print3d_warranty_refusal_reason__name
 msgid "Name"
 msgstr ""
@@ -472,6 +545,11 @@ msgstr ""
 #. module: print3d_warranty
 #: model_terms:ir.actions.act_window,help:print3d_warranty.warranty_accessory_action
 msgid "No accessories yet"
+msgstr ""
+
+#. module: print3d_warranty
+#: model_terms:ir.actions.act_window,help:print3d_warranty.warranty_fault_type_action
+msgid "No fault types yet"
 msgstr ""
 
 #. module: print3d_warranty
@@ -537,6 +615,11 @@ msgid "Original box"
 msgstr ""
 
 #. module: print3d_warranty
+#: model:print3d.warranty.fault.type,name:print3d_warranty.fault_other
+msgid "Other"
+msgstr ""
+
+#. module: print3d_warranty
 #: model:ir.model.fields.selection,name:print3d_warranty.selection__repair_order__warranty_decision__out_of_warranty
 #: model:ir.model.fields.selection,name:print3d_warranty.selection__repair_order__warranty_suggestion__out_of_warranty
 msgid "Out of Warranty"
@@ -546,6 +629,17 @@ msgstr ""
 #: model:ir.model.fields,field_description:print3d_warranty.field_repair_order__condition_note
 #: model_terms:ir.ui.view,arch_db:print3d_warranty.report_repair_intake_document
 msgid "Outside Condition"
+msgstr ""
+
+#. module: print3d_warranty
+#: model_terms:ir.ui.view,arch_db:print3d_warranty.warranty_part_report_view_search
+msgid "Paid by Customer"
+msgstr ""
+
+#. module: print3d_warranty
+#: model:ir.model.fields,field_description:print3d_warranty.field_print3d_warranty_part_report__product_id
+#: model_terms:ir.ui.view,arch_db:print3d_warranty.warranty_part_report_view_search
+msgid "Part"
 msgstr ""
 
 #. module: print3d_warranty
@@ -566,6 +660,11 @@ msgstr ""
 #. module: print3d_warranty
 #: model_terms:ir.ui.view,arch_db:print3d_warranty.repair_order_view_form_warranty
 msgid "Print Intake Slip"
+msgstr ""
+
+#. module: print3d_warranty
+#: model:ir.model.fields,field_description:print3d_warranty.field_repair_order__processing_days
+msgid "Processing Days"
 msgstr ""
 
 #. module: print3d_warranty
@@ -592,13 +691,24 @@ msgid "Promised Return"
 msgstr ""
 
 #. module: print3d_warranty
+#: model:ir.model.fields,field_description:print3d_warranty.field_print3d_warranty_part_report__quantity
+msgid "Quantity"
+msgstr ""
+
+#. module: print3d_warranty
 #: model:ir.model.fields,field_description:print3d_warranty.field_repair_order__intake_channel
 #: model_terms:ir.ui.view,arch_db:print3d_warranty.report_repair_intake_document
 msgid "Received At"
 msgstr ""
 
 #. module: print3d_warranty
+#: model_terms:ir.ui.view,arch_db:print3d_warranty.repair_order_view_search_warranty
+msgid "Received Month"
+msgstr ""
+
+#. module: print3d_warranty
 #: model:ir.model.fields,field_description:print3d_warranty.field_repair_order__received_date
+#: model_terms:ir.ui.view,arch_db:print3d_warranty.repair_order_view_search_warranty
 #: model_terms:ir.ui.view,arch_db:print3d_warranty.report_repair_intake_document
 msgid "Received On"
 msgstr ""
@@ -641,12 +751,17 @@ msgstr ""
 
 #. module: print3d_warranty
 #: model:ir.model,name:print3d_warranty.model_repair_order
+#: model:ir.model.fields,field_description:print3d_warranty.field_print3d_warranty_part_report__repair_id
 msgid "Repair Order"
 msgstr ""
 
 #. module: print3d_warranty
 #: model:ir.actions.act_window,name:print3d_warranty.repair_order_warranty_action
+#: model:ir.actions.act_window,name:print3d_warranty.warranty_report_repair_action
 #: model:ir.ui.menu,name:print3d_warranty.warranty_menu_repairs
+#: model:ir.ui.menu,name:print3d_warranty.warranty_menu_report_repairs
+#: model_terms:ir.ui.view,arch_db:print3d_warranty.repair_order_view_graph_report
+#: model_terms:ir.ui.view,arch_db:print3d_warranty.repair_order_view_pivot_report
 msgid "Repair Orders"
 msgstr ""
 
@@ -656,9 +771,42 @@ msgid "Repairs"
 msgstr ""
 
 #. module: print3d_warranty
+#: model:ir.actions.act_window,name:print3d_warranty.warranty_report_part_action
+#: model:ir.ui.menu,name:print3d_warranty.warranty_menu_report_parts
+#: model_terms:ir.ui.view,arch_db:print3d_warranty.warranty_part_report_view_graph
+#: model_terms:ir.ui.view,arch_db:print3d_warranty.warranty_part_report_view_list
+#: model_terms:ir.ui.view,arch_db:print3d_warranty.warranty_part_report_view_pivot
+#: model_terms:ir.ui.view,arch_db:print3d_warranty.warranty_part_report_view_search
+msgid "Replaced Parts"
+msgstr ""
+
+#. module: print3d_warranty
+#: model:ir.model,name:print3d_warranty.model_print3d_warranty_part_report
+msgid "Replaced Parts Report"
+msgstr ""
+
+#. module: print3d_warranty
 #: model:ir.model.fields,field_description:print3d_warranty.field_repair_order__reported_issue
 #: model_terms:ir.ui.view,arch_db:print3d_warranty.report_repair_intake_document
 msgid "Reported Issue"
+msgstr ""
+
+#. module: print3d_warranty
+#: model:ir.ui.menu,name:print3d_warranty.warranty_menu_reports
+msgid "Reports"
+msgstr ""
+
+#. module: print3d_warranty
+#: model:ir.model.fields,field_description:print3d_warranty.field_repair_order__was_late
+#: model_terms:ir.ui.view,arch_db:print3d_warranty.repair_order_view_search_warranty
+msgid "Returned Late"
+msgstr ""
+
+#. module: print3d_warranty
+#: model:ir.model.fields,field_description:print3d_warranty.field_print3d_warranty_part_report__date
+#: model:ir.model.fields,field_description:print3d_warranty.field_repair_order__done_date
+#: model_terms:ir.ui.view,arch_db:print3d_warranty.warranty_part_report_view_search
+msgid "Returned On"
 msgstr ""
 
 #. module: print3d_warranty
@@ -674,6 +822,16 @@ msgstr ""
 #. module: print3d_warranty
 #: model:ir.model.fields,field_description:print3d_warranty.field_stock_lot__warranty_sale_order_id
 msgid "Sale Order"
+msgstr ""
+
+#. module: print3d_warranty
+#: model:print3d.warranty.fault.type,name:print3d_warranty.fault_screen
+msgid "Screen (resin printers)"
+msgstr ""
+
+#. module: print3d_warranty
+#: model:print3d.warranty.fault.type,name:print3d_warranty.fault_sensor
+msgid "Sensors, bed leveling"
 msgstr ""
 
 #. module: print3d_warranty
@@ -726,6 +884,11 @@ msgid "Sign and write your full name"
 msgstr ""
 
 #. module: print3d_warranty
+#: model:print3d.warranty.fault.type,name:print3d_warranty.fault_software
+msgid "Software, firmware"
+msgstr ""
+
+#. module: print3d_warranty
 #: model:res.groups,name:print3d_warranty.group_warranty_user
 msgid "Staff"
 msgstr ""
@@ -775,6 +938,12 @@ msgstr ""
 msgid ""
 "The exchange transfer for repair %(repair)s must deliver the machine to the "
 "customer. Cancel this transfer and exchange again."
+msgstr ""
+
+#. module: print3d_warranty
+#. odoo-python
+#: code:addons/print3d_warranty/models/repair_order.py:0
+msgid "The fault type can no longer change on a finished or cancelled repair."
 msgstr ""
 
 #. module: print3d_warranty
@@ -853,6 +1022,14 @@ msgstr ""
 #. module: print3d_warranty
 #. odoo-python
 #: code:addons/print3d_warranty/models/repair_order.py:0
+msgid ""
+"The return date is set when the repair is done and cannot be changed by "
+"hand."
+msgstr ""
+
+#. module: print3d_warranty
+#. odoo-python
+#: code:addons/print3d_warranty/models/repair_order.py:0
 msgid "The serial number cannot change after the machine was exchanged."
 msgstr ""
 
@@ -912,6 +1089,11 @@ msgstr ""
 msgid ""
 "This product has no exchange period. A manager can set the exchange days on "
 "the product."
+msgstr ""
+
+#. module: print3d_warranty
+#: model_terms:ir.ui.view,arch_db:print3d_warranty.warranty_part_report_view_list
+msgid "Total"
 msgstr ""
 
 #. module: print3d_warranty
@@ -977,6 +1159,11 @@ msgstr ""
 #: model:ir.model.fields,field_description:print3d_warranty.field_stock_lot__warranty_end_date
 #: model_terms:ir.ui.view,arch_db:print3d_warranty.report_repair_intake_document
 msgid "Warranty Ends"
+msgstr ""
+
+#. module: print3d_warranty
+#: model:ir.model,name:print3d_warranty.model_print3d_warranty_fault_type
+msgid "Warranty Fault Type"
 msgstr ""
 
 #. module: print3d_warranty
