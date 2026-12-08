@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="repair_order_view_form_vendor" model="ir.ui.view">
+        <field name="name">repair.order.form.vendor</field>
+        <field name="model">repair.order</field>
+        <field name="inherit_id" ref="repair_order_view_form_warranty"/>
+        <field name="arch" type="xml">
+            <button name="action_repair_cancel" position="before">
+                <button name="action_exchange" type="object" string="Exchange for New Unit"
+                        invisible="not can_exchange" groups="print3d_warranty.group_warranty_manager"/>
+            </button>
+            <sheet position="before">
+                <field name="can_exchange" invisible="1"/>
+                <field name="vendor_overdue" invisible="1"/>
+                <field name="exchange_picking_ids" invisible="1"/>
+                <div class="alert alert-warning mb-0" role="alert" invisible="not vendor_overdue">
+                    The machine has been at the vendor for <field name="vendor_days" class="oe_inline"/> days and the vendor has not returned it.
+                </div>
+            </sheet>
+            <div name="button_box" position="inside">
+                <button name="action_view_exchange_pickings" type="object" class="oe_stat_button"
+                        icon="fa-exchange" invisible="not exchange_picking_ids">
+                    <div class="o_field_widget o_stat_info">
+                        <span class="o_stat_text">Exchange</span>
+                    </div>
+                </button>
+            </div>
+            <group name="warranty" position="after">
+                <group name="vendor_exchange">
+                    <group string="Vendor" name="vendor">
+                        <field name="vendor_sent_date" readonly="state in ('done', 'cancel')"/>
+                        <field name="vendor_case_ref" readonly="state in ('done', 'cancel')"/>
+                        <field name="vendor_returned_date" readonly="state in ('done', 'cancel')"/>
+                        <field name="vendor_state" widget="badge"
+                               decoration-warning="vendor_state == 'at_vendor'"
+                               decoration-success="vendor_state == 'returned'"
+                               decoration-muted="vendor_state == 'none'"/>
+                    </group>
+                    <group string="Exchange for New Unit" name="exchange" invisible="not exchange_lot_id">
+                        <field name="exchange_lot_id"/>
+                    </group>
+                </group>
+            </group>
+        </field>
+    </record>
+
+    <record id="repair_order_view_list_vendor" model="ir.ui.view">
+        <field name="name">repair.order.list.vendor</field>
+        <field name="model">repair.order</field>
+        <field name="inherit_id" ref="repair_order_view_list_warranty"/>
+        <field name="arch" type="xml">
+            <field name="warranty_decision" position="after">
+                <field name="vendor_state" widget="badge" optional="hide"
+                       decoration-warning="vendor_state == 'at_vendor'"
+                       decoration-success="vendor_state == 'returned'"
+                       decoration-muted="vendor_state == 'none'"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="repair_order_view_search_vendor" model="ir.ui.view">
+        <field name="name">repair.order.search.vendor</field>
+        <field name="model">repair.order</field>
+        <field name="inherit_id" ref="repair.view_repair_order_form_filter"/>
+        <field name="arch" type="xml">
+            <filter name="filter_cancel" position="after">
+                <separator/>
+                <filter name="at_vendor" string="At Vendor" domain="[('vendor_state', '=', 'at_vendor')]"/>
+                <filter name="vendor_overdue" string="Vendor Overdue" domain="[('vendor_overdue', '=', True)]"/>
+            </filter>
+        </field>
+    </record>
+</odoo>

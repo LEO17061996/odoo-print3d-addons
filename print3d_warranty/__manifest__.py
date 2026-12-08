@@ -14,6 +14,8 @@
         'views/stock_lot_views.xml',
         'views/product_template_views.xml',
         'views/repair_order_views.xml',
+        'views/repair_vendor_views.xml',
+        'views/exchange_wizard_views.xml',
         'views/configuration_views.xml',
         'views/menus.xml',
     ],

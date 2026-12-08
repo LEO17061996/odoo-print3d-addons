@@ -32,6 +32,8 @@
                     <field name="warranty_days_left" invisible="warranty_state != 'active'"/>
                     <field name="exchange_days" readonly="not warranty_can_edit"/>
                     <field name="exchange_end_date"/>
+                    <field name="exchanged_to_lot_id" invisible="not exchanged_to_lot_id"/>
+                    <field name="exchanged_from_lot_id" invisible="not exchanged_from_lot_id"/>
                 </group>
             </group>
         </field>
