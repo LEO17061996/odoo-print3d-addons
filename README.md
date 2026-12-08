@@ -22,7 +22,7 @@ Gửi hãng và đổi máy mới
 - Máy còn trong hạn đổi và có kết luận "Bảo hành": quản lý bấm "Đổi máy mới", chọn số sê-ri còn trống cùng model. Module tạo một phiếu nhập máy lỗi và một lệnh giao máy mới; lệnh giao chỉ xác nhận được với đúng số sê-ri đã chọn. Máy mới giữ hạn bảo hành của máy cũ.
 
 Nhóm lỗi và báo cáo
-- Mỗi lệnh sửa chữa có "Nhóm lỗi" (tắc đầu in, bàn nhiệt, bo mạch, màn hình, cơ khí, cảm biến, phần mềm, khác). Quản lý thêm, sửa, lưu trữ nhóm lỗi trong Cấu hình. Form đòi chọn nhóm lỗi khi lệnh đang sửa.
+- Mỗi lệnh sửa chữa có "Nhóm lỗi" (tắc đầu in, bàn nhiệt, bo mạch, màn hình, cơ khí, cảm biến, phần mềm, khác). Quản lý thêm, sửa, lưu trữ nhóm lỗi trong Cấu hình. Phải chọn nhóm lỗi trước khi kết thúc sửa chữa: form đòi khi lệnh đang sửa, server chặn cả khi kết thúc bằng API hay nhập tệp.
 - Lệnh sửa chữa lưu ngày trả máy và số ngày xử lý (ngày trả trừ ngày nhận), đánh dấu "Trễ hẹn" khi quá hẹn mà chưa xong và "Trả trễ" khi trả sau hẹn.
 - Menu Báo cáo, dành cho quản lý, dùng pivot và biểu đồ có sẵn của Odoo:
   - "Lệnh sửa chữa": số lệnh và số ngày xử lý trung bình theo model máy và kết luận; nhóm thêm theo nhóm lỗi, tháng nhận. Mở sẵn với bộ lọc đã sửa xong, vì lệnh chưa xong chưa có số ngày xử lý.
@@ -99,7 +99,6 @@ Giá của dòng linh kiện trên báo giá nháp đi theo kết luận. Mỗi 
 ## Giới hạn đã biết
 
 - Khách trả lại máy mới sau khi đổi (phiếu trả hàng) chưa được xử lý. Phiếu trả không mang liên kết đổi máy, lệnh sửa chữa vẫn tính là đã đổi và hạn của máy cũ vẫn nằm trên máy mới.
-- Nhóm lỗi chỉ bị đòi ở form khi lệnh đang sửa. Nhập qua API hay nhập tệp vẫn kết thúc được lệnh không có nhóm lỗi.
 - Ngày trả máy chỉ ghi khi lệnh chuyển sang xong, không sửa tay được. Lệnh đã xong không mở lại được trong `repair` của Odoo 19.
 - Báo cáo linh kiện tính tiền theo dòng báo giá sau chiết khấu, một tiền tệ của công ty; không đối chiếu với hoá đơn hay thanh toán.
 - Một số chữ do `repair` và `stock` của Odoo sinh ra vẫn là tiếng Anh hoặc viết hoa mỗi chữ, ví dụ "Missing required fields" và "Lỗi Truy Cập". Module chỉ dịch chữ của mình.
