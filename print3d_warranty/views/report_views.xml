@@ -7,7 +7,7 @@
             <pivot string="Repair Orders">
                 <field name="product_id" type="row"/>
                 <field name="warranty_decision" type="col"/>
-                <field name="processing_days" type="measure" widget="float"/>
+                <field name="processing_days" type="measure" widget="float" options="{'digits': [16, 1]}"/>
             </pivot>
         </field>
     </record>
@@ -16,10 +16,10 @@
         <field name="name">repair.order.graph.report</field>
         <field name="model">repair.order</field>
         <field name="arch" type="xml">
-            <graph string="Repair Orders" type="bar" stacked="1">
+            <graph string="Repair Orders" type="bar" stacked="0">
                 <field name="product_id"/>
                 <field name="warranty_decision"/>
-                <field name="processing_days" type="measure" widget="float"/>
+                <field name="processing_days" type="measure" widget="float" options="{'digits': [16, 1]}"/>
             </graph>
         </field>
     </record>
