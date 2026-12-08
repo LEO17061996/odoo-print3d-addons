@@ -77,7 +77,7 @@ docker compose up -d
 
 Tài khoản `admin`, mật khẩu `admin`, chỉ dùng ở máy này. Vào Tuỳ chọn của người dùng để đổi ngôn ngữ sang tiếng Việt, rồi chọn công ty "Cửa hàng máy in 3D Thủ Đức" ở góc phải trên.
 
-Chạy test (164 test, chạy được cả có và không dữ liệu mẫu):
+Chạy test (170 test, chạy được cả có và không dữ liệu mẫu):
 
 ```
 docker compose run --rm odoo odoo -d test -i print3d_warranty --test-enable --test-tags /print3d_warranty --stop-after-init
