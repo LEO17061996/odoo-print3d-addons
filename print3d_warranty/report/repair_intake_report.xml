@@ -4,11 +4,11 @@
         <field name="name">Machine Intake Slip (A5)</field>
         <field name="format">A5</field>
         <field name="orientation">Portrait</field>
-        <field name="margin_top">35</field>
+        <field name="margin_top">41</field>
         <field name="margin_bottom">20</field>
         <field name="margin_left">8</field>
         <field name="margin_right">8</field>
-        <field name="header_spacing">36</field>
+        <field name="header_spacing">42</field>
         <field name="dpi">90</field>
     </record>
 
