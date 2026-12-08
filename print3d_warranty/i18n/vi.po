@@ -82,6 +82,17 @@ msgid "At Customer Site"
 msgstr "Tại nhà khách"
 
 #. module: print3d_warranty
+#: model:ir.model.fields.selection,name:print3d_warranty.selection__repair_order__vendor_state__at_vendor
+#: model_terms:ir.ui.view,arch_db:print3d_warranty.repair_order_view_search_vendor
+msgid "At Vendor"
+msgstr "Đang ở hãng"
+
+#. module: print3d_warranty
+#: model:ir.model.fields,field_description:print3d_warranty.field_print3d_warranty_exchange__available_lot_ids
+msgid "Available Lot"
+msgstr "Số sê-ri chọn được"
+
+#. module: print3d_warranty
 #: model:product.template,name:print3d_warranty.product_bambu_lab_a1
 msgid "Bambu Lab A1"
 msgstr "Bambu Lab A1"
@@ -127,6 +138,7 @@ msgid "By Courier"
 msgstr "Gửi chuyển phát"
 
 #. module: print3d_warranty
+#: model:ir.model.fields,field_description:print3d_warranty.field_repair_order__can_exchange
 #: model:ir.model.fields,field_description:print3d_warranty.field_stock_lot__can_exchange
 msgid "Can Exchange"
 msgstr "Còn hạn đổi máy"
@@ -135,6 +147,12 @@ msgstr "Còn hạn đổi máy"
 #: model_terms:ir.ui.view,arch_db:print3d_warranty.stock_lot_view_form_warranty
 msgid "Can be exchanged for a new unit until"
 msgstr "Còn đổi máy mới tới"
+
+#. module: print3d_warranty
+#. odoo-python
+#: code:addons/print3d_warranty/models/repair_order.py:0
+msgid "Cancel the exchange transfers before cancelling this repair."
+msgstr "Huỷ hai phiếu kho đổi máy trước khi huỷ lệnh sửa chữa này."
 
 #. module: print3d_warranty
 #. odoo-python
@@ -174,13 +192,20 @@ msgid "Creality K1C Mainboard"
 msgstr "Bo mạch chính Creality K1C"
 
 #. module: print3d_warranty
+#: model_terms:ir.ui.view,arch_db:print3d_warranty.exchange_wizard_view_form
+msgid "Create Transfers"
+msgstr "Tạo phiếu kho"
+
+#. module: print3d_warranty
 #: model:ir.model.fields,field_description:print3d_warranty.field_print3d_warranty_accessory__create_uid
+#: model:ir.model.fields,field_description:print3d_warranty.field_print3d_warranty_exchange__create_uid
 #: model:ir.model.fields,field_description:print3d_warranty.field_print3d_warranty_refusal_reason__create_uid
 msgid "Created by"
 msgstr "Được tạo bởi"
 
 #. module: print3d_warranty
 #: model:ir.model.fields,field_description:print3d_warranty.field_print3d_warranty_accessory__create_date
+#: model:ir.model.fields,field_description:print3d_warranty.field_print3d_warranty_exchange__create_date
 #: model:ir.model.fields,field_description:print3d_warranty.field_print3d_warranty_refusal_reason__create_date
 msgid "Created on"
 msgstr "Được tạo vào"
@@ -196,6 +221,11 @@ msgid "Days Left"
 msgstr "Còn (ngày)"
 
 #. module: print3d_warranty
+#: model:ir.model.fields,field_description:print3d_warranty.field_repair_order__vendor_days
+msgid "Days at Vendor"
+msgstr "Số ngày ở hãng"
+
+#. module: print3d_warranty
 #: model:ir.model.fields,field_description:print3d_warranty.field_repair_order__warranty_decision
 msgid "Decision"
 msgstr "Kết luận"
@@ -206,13 +236,21 @@ msgid "Delivered On"
 msgstr "Ngày giao"
 
 #. module: print3d_warranty
+#: model_terms:ir.ui.view,arch_db:print3d_warranty.exchange_wizard_view_form
+msgid "Discard"
+msgstr "Huỷ bỏ"
+
+#. module: print3d_warranty
 #: model:ir.model.fields,field_description:print3d_warranty.field_print3d_warranty_accessory__display_name
 #: model:ir.model.fields,field_description:print3d_warranty.field_print3d_warranty_demo__display_name
+#: model:ir.model.fields,field_description:print3d_warranty.field_print3d_warranty_exchange__display_name
 #: model:ir.model.fields,field_description:print3d_warranty.field_print3d_warranty_refusal_reason__display_name
+#: model:ir.model.fields,field_description:print3d_warranty.field_product_product__display_name
 #: model:ir.model.fields,field_description:print3d_warranty.field_product_template__display_name
 #: model:ir.model.fields,field_description:print3d_warranty.field_repair_order__display_name
 #: model:ir.model.fields,field_description:print3d_warranty.field_stock_lot__display_name
 #: model:ir.model.fields,field_description:print3d_warranty.field_stock_move__display_name
+#: model:ir.model.fields,field_description:print3d_warranty.field_stock_picking__display_name
 msgid "Display Name"
 msgstr "Tên hiển thị"
 
@@ -242,15 +280,31 @@ msgid "Elegoo Saturn 4 Mainboard"
 msgstr "Bo mạch Elegoo Saturn 4"
 
 #. module: print3d_warranty
+#. odoo-python
+#: code:addons/print3d_warranty/models/repair_order.py:0
+msgid "Enter the date the machine was sent to the vendor first."
+msgstr "Nhập ngày gửi hãng trước."
+
+#. module: print3d_warranty
 #: model:ir.model.fields,field_description:print3d_warranty.field_repair_order__error_code
 #: model_terms:ir.ui.view,arch_db:print3d_warranty.report_repair_intake_document
 msgid "Error Code on Machine"
 msgstr "Mã lỗi trên máy"
 
 #. module: print3d_warranty
+#: model_terms:ir.ui.view,arch_db:print3d_warranty.repair_order_view_form_vendor
+msgid "Exchange"
+msgstr "Đổi máy"
+
+#. module: print3d_warranty
 #: model:ir.model.fields,field_description:print3d_warranty.field_stock_lot__exchange_end_date
 msgid "Exchange Ends"
 msgstr "Hết hạn đổi máy"
+
+#. module: print3d_warranty
+#: model:ir.model.fields,field_description:print3d_warranty.field_repair_order__exchange_picking_ids
+msgid "Exchange Transfers"
+msgstr "Phiếu kho đổi máy"
 
 #. module: print3d_warranty
 #: model:ir.model.constraint,message:print3d_warranty.constraint_product_template_exchange_days_not_negative
@@ -259,11 +313,40 @@ msgid "Exchange days cannot be negative."
 msgstr "Số ngày đổi máy không được âm."
 
 #. module: print3d_warranty
+#. odoo-python
+#: code:addons/print3d_warranty/models/repair_order.py:0
+#: model:ir.model,name:print3d_warranty.model_print3d_warranty_exchange
+#: model_terms:ir.ui.view,arch_db:print3d_warranty.exchange_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:print3d_warranty.repair_order_view_form_vendor
+msgid "Exchange for New Unit"
+msgstr "Đổi máy mới"
+
+#. module: print3d_warranty
 #: model:ir.model.fields,field_description:print3d_warranty.field_product_product__exchange_days
 #: model:ir.model.fields,field_description:print3d_warranty.field_product_template__exchange_days
 #: model:ir.model.fields,field_description:print3d_warranty.field_stock_lot__exchange_days
 msgid "Exchange for New Within (days)"
 msgstr "Đổi máy mới trong (ngày)"
+
+#. module: print3d_warranty
+#: model:ir.model.fields,field_description:print3d_warranty.field_stock_picking__repair_exchange_id
+msgid "Exchange of Repair"
+msgstr "Đổi máy của lệnh sửa chữa"
+
+#. module: print3d_warranty
+#: model:ir.model.fields,field_description:print3d_warranty.field_stock_lot__exchanged_from_lot_id
+msgid "Exchanged From"
+msgstr "Đổi từ máy"
+
+#. module: print3d_warranty
+#: model:ir.model.fields,field_description:print3d_warranty.field_stock_lot__exchanged_to_lot_id
+msgid "Exchanged To"
+msgstr "Đã đổi sang"
+
+#. module: print3d_warranty
+#: model:ir.model.fields,field_description:print3d_warranty.field_repair_order__exchange_lot_id
+msgid "Exchanged Unit"
+msgstr "Máy đổi mới"
 
 #. module: print3d_warranty
 #: model:ir.model.fields.selection,name:print3d_warranty.selection__repair_order__received_warranty_state__expired
@@ -280,11 +363,14 @@ msgstr "Cuộn nhựa"
 #. module: print3d_warranty
 #: model:ir.model.fields,field_description:print3d_warranty.field_print3d_warranty_accessory__id
 #: model:ir.model.fields,field_description:print3d_warranty.field_print3d_warranty_demo__id
+#: model:ir.model.fields,field_description:print3d_warranty.field_print3d_warranty_exchange__id
 #: model:ir.model.fields,field_description:print3d_warranty.field_print3d_warranty_refusal_reason__id
+#: model:ir.model.fields,field_description:print3d_warranty.field_product_product__id
 #: model:ir.model.fields,field_description:print3d_warranty.field_product_template__id
 #: model:ir.model.fields,field_description:print3d_warranty.field_repair_order__id
 #: model:ir.model.fields,field_description:print3d_warranty.field_stock_lot__id
 #: model:ir.model.fields,field_description:print3d_warranty.field_stock_move__id
+#: model:ir.model.fields,field_description:print3d_warranty.field_stock_picking__id
 msgid "ID"
 msgstr "ID"
 
@@ -317,12 +403,14 @@ msgstr "Quá hẹn"
 
 #. module: print3d_warranty
 #: model:ir.model.fields,field_description:print3d_warranty.field_print3d_warranty_accessory__write_uid
+#: model:ir.model.fields,field_description:print3d_warranty.field_print3d_warranty_exchange__write_uid
 #: model:ir.model.fields,field_description:print3d_warranty.field_print3d_warranty_refusal_reason__write_uid
 msgid "Last Updated by"
 msgstr "Cập nhật lần cuối bởi"
 
 #. module: print3d_warranty
 #: model:ir.model.fields,field_description:print3d_warranty.field_print3d_warranty_accessory__write_date
+#: model:ir.model.fields,field_description:print3d_warranty.field_print3d_warranty_exchange__write_date
 #: model:ir.model.fields,field_description:print3d_warranty.field_print3d_warranty_refusal_reason__write_date
 msgid "Last Updated on"
 msgstr "Cập nhật lần cuối vào"
@@ -362,6 +450,11 @@ msgid "Name"
 msgstr "Tên"
 
 #. module: print3d_warranty
+#: model:ir.model.fields,field_description:print3d_warranty.field_print3d_warranty_exchange__lot_id
+msgid "New Serial Number"
+msgstr "Số sê-ri máy mới"
+
+#. module: print3d_warranty
 #: model:ir.model.fields.selection,name:print3d_warranty.selection__repair_order__received_warranty_state__none
 #: model:ir.model.fields.selection,name:print3d_warranty.selection__stock_lot__warranty_state__none
 msgid "No Warranty"
@@ -398,6 +491,11 @@ msgid "Non-genuine parts used"
 msgstr "Dùng linh kiện không chính hãng"
 
 #. module: print3d_warranty
+#: model:ir.model.fields.selection,name:print3d_warranty.selection__repair_order__vendor_state__none
+msgid "Not Sent"
+msgstr "Chưa gửi"
+
+#. module: print3d_warranty
 #: model:ir.model.fields.selection,name:print3d_warranty.selection__repair_order__received_warranty_state__not_sold
 #: model:ir.model.fields.selection,name:print3d_warranty.selection__stock_lot__warranty_state__not_sold
 #: model_terms:ir.ui.view,arch_db:print3d_warranty.stock_lot_view_search_lookup
@@ -410,6 +508,12 @@ msgstr "Chưa bán"
 msgid ""
 "Only warranty managers can change the warranty details of a serial number."
 msgstr "Chỉ quản lý bảo hành mới sửa được thông tin bảo hành của số sê-ri."
+
+#. module: print3d_warranty
+#. odoo-python
+#: code:addons/print3d_warranty/models/repair_order.py:0
+msgid "Only warranty managers can exchange a machine for a new one."
+msgstr "Chỉ quản lý bảo hành mới đổi được máy mới."
 
 #. module: print3d_warranty
 #. odoo-python
@@ -463,6 +567,11 @@ msgid "Product"
 msgstr "Sản phẩm"
 
 #. module: print3d_warranty
+#: model:ir.model,name:print3d_warranty.model_product_product
+msgid "Product Variant"
+msgstr "Biến thể sản phẩm"
+
+#. module: print3d_warranty
 #: model:ir.model.fields,field_description:print3d_warranty.field_repair_order__promised_date
 #: model_terms:ir.ui.view,arch_db:print3d_warranty.report_repair_intake_document
 msgid "Promised Return"
@@ -503,6 +612,11 @@ msgid "Refusal Reasons"
 msgstr "Lý do từ chối"
 
 #. module: print3d_warranty
+#: model:ir.model.fields,field_description:print3d_warranty.field_print3d_warranty_exchange__repair_id
+msgid "Repair"
+msgstr "Lệnh sửa chữa"
+
+#. module: print3d_warranty
 #: model:ir.model,name:print3d_warranty.model_repair_order
 msgid "Repair Order"
 msgstr "Lệnh sửa chữa"
@@ -525,9 +639,24 @@ msgid "Reported Issue"
 msgstr "Lỗi khách báo"
 
 #. module: print3d_warranty
+#: model:ir.model.fields.selection,name:print3d_warranty.selection__repair_order__vendor_state__returned
+msgid "Returned by Vendor"
+msgstr "Hãng đã trả"
+
+#. module: print3d_warranty
+#: model:ir.model.fields,field_description:print3d_warranty.field_repair_order__vendor_returned_date
+msgid "Returned by Vendor On"
+msgstr "Ngày hãng trả"
+
+#. module: print3d_warranty
 #: model:ir.model.fields,field_description:print3d_warranty.field_stock_lot__warranty_sale_order_id
 msgid "Sale Order"
 msgstr "Đơn bán hàng"
+
+#. module: print3d_warranty
+#: model:ir.model.fields,field_description:print3d_warranty.field_repair_order__vendor_sent_date
+msgid "Sent to Vendor On"
+msgstr "Ngày gửi hãng"
 
 #. module: print3d_warranty
 #: model:ir.actions.act_window,name:print3d_warranty.stock_lot_lookup_action
@@ -587,6 +716,44 @@ msgstr "Tự tháo máy hoặc nhờ người khác sửa"
 #. module: print3d_warranty
 #. odoo-python
 #: code:addons/print3d_warranty/models/repair_order.py:0
+msgid "The machine cannot be sent to the vendor before it was received."
+msgstr "Ngày gửi hãng không được trước ngày nhận máy."
+
+#. module: print3d_warranty
+#: model_terms:ir.ui.view,arch_db:print3d_warranty.repair_order_view_form_vendor
+msgid "The machine has been at the vendor for"
+msgstr "Máy đã gửi hãng"
+
+#. module: print3d_warranty
+#. odoo-python
+#: code:addons/print3d_warranty/models/repair_order.py:0
+msgid ""
+"The machine is still at the vendor. Enter the date the vendor returned it "
+"before ending the repair."
+msgstr "Máy còn ở hãng. Ghi ngày hãng trả trước khi kết thúc sửa chữa."
+
+#. module: print3d_warranty
+#. odoo-python
+#: code:addons/print3d_warranty/models/repair_order.py:0
+msgid "The serial number cannot change after the machine was exchanged."
+msgstr "Không đổi được số sê-ri của lệnh sửa chữa sau khi đã đổi máy."
+
+#. module: print3d_warranty
+#. odoo-python
+#: code:addons/print3d_warranty/models/repair_order.py:0
+msgid "The vendor cannot return the machine before it was sent."
+msgstr "Ngày hãng trả không được trước ngày gửi."
+
+#. module: print3d_warranty
+#. odoo-python
+#: code:addons/print3d_warranty/models/repair_order.py:0
+msgid ""
+"The vendor details can no longer change on a finished or cancelled repair."
+msgstr "Lệnh sửa chữa đã xong hoặc đã huỷ thì không sửa được thông tin gửi hãng."
+
+#. module: print3d_warranty
+#. odoo-python
+#: code:addons/print3d_warranty/models/repair_order.py:0
 msgid "The warranty decision covers the parts. Do not tick \"Under Warranty\"."
 msgstr "Kết luận bảo hành đã quyết định linh kiện nào được bảo hành. Không tích ô \"Đang được bảo hành\"."
 
@@ -597,6 +764,47 @@ msgid ""
 "The warranty decision, its reason, the serial number, the received date and "
 "the seal can no longer change on a finished or cancelled repair."
 msgstr "Lệnh sửa chữa đã xong hoặc đã huỷ thì không đổi được kết luận bảo hành, lý do, số sê-ri, ngày nhận máy và tem bảo hành."
+
+#. module: print3d_warranty
+#: model_terms:ir.ui.view,arch_db:print3d_warranty.exchange_wizard_view_form
+msgid ""
+"This creates a receipt for the defective machine and a delivery for the new "
+"one. The warehouse confirms them when the machines move."
+msgstr "Tạo một phiếu nhập kho cho máy lỗi và một phiếu giao hàng cho máy mới. Nhân viên kho xác nhận khi máy thật đi hoặc về."
+
+#. module: print3d_warranty
+#. odoo-python
+#: code:addons/print3d_warranty/models/repair_order.py:0
+msgid "This repair cannot be exchanged for a new machine."
+msgstr "Lệnh sửa chữa này không đổi được máy mới."
+
+#. module: print3d_warranty
+#. odoo-python
+#: code:addons/print3d_warranty/models/exchange_wizard.py:0
+msgid "This serial number is not available for an exchange."
+msgstr "Số sê-ri này không dùng để đổi được."
+
+#. module: print3d_warranty
+#: model:ir.model,name:print3d_warranty.model_stock_picking
+msgid "Transfer"
+msgstr "Lệnh chuyển hàng"
+
+#. module: print3d_warranty
+#: model:ir.model.fields,field_description:print3d_warranty.field_repair_order__vendor_state
+#: model_terms:ir.ui.view,arch_db:print3d_warranty.repair_order_view_form_vendor
+msgid "Vendor"
+msgstr "Gửi hãng"
+
+#. module: print3d_warranty
+#: model:ir.model.fields,field_description:print3d_warranty.field_repair_order__vendor_case_ref
+msgid "Vendor Case Reference"
+msgstr "Mã hồ sơ của hãng"
+
+#. module: print3d_warranty
+#: model:ir.model.fields,field_description:print3d_warranty.field_repair_order__vendor_overdue
+#: model_terms:ir.ui.view,arch_db:print3d_warranty.repair_order_view_search_vendor
+msgid "Vendor Overdue"
+msgstr "Hãng trả trễ"
 
 #. module: print3d_warranty
 #: model:ir.model.fields,field_description:print3d_warranty.field_stock_lot__warranty_state
@@ -701,3 +909,8 @@ msgstr "Vào nước hoặc ẩm"
 #: model:print3d.warranty.refusal.reason,name:print3d_warranty.reason_voltage
 msgid "Wrong voltage"
 msgstr "Dùng sai điện áp"
+
+#. module: print3d_warranty
+#: model_terms:ir.ui.view,arch_db:print3d_warranty.repair_order_view_form_vendor
+msgid "days and the vendor has not returned it."
+msgstr "ngày, hãng chưa trả."

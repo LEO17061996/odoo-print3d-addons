@@ -6,10 +6,7 @@
         <field name="arch" type="xml">
             <form string="Exchange for New Unit">
                 <field name="available_lot_ids" invisible="1"/>
-                <p>
-                    This creates a receipt for the defective machine and a delivery for the new one.
-                    The warehouse confirms them when the machines move.
-                </p>
+                <p>This creates a receipt for the defective machine and a delivery for the new one. The warehouse confirms them when the machines move.</p>
                 <group>
                     <field name="repair_id"/>
                     <field name="lot_id" options="{'no_create': True, 'no_open': True}"/>
