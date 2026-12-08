@@ -316,6 +316,21 @@ class RepairOrder(models.Model):
         if not self.env.su and any(has_link(vals.get(name)) for vals in vals_list for name in EXCHANGE_LINK_FIELDS):
             raise AccessError(self.env._('The exchange links are set only by the "Exchange for New Unit" button.'))
 
+    def action_validate(self):
+        res = super().action_validate()
+        # máy của khách không nằm trong kho cửa hàng nên không có tồn để cảnh báo
+        if res is not True and self.lot_id and not self._lot_in_own_stock():
+            return self._action_repair_confirm()
+        return res
+
+    def _lot_in_own_stock(self):
+        return bool(self.env['stock.quant'].sudo().search_count([
+            ('lot_id', '=', self.lot_id.id),
+            ('company_id', '=', self.company_id.id),
+            ('location_id.usage', '=', 'internal'),
+            ('quantity', '>', 0),
+        ], limit=1))
+
     def action_repair_cancel(self):
         if any(picking.state == 'done' for picking in self.exchange_picking_ids):
             raise UserError(self.env._(
