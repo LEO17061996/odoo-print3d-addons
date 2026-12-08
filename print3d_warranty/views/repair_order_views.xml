@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="repair_order_view_form_warranty" model="ir.ui.view">
+        <field name="name">repair.order.form.warranty</field>
+        <field name="model">repair.order</field>
+        <field name="inherit_id" ref="repair.view_repair_order_form"/>
+        <field name="arch" type="xml">
+            <button name="action_create_sale_order" position="before">
+                <button name="%(action_report_repair_intake)d" type="action" string="Print Intake Slip"
+                        invisible="not id"/>
+            </button>
+            <field name="under_warranty" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </field>
+            <xpath expr="//sheet/group" position="after">
+                <group name="warranty">
+                    <group string="Intake" name="intake">
+                        <field name="received_date" readonly="state in ('done', 'cancel')"/>
+                        <field name="intake_channel"/>
+                        <field name="promised_date"/>
+                        <field name="seal_broken" readonly="state in ('done', 'cancel')"/>
+                        <field name="error_code"/>
+                        <field name="accessory_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                        <field name="reported_issue"/>
+                        <field name="condition_note"/>
+                    </group>
+                    <group string="Warranty Decision" name="decision">
+                        <field name="warranty_can_decide" invisible="1"/>
+                        <field name="received_warranty_state" widget="badge"
+                               invisible="not received_warranty_state"
+                               decoration-success="received_warranty_state == 'active'"
+                               decoration-danger="received_warranty_state == 'expired'"
+                               decoration-warning="received_warranty_state == 'none'"
+                               decoration-muted="received_warranty_state == 'not_sold'"/>
+                        <field name="warranty_suggestion"/>
+                        <field name="warranty_decision" readonly="not warranty_can_decide or state in ('done', 'cancel')"/>
+                        <field name="refusal_reason_id" options="{'no_create': True}"
+                               invisible="warranty_decision != 'refused'"
+                               readonly="state in ('done', 'cancel')"
+                               required="warranty_decision == 'refused' and state != 'draft'"/>
+                    </group>
+                </group>
+            </xpath>
+            <xpath expr="//field[@name='move_ids']/list/field[@name='product_id']" position="after">
+                <field name="warranty_covered" readonly="1" width="100"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="repair_order_view_list_warranty" model="ir.ui.view">
+        <field name="name">repair.order.list.warranty</field>
+        <field name="model">repair.order</field>
+        <field name="inherit_id" ref="repair.view_repair_order_tree"/>
+        <field name="arch" type="xml">
+            <list position="attributes">
+                <attribute name="decoration-danger">is_overdue</attribute>
+            </list>
+            <field name="name" position="after">
+                <field name="is_overdue" column_invisible="1"/>
+                <field name="received_date" optional="show"/>
+                <field name="promised_date" optional="show"/>
+            </field>
+            <field name="name" position="attributes">
+                <attribute name="width">140</attribute>
+            </field>
+            <field name="schedule_date" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </field>
+            <xpath expr="//field[@name='company_id'][@optional]" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </xpath>
+            <field name="state" position="attributes">
+                <attribute name="width">150</attribute>
+            </field>
+            <field name="state" position="before">
+                <field name="warranty_decision" widget="badge" optional="show" width="140"
+                       decoration-success="warranty_decision == 'in_warranty'"
+                       decoration-warning="warranty_decision == 'out_of_warranty'"
+                       decoration-danger="warranty_decision == 'refused'"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="repair_order_warranty_action" model="ir.actions.act_window">
+        <field name="name">Repair Orders</field>
+        <field name="res_model">repair.order</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="search_view_id" ref="repair.view_repair_order_form_filter"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No repair order yet
+            </p>
+            <p>
+                Record each machine you receive here, then print the intake slip for the customer.
+            </p>
+        </field>
+    </record>
+</odoo>

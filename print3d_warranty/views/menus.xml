@@ -4,6 +4,9 @@
               web_icon="print3d_warranty,static/description/icon.png"
               groups="group_warranty_user" sequence="45"/>
 
+    <menuitem id="warranty_menu_repairs" name="Repair Orders" parent="warranty_menu_root"
+              action="repair_order_warranty_action" sequence="5"/>
+
     <menuitem id="warranty_menu_lookup" name="Serial Lookup" parent="warranty_menu_root"
               action="stock_lot_lookup_action" sequence="10"/>
 
@@ -12,4 +15,10 @@
 
     <menuitem id="warranty_menu_products" name="Warranty Products" parent="warranty_menu_configuration"
               action="product_template_warranty_action" sequence="10"/>
+
+    <menuitem id="warranty_menu_accessories" name="Accessories Included" parent="warranty_menu_configuration"
+              action="warranty_accessory_action" sequence="20"/>
+
+    <menuitem id="warranty_menu_refusal_reasons" name="Warranty Refusal Reasons" parent="warranty_menu_configuration"
+              action="warranty_refusal_reason_action" sequence="30"/>
 </odoo>
