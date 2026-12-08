@@ -22,6 +22,14 @@ msgid "'Intake Slip - %s' % object.name"
 msgstr "'Phiếu tiếp nhận - %s' % object.name"
 
 #. module: print3d_warranty
+#. odoo-python
+#: code:addons/print3d_warranty/models/repair_order.py:0
+msgid ""
+"A repair cannot be created as finished. Create it as a draft, then go "
+"through the steps."
+msgstr "Không tạo lệnh sửa chữa ở trạng thái đã sửa. Tạo ở nháp rồi làm theo từng bước."
+
+#. module: print3d_warranty
 #: model:print3d.warranty.accessory,name:print3d_warranty.accessory_ams
 msgid "AMS"
 msgstr "AMS"
