@@ -19,27 +19,35 @@
         <field name="name">Non-genuine parts used</field>
     </record>
     <record id="fault_nozzle" model="print3d.warranty.fault.type">
+        <field name="sequence">10</field>
         <field name="name">Clogged or leaking nozzle</field>
     </record>
     <record id="fault_bed" model="print3d.warranty.fault.type">
+        <field name="sequence">20</field>
         <field name="name">Bed not heating or wrong temperature</field>
     </record>
     <record id="fault_board" model="print3d.warranty.fault.type">
+        <field name="sequence">30</field>
         <field name="name">Mainboard or power supply</field>
     </record>
     <record id="fault_screen" model="print3d.warranty.fault.type">
+        <field name="sequence">40</field>
         <field name="name">Screen (resin printers)</field>
     </record>
     <record id="fault_mechanical" model="print3d.warranty.fault.type">
+        <field name="sequence">50</field>
         <field name="name">Mechanics, belts, axes</field>
     </record>
     <record id="fault_sensor" model="print3d.warranty.fault.type">
+        <field name="sequence">60</field>
         <field name="name">Sensors, bed leveling</field>
     </record>
     <record id="fault_software" model="print3d.warranty.fault.type">
+        <field name="sequence">70</field>
         <field name="name">Software, firmware</field>
     </record>
     <record id="fault_other" model="print3d.warranty.fault.type">
+        <field name="sequence">80</field>
         <field name="name">Other</field>
     </record>
 </odoo>

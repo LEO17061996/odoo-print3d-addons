@@ -53,6 +53,7 @@
         <field name="model">print3d.warranty.fault.type</field>
         <field name="arch" type="xml">
             <list string="Fault Types" editable="bottom">
+                <field name="sequence" widget="handle"/>
                 <field name="name"/>
             </list>
         </field>
