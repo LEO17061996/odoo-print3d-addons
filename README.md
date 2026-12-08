@@ -26,7 +26,7 @@ Nhóm lỗi và báo cáo
 - Lệnh sửa chữa lưu ngày trả máy và số ngày xử lý (ngày trả trừ ngày nhận), đánh dấu "Trễ hẹn" khi quá hẹn mà chưa xong và "Trả trễ" khi trả sau hẹn.
 - Menu Báo cáo, dành cho quản lý, dùng pivot và biểu đồ có sẵn của Odoo:
   - "Lệnh sửa chữa": số lệnh và số ngày xử lý trung bình theo model máy và kết luận; nhóm thêm theo nhóm lỗi, tháng nhận. Mở sẵn với bộ lọc đã sửa xong, vì lệnh chưa xong chưa có số ngày xử lý.
-  - "Linh kiện đã thay": số lượng và tiền theo linh kiện, model máy, bảo hành hay khách trả, tháng trả máy. Tiền lấy theo dòng báo giá nên chưa phải tiền đã thu.
+  - "Linh kiện đã thay": số lượng và tiền theo linh kiện, model máy, bảo hành hay khách trả, tháng trả máy. Tiền lấy theo dòng báo giá, sau chiết khấu, nên chưa phải tiền đã thu.
 
 ## Ảnh màn hình
 
@@ -94,19 +94,19 @@ Nhân viên bảo hành tạo và sửa lệnh sửa chữa, ghi tiếp nhận, 
 
 Quản lý bảo hành làm được mọi việc trên, và chốt kết luận khác gợi ý, thêm phụ kiện, lý do từ chối và nhóm lỗi, sửa thông tin bảo hành của số sê-ri, đổi máy mới, đặt thời hạn bảo hành trên sản phẩm, xem hai báo cáo. Báo cáo linh kiện theo công ty như lệnh sửa chữa.
 
-Giá của dòng linh kiện trên báo giá nháp đi theo kết luận. Mỗi lần độ bảo hành của dòng đổi (đổi kết luận, tem, số sê-ri, ngày nhận, thời hạn bảo hành của sản phẩm, thêm dòng) giá được đặt lại, nên giá người bán đã sửa tay trên dòng đó sẽ mất. Ô "Đang được bảo hành" của Odoo không dùng và không tích được; kết luận bảo hành thay cho nó. Lệnh đã xong hoặc đã huỷ không bị tính lại khi quản lý sửa số sê-ri hay sản phẩm.
+Giá của dòng linh kiện trên báo giá nháp đi theo kết luận. Mỗi lần độ bảo hành của dòng đổi (đổi kết luận, tem, số sê-ri, ngày nhận, thời hạn bảo hành của sản phẩm, thêm dòng) giá được đặt lại, nên giá người bán đã sửa tay trên dòng đó sẽ mất. Ô "Đang được bảo hành" của Odoo không dùng và không tích được; kết luận bảo hành thay cho nó. Lệnh đã xong hoặc đã hủy không bị tính lại khi quản lý sửa số sê-ri hay sản phẩm.
 
 ## Giới hạn đã biết
 
 - Khách trả lại máy mới sau khi đổi (phiếu trả hàng) chưa được xử lý. Phiếu trả không mang liên kết đổi máy, lệnh sửa chữa vẫn tính là đã đổi và hạn của máy cũ vẫn nằm trên máy mới.
 - Nhóm lỗi chỉ bị đòi ở form khi lệnh đang sửa. Nhập qua API hay nhập tệp vẫn kết thúc được lệnh không có nhóm lỗi.
 - Ngày trả máy chỉ ghi khi lệnh chuyển sang xong, không sửa tay được. Lệnh đã xong không mở lại được trong `repair` của Odoo 19.
-- Báo cáo linh kiện tính tiền theo dòng báo giá, một tiền tệ của công ty; không đối chiếu với hoá đơn hay thanh toán.
+- Báo cáo linh kiện tính tiền theo dòng báo giá sau chiết khấu, một tiền tệ của công ty; không đối chiếu với hoá đơn hay thanh toán.
 - Chỉ thử trên Odoo 19 Community.
 
 ## Dữ liệu mẫu
 
-Dữ liệu mẫu nằm trong công ty riêng "Cửa hàng máy in 3D Thủ Đức", tiền đồng, kho riêng, vì công ty mẫu của Odoo là công ty Mỹ dùng USD và đã có bút toán nên không đổi tiền được. Gồm 4 model máy, 13 linh kiện, 30 khách mẫu, khoảng 35 lệnh sửa chữa trải 6 tháng tính lùi từ ngày cài (phần lớn đã xong, vài lệnh đang làm, trễ hẹn, huỷ, gửi hãng, đổi máy). Giá máy và linh kiện là giá minh hoạ, không phải giá bán thật. Tên linh kiện và thời hạn từng bộ phận theo chính sách công khai của hãng.
+Dữ liệu mẫu nằm trong công ty riêng "Cửa hàng máy in 3D Thủ Đức", tiền đồng, kho riêng, vì công ty mẫu của Odoo là công ty Mỹ dùng USD và đã có bút toán nên không đổi tiền được. Gồm 4 model máy, 13 linh kiện, 30 khách mẫu, khoảng 35 lệnh sửa chữa trải 6 tháng tính lùi từ ngày cài (phần lớn đã xong, vài lệnh đang làm, trễ hẹn, hủy, gửi hãng, đổi máy). Giá máy và linh kiện là giá minh hoạ, không phải giá bán thật. Tên linh kiện và thời hạn từng bộ phận theo chính sách công khai của hãng.
 
 Khách mẫu nằm ở `tools/demo_data/customers.csv`. Họ tên, giới, tuổi, nghề và tỉnh lấy từ bộ Nemotron-Personas-Vietnam của NVIDIA (CC BY 4.0, https://huggingface.co/datasets/nvidia/Nemotron-Personas-Vietnam). Phường, xã lấy từ bộ vietnamese-provinces-database của ThangLeQuoc (MIT). Số điện thoại, email và số nhà đã được che. Nguồn đầy đủ, giấy phép và cách chạy lại script ở `tools/demo_data/NGUON.md`.
 
