@@ -168,7 +168,7 @@ msgstr "Còn đổi máy mới tới"
 #. odoo-python
 #: code:addons/print3d_warranty/models/repair_order.py:0
 msgid "Cancel the exchange transfers before cancelling this repair."
-msgstr "Huỷ hai phiếu kho đổi máy trước khi huỷ lệnh sửa chữa này."
+msgstr "Hủy hai phiếu kho đổi máy trước khi hủy lệnh sửa chữa này."
 
 #. module: print3d_warranty
 #. odoo-python
@@ -280,7 +280,7 @@ msgstr "Ngày giao"
 #. module: print3d_warranty
 #: model_terms:ir.ui.view,arch_db:print3d_warranty.exchange_wizard_view_form
 msgid "Discard"
-msgstr "Huỷ bỏ"
+msgstr "Hủy bỏ"
 
 #. module: print3d_warranty
 #: model:ir.model.fields,field_description:print3d_warranty.field_print3d_warranty_accessory__display_name
@@ -846,6 +846,11 @@ msgid "Sent to Vendor On"
 msgstr "Ngày gửi hãng"
 
 #. module: print3d_warranty
+#: model:ir.model.fields,field_description:print3d_warranty.field_print3d_warranty_fault_type__sequence
+msgid "Sequence"
+msgstr "Thứ tự"
+
+#. module: print3d_warranty
 #: model:ir.actions.act_window,name:print3d_warranty.stock_lot_lookup_action
 #: model:ir.ui.menu,name:print3d_warranty.warranty_menu_lookup
 msgid "Serial Lookup"
@@ -870,7 +875,7 @@ msgid ""
 "Serial number %(lot)s is held for repair %(repair)s, which waits for an "
 "exchange delivery. Deliver it with that transfer, or cancel that transfer "
 "first."
-msgstr "Máy số sê-ri %(lot)s đang giữ cho lệnh sửa chữa %(repair)s để đổi máy. Giao máy này bằng lệnh giao đổi máy đó, hoặc huỷ lệnh đó trước."
+msgstr "Máy số sê-ri %(lot)s đang giữ cho lệnh sửa chữa %(repair)s để đổi máy. Giao máy này bằng lệnh giao đổi máy đó, hoặc hủy lệnh đó trước."
 
 #. module: print3d_warranty
 #: model_terms:ir.actions.act_window,help:print3d_warranty.stock_lot_lookup_action
@@ -936,7 +941,7 @@ msgstr "Không ghi trực tiếp liên kết đổi máy được. Dùng nút \"
 msgid ""
 "The exchange transfer for repair %(repair)s has no line for the new machine."
 " Cancel this transfer and exchange again."
-msgstr "Lệnh giao đổi máy của lệnh sửa chữa %(repair)s không còn dòng máy mới. Huỷ lệnh giao này rồi đổi máy lại."
+msgstr "Lệnh giao đổi máy của lệnh sửa chữa %(repair)s không còn dòng máy mới. Hủy lệnh giao này rồi đổi máy lại."
 
 #. module: print3d_warranty
 #. odoo-python
@@ -944,13 +949,13 @@ msgstr "Lệnh giao đổi máy của lệnh sửa chữa %(repair)s không còn
 msgid ""
 "The exchange transfer for repair %(repair)s must deliver the machine to the "
 "customer. Cancel this transfer and exchange again."
-msgstr "Lệnh giao đổi máy của lệnh sửa chữa %(repair)s phải giao máy cho khách. Huỷ lệnh giao này rồi đổi máy lại."
+msgstr "Lệnh giao đổi máy của lệnh sửa chữa %(repair)s phải giao máy cho khách. Hủy lệnh giao này rồi đổi máy lại."
 
 #. module: print3d_warranty
 #. odoo-python
 #: code:addons/print3d_warranty/models/repair_order.py:0
 msgid "The fault type can no longer change on a finished or cancelled repair."
-msgstr "Không đổi được nhóm lỗi của lệnh sửa chữa đã xong hoặc đã huỷ."
+msgstr "Không đổi được nhóm lỗi của lệnh sửa chữa đã xong hoặc đã hủy."
 
 #. module: print3d_warranty
 #. odoo-python
@@ -959,7 +964,7 @@ msgstr "Không đổi được nhóm lỗi của lệnh sửa chữa đã xong h
 msgid ""
 "The lines of an exchange transfer cannot move to another transfer. Cancel "
 "the exchange transfer if the machine will not be exchanged."
-msgstr "Dòng hàng của phiếu kho đổi máy không chuyển sang phiếu khác được. Muốn bỏ lần đổi, huỷ phiếu kho đổi máy."
+msgstr "Dòng hàng của phiếu kho đổi máy không chuyển sang phiếu khác được. Muốn bỏ lần đổi, hủy phiếu kho đổi máy."
 
 #. module: print3d_warranty
 #. odoo-python
@@ -994,7 +999,7 @@ msgstr "Lệnh sửa chữa này đã đổi máy và có phiếu kho đã xong,
 msgid ""
 "The machine was already exchanged and an exchange transfer is done, so this "
 "repair cannot be cancelled."
-msgstr "Lệnh sửa chữa này đã đổi máy và có phiếu kho đã xong, nên không huỷ được."
+msgstr "Lệnh sửa chữa này đã đổi máy và có phiếu kho đã xong, nên không hủy được."
 
 #. module: print3d_warranty
 #. odoo-python
@@ -1016,14 +1021,14 @@ msgstr "Máy nhận ngày %(received)s, sau khi hết hạn đổi máy mới ng
 msgid ""
 "The operation type and the locations of an exchange transfer cannot change. "
 "Cancel the exchange transfer if the machine will not be exchanged."
-msgstr "Không đổi được loại hoạt động và địa điểm của phiếu kho đổi máy. Muốn bỏ lần đổi, huỷ phiếu kho đổi máy."
+msgstr "Không đổi được loại hoạt động và địa điểm của phiếu kho đổi máy. Muốn bỏ lần đổi, hủy phiếu kho đổi máy."
 
 #. module: print3d_warranty
 #. odoo-python
 #: code:addons/print3d_warranty/models/repair_order.py:0
 msgid ""
 "The repair is finished or cancelled, so the machine cannot be exchanged."
-msgstr "Lệnh sửa chữa đã xong hoặc đã huỷ nên không đổi máy được."
+msgstr "Lệnh sửa chữa đã xong hoặc đã hủy nên không đổi máy được."
 
 #. module: print3d_warranty
 #. odoo-python
@@ -1050,7 +1055,7 @@ msgstr "Ngày hãng trả không được trước ngày gửi."
 #: code:addons/print3d_warranty/models/repair_order.py:0
 msgid ""
 "The vendor details can no longer change on a finished or cancelled repair."
-msgstr "Lệnh sửa chữa đã xong hoặc đã huỷ thì không sửa được thông tin gửi hãng."
+msgstr "Lệnh sửa chữa đã xong hoặc đã hủy thì không sửa được thông tin gửi hãng."
 
 #. module: print3d_warranty
 #. odoo-python
@@ -1064,7 +1069,7 @@ msgstr "Kết luận bảo hành đã quyết định linh kiện nào được 
 msgid ""
 "The warranty decision, its reason, the serial number, the received date and "
 "the seal can no longer change on a finished or cancelled repair."
-msgstr "Lệnh sửa chữa đã xong hoặc đã huỷ thì không đổi được kết luận bảo hành, lý do, số sê-ri, ngày nhận máy và tem bảo hành."
+msgstr "Lệnh sửa chữa đã xong hoặc đã hủy thì không đổi được kết luận bảo hành, lý do, số sê-ri, ngày nhận máy và tem bảo hành."
 
 #. module: print3d_warranty
 #: model_terms:ir.ui.view,arch_db:print3d_warranty.exchange_wizard_view_form
@@ -1087,7 +1092,7 @@ msgstr "Máy này không còn trống trong kho: đã bán, đã giữ chỗ ho�
 msgid ""
 "This machine was already exchanged. Cancel both exchange transfers to "
 "exchange again."
-msgstr "Lệnh sửa chữa này đã đổi máy. Muốn đổi lại, huỷ cả hai phiếu kho đổi máy trước."
+msgstr "Lệnh sửa chữa này đã đổi máy. Muốn đổi lại, hủy cả hai phiếu kho đổi máy trước."
 
 #. module: print3d_warranty
 #. odoo-python

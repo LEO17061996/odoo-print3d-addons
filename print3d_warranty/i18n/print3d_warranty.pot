@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261203\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 20:20+0000\n"
-"PO-Revision-Date: 2026-12-08 20:20+0000\n"
+"POT-Creation-Date: 2026-12-08 20:58+0000\n"
+"PO-Revision-Date: 2026-12-08 20:58+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -842,6 +842,11 @@ msgstr ""
 #. module: print3d_warranty
 #: model:ir.model.fields,field_description:print3d_warranty.field_repair_order__vendor_sent_date
 msgid "Sent to Vendor On"
+msgstr ""
+
+#. module: print3d_warranty
+#: model:ir.model.fields,field_description:print3d_warranty.field_print3d_warranty_fault_type__sequence
+msgid "Sequence"
 msgstr ""
 
 #. module: print3d_warranty
