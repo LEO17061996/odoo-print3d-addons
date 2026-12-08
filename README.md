@@ -22,9 +22,9 @@ Chạy test của một module:
 docker compose run --rm odoo odoo -d test -i print3d_warranty --test-enable --test-tags /print3d_warranty --stop-after-init
 ```
 
-Giấy phép LGPL-3, xem tệp `LICENSE`.
-
 Khi chạy bằng Docker, in phiếu ra PDF cần đặt địa chỉ mà trình in trong container vào được. Cổng 8070 chỉ có ở máy chủ, trong container Odoo nghe ở 8069, nên đặt tham số hệ thống `report.url` (Cài đặt > Kỹ thuật > Tham số hệ thống) thành `http://localhost:8069`. Không đặt thì PDF mất bảng và định dạng. Dữ liệu mẫu đã đặt sẵn tham số này.
+
+Giấy phép LGPL-3, xem tệp `LICENSE`.
 
 ## Dữ liệu mẫu
 
@@ -34,6 +34,6 @@ Dữ liệu mẫu của `print3d_warranty` nằm trong công ty riêng "Cửa h�
 
 ## Phân quyền của `print3d_warranty`
 
-Nhân viên bảo hành tạo và sửa lệnh sửa chữa, ghi tiếp nhận, chốt kết luận trùng với gợi ý của hệ thống. Quản lý bảo hành chốt kết luận khác gợi ý, thêm phụ kiện và lý do từ chối, sửa thông tin bảo hành của số sê-ri. Quản lý cũng sửa được thời hạn bảo hành trên sản phẩm (Bảo hành > Cấu hình > Sản phẩm bảo hành) để đặt chính sách cho từng máy và linh kiện.
+Nhân viên bảo hành xem và sửa được mọi báo giá sửa chữa (nhóm Bán hàng, tất cả tài liệu), vì người nhận máy và thợ làm chung một phiếu. Nhân viên tạo và sửa lệnh sửa chữa, ghi tiếp nhận, chốt kết luận trùng với gợi ý của hệ thống. Quản lý bảo hành chốt kết luận khác gợi ý, thêm phụ kiện và lý do từ chối, sửa thông tin bảo hành của số sê-ri. Quản lý cũng sửa được thời hạn bảo hành trên sản phẩm (Bảo hành > Cấu hình > Sản phẩm bảo hành) để đặt chính sách cho từng máy và linh kiện.
 
-Giá của dòng linh kiện trên báo giá nháp đi theo kết luận: dòng được bảo hành giá 0, dòng không được bảo hành lấy giá bán. Mỗi lần độ bảo hành của dòng đổi (đổi kết luận, tem, số sê-ri, ngày nhận, thêm dòng) giá được đặt lại, nên giá người bán đã sửa tay trên dòng đó sẽ mất. Ô "Đang được bảo hành" của Odoo không dùng và không tích được; kết luận bảo hành thay cho nó. Lệnh sửa chữa đã xong hoặc đã huỷ không bị tính lại khi quản lý sửa số sê-ri hay sản phẩm.
+Giá của dòng linh kiện trên báo giá nháp đi theo kết luận: dòng được bảo hành giá 0, dòng không được bảo hành lấy giá bán. Mỗi lần độ bảo hành của dòng đổi (đổi kết luận, tem, số sê-ri, ngày nhận, thời hạn bảo hành của sản phẩm, thêm dòng) giá được đặt lại, nên giá người bán đã sửa tay trên dòng đó sẽ mất. Ô "Đang được bảo hành" của Odoo không dùng và không tích được; kết luận bảo hành thay cho nó. Lệnh sửa chữa đã xong hoặc đã huỷ không bị tính lại khi quản lý sửa số sê-ri hay sản phẩm. Mở lại lệnh đã huỷ về nháp thì kết luận đặt lại theo gợi ý hiện tại; ai đã chốt tay thì chốt lại.
