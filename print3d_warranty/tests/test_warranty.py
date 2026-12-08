@@ -259,7 +259,9 @@ class TestWarranty(TransactionCase):
 
     def test_serial_moved_to_supplier_or_inventory_location_is_not_sold(self):
         returned, written_off = self.lots[:2]
-        inventory_location = self.env['stock.location'].search([('usage', '=', 'inventory')], limit=1)
+        inventory_location = self.env['stock.location'].search([
+            ('usage', '=', 'inventory'), ('company_id', 'in', [self.company.id, False]),
+        ], limit=1)
         self._move_serial(returned, self.stock_location, self.supplier_location)
         self._move_serial(written_off, self.stock_location, inventory_location)
         self._assert_not_written(returned)
