@@ -5,10 +5,10 @@ from odoo.exceptions import UserError
 
 # sản phẩm, mã trong số serial, các máy đã bán (khách, số ngày trước), số máy chưa bán
 DEMO_PLAN = [
-    ('product_bambu_lab_a1', 'A1', [('KH001', 0), ('KH005', 355)], 1),
+    ('product_bambu_lab_a1', 'A1', [('KH001', 0), ('KH005', 355), ('KH009', 120), ('KH012', 5)], 2),
     ('product_anycubic_kobra_3', 'K3', [('KH002', 1), ('KH006', 425)], 1),
     ('product_elegoo_saturn_4', 'S4', [('KH003', 90), ('KH007', 600)], 1),
-    ('product_creality_k1c', 'K1C', [('KH004', 200), ('KH008', 370)], 1),
+    ('product_creality_k1c', 'K1C', [('KH004', 200), ('KH008', 370), ('KH011', 100)], 1),
 ]
 # linh kiện và số lượng tồn
 DEMO_PARTS = {
@@ -82,11 +82,14 @@ class WarrantyDemo(models.AbstractModel):
             'location_dest_id': picking.location_dest_id.id,
             'picking_id': picking.id,
         })]})
+        self._validate(picking)
+
+    def _validate(self, picking):
         picking.move_ids.picked = True
         # khách mẫu có số điện thoại nên stock_sms mở hộp hỏi gửi SMS thay vì validate luôn
         picking.with_context(skip_sms=True).button_validate()
         if picking.state != 'done':
-            raise UserError(f'Demo delivery {picking.name} was not validated.')
+            raise UserError(f'Demo transfer {picking.name} was not validated.')
 
     def _create_repairs(self, lots, warehouse, today):
         def ref(xmlid):
@@ -176,3 +179,36 @@ class WarrantyDemo(models.AbstractModel):
         )
         order.action_create_sale_order()
         order._action_repair_confirm()
+
+        # 7. gửi hãng sửa, hãng đã trả sau hai tuần
+        order = repair(
+            'DEMO-A1-0003', 30,
+            'Máy báo tắc đầu phun liên tục dù đã thay đầu phun mới, hotend nóng không đều.',
+            [], promised_in=3, intake_channel='courier',
+            vendor_sent_date=today - timedelta(days=28), vendor_case_ref='BL-RMA-20417',
+            vendor_returned_date=today - timedelta(days=14),
+            accessory_ids=[Command.set([ref('accessory_power_cord').id, ref('accessory_build_plate').id])],
+        )
+        order.action_repair_start()
+
+        # 8. gửi hãng quá 30 ngày mà hãng chưa trả
+        order = repair(
+            'DEMO-K1C-0003', 45, 'Máy không khởi động được sau khi cập nhật firmware, quạt quay rồi tắt.',
+            [], promised_in=-5, error_code='0500-0300-0001-0002',
+            vendor_sent_date=today - timedelta(days=40), vendor_case_ref='CR-RMA-88213',
+            accessory_ids=[Command.set([ref('accessory_power_cord').id, ref('accessory_original_box').id])],
+        )
+        order.action_repair_start()
+
+        # 9. máy mới mua lỗi phần cứng, đổi máy mới ngay trong hạn đổi
+        order = repair(
+            'DEMO-A1-0004', 3, 'Màn hình cảm ứng không nhận chạm, bàn in lệch ngay từ lần in đầu tiên.',
+            [], promised_in=1,
+            accessory_ids=[Command.set([ref('accessory_power_cord').id, ref('accessory_original_box').id])],
+            condition_note='Máy còn nguyên hộp, vỏ không trầy.',
+        )
+        order._exchange_for(lots['DEMO-A1-0005'])
+        for picking in order.exchange_picking_ids:
+            self._validate(picking)
+        order.action_repair_start()
+        order.action_repair_end()

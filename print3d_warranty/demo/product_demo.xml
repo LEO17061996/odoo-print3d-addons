@@ -42,7 +42,7 @@
         <field name="tracking">serial</field>
         <field name="list_price">10500000</field>
         <field name="warranty_months">12</field>
-        <field name="exchange_days">1</field>
+        <field name="exchange_days">7</field>
     </record>
 
     <record id="part_a1_hotend" model="product.template">
