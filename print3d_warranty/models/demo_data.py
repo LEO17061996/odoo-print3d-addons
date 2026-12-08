@@ -1,4 +1,4 @@
-from datetime import timedelta
+from datetime import datetime, time, timedelta
 
 from odoo import Command, api, fields, models
 from odoo.exceptions import UserError
@@ -114,6 +114,7 @@ class WarrantyDemo(models.AbstractModel):
                 'picking_type_id': warehouse.repair_type_id.id,
                 'user_id': admin.id,
                 'received_date': today - timedelta(days=days_ago),
+                'schedule_date': datetime.combine(today - timedelta(days=days_ago), time(2, 0)),
                 'promised_date': promised_in is not None and today + timedelta(days=promised_in),
                 'reported_issue': issue,
                 'fault_type_id': ref(fault).id,
@@ -160,7 +161,7 @@ class WarrantyDemo(models.AbstractModel):
         # 4. tem rách nên gợi ý từ chối
         order = repair(
             'DEMO-S4-0001', 1, 'Máy không hiển thị gì khi bật, khách đã tháo máy ra kiểm tra.',
-            ['part_s4_lcd'], 'fault_board', promised_in=6, seal_broken=True,
+            ['part_s4_lcd'], 'fault_screen', promised_in=6, seal_broken=True,
             refusal_reason_id=ref('reason_seal_broken').id,
             intake_channel='onsite',
         )
@@ -170,7 +171,7 @@ class WarrantyDemo(models.AbstractModel):
         # 5. máy hết hạn vài ngày, quản lý chốt bảo hành ưu đãi
         order = repair(
             'DEMO-K1C-0002', 4, 'Báo lỗi nhiệt độ đầu in, hotend không nóng.',
-            ['part_k1c_hotend', 'part_k1c_belt', 'part_k1c_board'], 'fault_nozzle', promised_in=3,
+            ['part_k1c_hotend', 'part_k1c_belt', 'part_k1c_board'], 'fault_bed', promised_in=3,
             accessory_ids=[Command.set([ref('accessory_power_cord').id, ref('accessory_memory_card').id])],
         )
         days_over = (order.received_date - order.lot_id.warranty_end_date).days
@@ -223,6 +224,7 @@ class WarrantyDemo(models.AbstractModel):
             self._validate(picking)
         order.action_repair_start()
         order.action_repair_end()
+        order.done_date = today
 
         def finished(serial, days_ago, took, promised, issue, parts, fault, **values):
             # đã xong sau `took` ngày kể từ ngày nhận, hẹn trả sau `promised` ngày
