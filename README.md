@@ -6,7 +6,7 @@ Các module Odoo 19 Community cho cửa hàng bán và bảo hành máy in 3D. M
 
 | Thư mục | Việc làm |
 | --- | --- |
-| `print3d_warranty` | Hạn bảo hành theo số sê-ri, tra số sê-ri. Phiếu tiếp nhận và sửa máy đang làm. |
+| `print3d_warranty` | Xong: hạn bảo hành theo số sê-ri, tra số sê-ri, phiếu tiếp nhận máy, kết luận bảo hành, tính tiền từng linh kiện, in phiếu tiếp nhận. Đang làm: gửi hãng và đổi máy mới. |
 
 ## Chạy bằng Docker
 
@@ -24,6 +24,16 @@ docker compose run --rm odoo odoo -d test -i print3d_warranty --test-enable --te
 
 Giấy phép LGPL-3, xem tệp `LICENSE`.
 
+Khi chạy bằng Docker, in phiếu ra PDF cần đặt địa chỉ mà trình in trong container vào được. Cổng 8070 chỉ có ở máy chủ, trong container Odoo nghe ở 8069, nên đặt tham số hệ thống `report.url` (Cài đặt > Kỹ thuật > Tham số hệ thống) thành `http://localhost:8069`. Không đặt thì PDF mất bảng và định dạng. Dữ liệu mẫu đã đặt sẵn tham số này.
+
 ## Dữ liệu mẫu
 
 Khách mẫu nằm ở `tools/demo_data/customers.csv`. Họ tên, giới, tuổi, nghề và tỉnh lấy từ bộ Nemotron-Personas-Vietnam của NVIDIA (CC BY 4.0, https://huggingface.co/datasets/nvidia/Nemotron-Personas-Vietnam). Phường, xã lấy từ bộ vietnamese-provinces-database của ThangLeQuoc (MIT). Số điện thoại, email và số nhà đã được che. Nguồn đầy đủ, giấy phép và cách chạy lại script ở `tools/demo_data/NGUON.md`.
+
+Dữ liệu mẫu của `print3d_warranty` nằm trong công ty riêng "Cửa hàng máy in 3D Thủ Đức", tiền đồng, kho riêng. Công ty mẫu của Odoo là công ty Mỹ dùng USD và đã có bút toán nên không đổi tiền được. Giá máy và linh kiện trong dữ liệu mẫu là giá minh hoạ, không phải giá bán thật. Tên linh kiện và thời hạn từng bộ phận theo chính sách công khai của hãng.
+
+## Phân quyền của `print3d_warranty`
+
+Nhân viên bảo hành tạo và sửa lệnh sửa chữa, ghi tiếp nhận, chốt kết luận trùng với gợi ý của hệ thống. Quản lý bảo hành chốt kết luận khác gợi ý, thêm phụ kiện và lý do từ chối, sửa thông tin bảo hành của số sê-ri. Quản lý cũng sửa được thời hạn bảo hành trên sản phẩm (Bảo hành > Cấu hình > Sản phẩm bảo hành) để đặt chính sách cho từng máy và linh kiện.
+
+Giá của dòng linh kiện trên báo giá nháp đi theo kết luận: dòng được bảo hành giá 0, dòng không được bảo hành lấy giá bán. Mỗi lần độ bảo hành của dòng đổi (đổi kết luận, tem, số sê-ri, ngày nhận, thêm dòng) giá được đặt lại, nên giá người bán đã sửa tay trên dòng đó sẽ mất. Ô "Đang được bảo hành" của Odoo không dùng và không tích được; kết luận bảo hành thay cho nó. Lệnh sửa chữa đã xong hoặc đã huỷ không bị tính lại khi quản lý sửa số sê-ri hay sản phẩm.
