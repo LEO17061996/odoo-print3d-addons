@@ -247,6 +247,11 @@ msgid "Created on"
 msgstr "Được tạo vào"
 
 #. module: print3d_warranty
+#: model:ir.model.fields,field_description:print3d_warranty.field_print3d_warranty_part_report__currency_id
+msgid "Currency"
+msgstr "Tiền tệ"
+
+#. module: print3d_warranty
 #: model_terms:ir.ui.view,arch_db:print3d_warranty.report_repair_intake_document
 msgid "Customer"
 msgstr "Khách hàng"
