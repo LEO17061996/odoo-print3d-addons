@@ -254,6 +254,27 @@ class WarrantyDemo(models.AbstractModel):
             'DEMO-A1-0008', 148, 3, 3, 'Đầu phun nghẹt, hotend nóng không đều.',
             ['part_a1_hotend', 'part_a1_nozzle'], 'fault_nozzle',
         )
+        # máy hết bảo hành: khách trả tiền cả linh kiện
+        finished(
+            'DEMO-S4-0002', 130, 3, 3, 'Màn LCD bị sọc, mất chi tiết ở góc bàn in.',
+            ['part_s4_lcd'], 'fault_screen',
+        )
+        finished(
+            'DEMO-K3-0005', 90, 4, 3, 'Tấm in từ tính cong, lớp đầu không dính.',
+            ['part_k3_plate'], 'fault_mechanical',
+        )
+        finished(
+            'DEMO-S4-0005', 40, 3, 4, 'Film FEP rách sau nhiều lần bóc bản in.',
+            ['part_s4_fep'], 'fault_screen',
+        )
+        finished(
+            'DEMO-K3-0002', 30, 2, 3, 'Đầu phun bị nghẹt, nhựa ra không đều.',
+            ['part_k3_hotend'], 'fault_nozzle',
+        )
+        finished(
+            'DEMO-A1-0008', 15, 1, 2, 'Đầu phun mòn, bản in bị rỗ mặt.',
+            ['part_a1_nozzle'], 'fault_nozzle',
+        )
         finished(
             'DEMO-K1C-0004', 125, 6, 4, 'Dây đai trục X bị chùng, bản in bị lệch lớp.',
             ['part_k1c_belt'], 'fault_mechanical',
@@ -291,10 +312,6 @@ class WarrantyDemo(models.AbstractModel):
             [], 'fault_software',
         )
         finished(
-            'DEMO-A1-0007', 45, 2, 3, 'Máy báo lỗi AMS không nhận cuộn nhựa, đã thử cập nhật firmware.',
-            [], 'fault_software',
-        )
-        finished(
             'DEMO-K1C-0007', 40, 3, 3, 'Đầu in không lên nhiệt, quạt hotend kêu to.',
             ['part_k1c_hotend'], 'fault_nozzle',
         )
@@ -327,7 +344,4 @@ class WarrantyDemo(models.AbstractModel):
 
         repair(
             'DEMO-S4-0004', 28, 'Khách hỏi giá thay màn LCD rồi không sửa nữa.', [], 'fault_screen',
-        ).action_repair_cancel()
-        repair(
-            'DEMO-K3-0004', 14, 'Khách tự xử lý được lỗi cân bàn nên huỷ lệnh.', [], 'fault_sensor',
         ).action_repair_cancel()
