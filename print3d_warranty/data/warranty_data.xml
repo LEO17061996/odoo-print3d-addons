@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="reason_seal_broken" model="print3d.warranty.refusal.reason">
+        <field name="name">Warranty seal broken or missing</field>
+    </record>
+    <record id="reason_opened" model="print3d.warranty.refusal.reason">
+        <field name="name">Taken apart or repaired by someone else</field>
+    </record>
+    <record id="reason_dropped" model="print3d.warranty.refusal.reason">
+        <field name="name">Dropped or hit</field>
+    </record>
+    <record id="reason_water" model="print3d.warranty.refusal.reason">
+        <field name="name">Water or moisture damage</field>
+    </record>
+    <record id="reason_voltage" model="print3d.warranty.refusal.reason">
+        <field name="name">Wrong voltage</field>
+    </record>
+    <record id="reason_non_genuine" model="print3d.warranty.refusal.reason">
+        <field name="name">Non-genuine parts used</field>
+    </record>
+</odoo>

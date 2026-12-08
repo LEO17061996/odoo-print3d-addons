@@ -116,4 +116,11 @@ class StockLot(models.Model):
 
     def write(self, vals):
         self._check_warranty_edit([vals])
-        return super().write(vals)
+        if not {'warranty_start_date', 'warranty_months'} & vals.keys():
+            return super().write(vals)
+        # phiếu sửa của máy này tính lại kết luận và giá linh kiện theo hạn mới
+        repairs = self.env['repair.order'].sudo().search([
+            ('lot_id', 'in', self.ids), ('state', 'not in', ('done', 'cancel')),
+        ])
+        with repairs.move_ids._reprice_on_change(), repairs._follow_suggestion():
+            return super().write(vals)

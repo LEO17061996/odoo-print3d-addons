@@ -1,8 +1,58 @@
-from odoo import fields, models
+from contextlib import contextmanager
+
+from dateutil.relativedelta import relativedelta
+
+from odoo import api, fields, models
 
 
 class StockMove(models.Model):
     _inherit = 'stock.move'
+
+    warranty_covered = fields.Boolean(string='Warranty', compute='_compute_warranty_covered', store=True)
+
+    @api.depends(
+        'repair_line_type', 'product_id.warranty_months',
+        'repair_id.warranty_decision', 'repair_id.warranty_suggestion',
+        'repair_id.received_date', 'repair_id.lot_id.warranty_start_date',
+    )
+    def _compute_warranty_covered(self):
+        for move in self:
+            repair = move.repair_id
+            if repair.state in ('done', 'cancel'):
+                continue
+            months = move.product_id.warranty_months
+            if (
+                move.repair_line_type != 'add' or not months or not repair.lot_id
+                or repair.warranty_decision != 'in_warranty'
+            ):
+                move.warranty_covered = False
+            elif repair.warranty_suggestion != 'in_warranty':
+                # quản lý chốt bảo hành ưu đãi: bỏ qua hạn từng bộ phận
+                move.warranty_covered = True
+            else:
+                part_end = repair.lot_id.warranty_start_date + relativedelta(months=months)
+                move.warranty_covered = repair.received_date <= part_end
+
+    @contextmanager
+    def _reprice_on_change(self):
+        covered = {move.id: move.warranty_covered for move in self}
+        yield
+        moves = self.exists()
+        moves.filtered(lambda move: move.warranty_covered != covered[move.id])._update_warranty_price()
+
+    def _create_repair_sale_order_line(self):
+        super()._create_repair_sale_order_line()
+        self.filtered('warranty_covered')._update_warranty_price()
+
+    def _update_warranty_price(self):
+        for move in self:
+            line = move.sale_line_id.sudo()
+            if move.repair_line_type != 'add' or line.order_id.state not in ('draft', 'sent'):
+                continue
+            line.with_context(force_price_recomputation=True)._compute_price_unit()
+            if move.warranty_covered:
+                # giữ nguyên technical_price_unit để đổi số lượng không tính lại giá
+                line.price_unit = 0.0
 
     def _action_done(self, cancel_backorder=False):
         moves = super()._action_done(cancel_backorder=cancel_backorder)
