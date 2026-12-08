@@ -171,7 +171,7 @@ class WarrantyDemo(models.AbstractModel):
         # 5. máy hết hạn vài ngày, quản lý chốt bảo hành ưu đãi
         order = repair(
             'DEMO-K1C-0002', 4, 'Báo lỗi nhiệt độ đầu in, hotend không nóng.',
-            ['part_k1c_hotend', 'part_k1c_belt', 'part_k1c_board'], 'fault_bed', promised_in=3,
+            ['part_k1c_hotend', 'part_k1c_belt', 'part_k1c_board'], 'fault_board', promised_in=3,
             accessory_ids=[Command.set([ref('accessory_power_cord').id, ref('accessory_memory_card').id])],
         )
         days_over = (order.received_date - order.lot_id.warranty_end_date).days
