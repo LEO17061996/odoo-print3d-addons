@@ -309,7 +309,11 @@ class RepairOrder(models.Model):
             raise UserError(self.env._('The return date is set when the repair is done and cannot be changed by hand.'))
 
     def _check_exchange_links(self, vals_list):
-        if not self.env.su and any(EXCHANGE_LINK_FIELDS & vals.keys() for vals in vals_list):
+        # form mới gửi khoá rỗng (`[]`, `False`): không ghi liên kết nào thì không chặn
+        def has_link(value):
+            return bool(value) and value != [(6, 0, [])]
+
+        if not self.env.su and any(has_link(vals.get(name)) for vals in vals_list for name in EXCHANGE_LINK_FIELDS):
             raise AccessError(self.env._('The exchange links are set only by the "Exchange for New Unit" button.'))
 
     def action_repair_cancel(self):
