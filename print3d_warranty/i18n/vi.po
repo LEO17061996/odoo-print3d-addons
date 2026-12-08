@@ -171,6 +171,13 @@ msgid "Cancel the exchange transfers before cancelling this repair."
 msgstr "Hủy hai phiếu kho đổi máy trước khi hủy lệnh sửa chữa này."
 
 #. module: print3d_warranty
+#: model_terms:ir.actions.act_window,help:print3d_warranty.stock_lot_lookup_action
+msgid ""
+"Check the number on the machine label, or the machine was not received by "
+"serial number yet."
+msgstr "Kiểm lại số trên tem máy, hoặc máy chưa được nhập kho bằng số sê-ri."
+
+#. module: print3d_warranty
 #. odoo-python
 #: code:addons/print3d_warranty/models/repair_order.py:0
 msgid "Choose a refusal reason before going on with a refused repair."
@@ -570,8 +577,8 @@ msgstr "Chưa có lệnh sửa chữa nào"
 
 #. module: print3d_warranty
 #: model_terms:ir.actions.act_window,help:print3d_warranty.stock_lot_lookup_action
-msgid "No serial numbers yet"
-msgstr "Chưa có số sê-ri nào"
+msgid "No serial number matches"
+msgstr "Không có số sê-ri nào khớp"
 
 #. module: print3d_warranty
 #: model_terms:ir.actions.act_window,help:print3d_warranty.product_template_warranty_action
@@ -876,13 +883,6 @@ msgid ""
 "exchange delivery. Deliver it with that transfer, or cancel that transfer "
 "first."
 msgstr "Máy số sê-ri %(lot)s đang giữ cho lệnh sửa chữa %(repair)s để đổi máy. Giao máy này bằng lệnh giao đổi máy đó, hoặc hủy lệnh đó trước."
-
-#. module: print3d_warranty
-#: model_terms:ir.actions.act_window,help:print3d_warranty.stock_lot_lookup_action
-msgid ""
-"Serial numbers show up here once a product tracked by serial number is "
-"received."
-msgstr "Số sê-ri hiện ở đây sau khi nhập máy theo dõi bằng số sê-ri."
 
 #. module: print3d_warranty
 #: model_terms:ir.actions.act_window,help:print3d_warranty.product_template_warranty_action

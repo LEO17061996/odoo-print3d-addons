@@ -26,12 +26,12 @@
                            decoration-muted="warranty_state == 'not_sold'"/>
                     <field name="warranty_partner_id" readonly="not warranty_can_edit"/>
                     <field name="warranty_sale_order_id" readonly="not warranty_can_edit"/>
-                    <field name="warranty_start_date" readonly="not warranty_can_edit"/>
+                    <field name="warranty_start_date" readonly="not warranty_can_edit" options="{'numeric': True}"/>
                     <field name="warranty_months" readonly="not warranty_can_edit"/>
-                    <field name="warranty_end_date"/>
+                    <field name="warranty_end_date" options="{'numeric': True}"/>
                     <field name="warranty_days_left" invisible="warranty_state != 'active'"/>
                     <field name="exchange_days" readonly="not warranty_can_edit"/>
-                    <field name="exchange_end_date"/>
+                    <field name="exchange_end_date" options="{'numeric': True}"/>
                     <field name="exchanged_to_lot_id" invisible="not exchanged_to_lot_id"/>
                     <field name="exchanged_from_lot_id" invisible="not exchanged_from_lot_id"/>
                 </group>
@@ -88,10 +88,10 @@
         <field name="context">{'display_complete': True}</field>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">
-                No serial numbers yet
+                No serial number matches
             </p>
             <p>
-                Serial numbers show up here once a product tracked by serial number is received.
+                Check the number on the machine label, or the machine was not received by serial number yet.
             </p>
         </field>
     </record>
