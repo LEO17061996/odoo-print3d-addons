@@ -10,7 +10,7 @@
         <field name="street">25 đường Nguyễn Duy Trinh</field>
         <field name="street2">Phường Bình Trưng</field>
         <field name="logo" type="base64" file="print3d_warranty/static/description/icon.png"/>
-        <field name="state_id" ref="base.state_vn_VN-SG"/>
+        <field name="city">Thành phố Hồ Chí Minh</field>
         <field name="country_id" ref="base.vn"/>
         <field name="currency_id" ref="base.VND"/>
         <field name="user_ids" eval="[(4, ref('base.user_admin'))]"/>
