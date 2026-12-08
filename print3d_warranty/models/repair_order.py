@@ -234,6 +234,7 @@ class RepairOrder(models.Model):
     def create(self, vals_list):
         self._check_exchange_links(vals_list)
         self._check_done_date_by_hand(vals_list)
+        self._check_not_created_done(vals_list)
         repairs = super().create(vals_list)
         for repair, vals in zip(repairs, vals_list):
             if 'warranty_decision' in vals:
@@ -314,6 +315,12 @@ class RepairOrder(models.Model):
             chosen = all(repair.fault_type_id for repair in self)
         if not chosen:
             raise UserError(self.env._('Choose a fault type before finishing the repair.'))
+
+    def _check_not_created_done(self, vals_list):
+        if not self.env.su and any(vals.get('state') == 'done' for vals in vals_list):
+            raise UserError(self.env._(
+                'A repair cannot be created as finished. Create it as a draft, then go through the steps.'
+            ))
 
     def _check_done_date_by_hand(self, vals_list):
         if not self.env.su and any('done_date' in vals for vals in vals_list):
