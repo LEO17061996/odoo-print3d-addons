@@ -33,6 +33,12 @@ class WarrantyDemo(models.AbstractModel):
     _description = 'Warranty demo data'
 
     @api.model
+    def _retranslate_quotes(self):
+        # bản dịch nạp sau dữ liệu mẫu nên dòng báo giá mẫu mang tên linh kiện tiếng Anh: tính lại tên
+        for line in self.env['sale.order.line'].search([('move_ids.repair_id', '!=', False)]):
+            line.name = line.with_context(lang=line.order_id._get_lang())._get_sale_order_line_multiline_description_sale()
+
+    @api.model
     def _load(self):
         company = self.env.ref('print3d_warranty.company_thu_duc')
         self = self.with_company(company)
