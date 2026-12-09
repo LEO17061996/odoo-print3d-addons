@@ -22,7 +22,7 @@ Gửi hãng và đổi máy mới
 - Máy còn trong hạn đổi và có kết luận "Bảo hành": quản lý bấm "Đổi máy mới", chọn số sê-ri còn trống cùng model. Module tạo một phiếu nhập máy lỗi và một lệnh giao máy mới; lệnh giao chỉ xác nhận được với đúng số sê-ri đã chọn. Máy mới giữ hạn bảo hành của máy cũ.
 
 Nhóm lỗi và báo cáo
-- Mỗi lệnh sửa chữa có "Nhóm lỗi" (tắc đầu in, bàn nhiệt, bo mạch, màn hình, cơ khí, cảm biến, phần mềm, khác). Quản lý thêm, sửa, lưu trữ nhóm lỗi trong Cấu hình. Phải chọn nhóm lỗi trước khi kết thúc sửa chữa: form đòi khi lệnh đang sửa, server chặn cả khi kết thúc bằng API hay nhập tệp.
+- Mỗi lệnh sửa chữa có "Nhóm lỗi" (tắc đầu in, bàn nhiệt, bo mạch, màn hình, cơ khí, cảm biến, phần mềm, khác). Quản lý thêm, sửa, lưu trữ nhóm lỗi trong Cấu hình. Phải chọn nhóm lỗi trước khi kết thúc sửa chữa: form hiện dải nhắc khi lệnh đang sửa, còn việc chặn nằm ở bước Kết thúc, trên server, nên áp cả khi kết thúc bằng API hay nhập tệp. Lưu lệnh đang sửa thì chưa cần nhóm lỗi, để thợ ghi linh kiện ngay khi mở máy.
 - Lệnh sửa chữa lưu ngày trả máy và số ngày xử lý (ngày trả trừ ngày nhận), đánh dấu "Trễ hẹn" khi quá hẹn mà chưa xong và "Trả trễ" khi trả sau hẹn.
 - Menu Báo cáo, dành cho quản lý, dùng pivot và biểu đồ có sẵn của Odoo:
   - "Lệnh sửa chữa": số lệnh và số ngày xử lý trung bình theo model máy và kết luận; nhóm thêm theo nhóm lỗi, tháng nhận. Mở sẵn với bộ lọc đã sửa xong, vì lệnh chưa xong chưa có số ngày xử lý.
