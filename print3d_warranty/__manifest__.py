@@ -5,11 +5,12 @@
     'summary': 'Bảo hành và sửa máy in 3D theo số sê-ri',
     'author': 'Leo',
     'license': 'LGPL-3',
-    'depends': ['repair'],
+    'depends': ['repair', 'spreadsheet_dashboard'],
     'data': [
         'security/security.xml',
         'security/ir.model.access.csv',
         'data/warranty_data.xml',
+        'data/dashboard.xml',
         'report/repair_intake_report.xml',
         'views/stock_lot_views.xml',
         'views/product_template_views.xml',

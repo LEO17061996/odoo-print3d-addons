@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261203\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 10:52+0000\n"
-"PO-Revision-Date: 2026-12-09 10:52+0000\n"
+"POT-Creation-Date: 2026-12-09 11:16+0000\n"
+"PO-Revision-Date: 2026-12-09 11:16+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -106,6 +106,13 @@ msgid "At Vendor"
 msgstr ""
 
 #. module: print3d_warranty
+#. odoo-javascript
+#: code:addons/print3d_warranty/data/files/warranty_dashboard.json:0
+#: code:addons/print3d_warranty/data/files/warranty_sample_dashboard.json:0
+msgid "At vendor"
+msgstr ""
+
+#. module: print3d_warranty
 #: model:ir.model.fields,field_description:print3d_warranty.field_print3d_warranty_exchange__available_lot_ids
 msgid "Available Lot"
 msgstr ""
@@ -138,6 +145,12 @@ msgstr ""
 #. module: print3d_warranty
 #: model:print3d.warranty.fault.type,name:print3d_warranty.fault_bed
 msgid "Bed not heating or wrong temperature"
+msgstr ""
+
+#. module: print3d_warranty
+#. odoo-javascript
+#: code:addons/print3d_warranty/data/files/warranty_sample_dashboard.json:0
+msgid "Belt"
 msgstr ""
 
 #. module: print3d_warranty
@@ -279,6 +292,8 @@ msgid "Currency"
 msgstr ""
 
 #. module: print3d_warranty
+#. odoo-javascript
+#: code:addons/print3d_warranty/data/files/warranty_sample_dashboard.json:0
 #: model_terms:ir.ui.view,arch_db:print3d_warranty.report_repair_intake_document
 msgid "Customer"
 msgstr ""
@@ -291,6 +306,13 @@ msgstr ""
 #. module: print3d_warranty
 #: model:ir.model.fields,field_description:print3d_warranty.field_repair_order__vendor_days
 msgid "Days at Vendor"
+msgstr ""
+
+#. module: print3d_warranty
+#. odoo-javascript
+#: code:addons/print3d_warranty/data/files/warranty_dashboard.json:0
+#: code:addons/print3d_warranty/data/files/warranty_sample_dashboard.json:0
+msgid "Days to finish (average)"
 msgstr ""
 
 #. module: print3d_warranty
@@ -443,6 +465,13 @@ msgid "Fault Types"
 msgstr ""
 
 #. module: print3d_warranty
+#. odoo-javascript
+#: code:addons/print3d_warranty/data/files/warranty_dashboard.json:0
+#: code:addons/print3d_warranty/data/files/warranty_sample_dashboard.json:0
+msgid "Fault type"
+msgstr ""
+
+#. module: print3d_warranty
 #: model:print3d.warranty.accessory,name:print3d_warranty.accessory_filament_spool
 msgid "Filament spool"
 msgstr ""
@@ -450,6 +479,18 @@ msgstr ""
 #. module: print3d_warranty
 #: model_terms:ir.ui.view,arch_db:print3d_warranty.stock_lot_view_list_lookup
 msgid "Finished Repairs"
+msgstr ""
+
+#. module: print3d_warranty
+#. odoo-javascript
+#: code:addons/print3d_warranty/data/files/warranty_sample_dashboard.json:0
+msgid "Heated bed"
+msgstr ""
+
+#. module: print3d_warranty
+#. odoo-javascript
+#: code:addons/print3d_warranty/data/files/warranty_sample_dashboard.json:0
+msgid "Hotend assembly"
 msgstr ""
 
 #. module: print3d_warranty
@@ -492,6 +533,19 @@ msgid "Intake"
 msgstr ""
 
 #. module: print3d_warranty
+#. odoo-javascript
+#: code:addons/print3d_warranty/data/files/warranty_dashboard.json:0
+#: code:addons/print3d_warranty/data/files/warranty_sample_dashboard.json:0
+msgid "KPI"
+msgstr ""
+
+#. module: print3d_warranty
+#. odoo-javascript
+#: code:addons/print3d_warranty/data/files/warranty_sample_dashboard.json:0
+msgid "LCD screen"
+msgstr ""
+
+#. module: print3d_warranty
 #: model:ir.model.fields,field_description:print3d_warranty.field_print3d_warranty_accessory__write_uid
 #: model:ir.model.fields,field_description:print3d_warranty.field_print3d_warranty_exchange__write_uid
 #: model:ir.model.fields,field_description:print3d_warranty.field_print3d_warranty_fault_type__write_uid
@@ -511,6 +565,13 @@ msgstr ""
 #: model:ir.model.fields,field_description:print3d_warranty.field_repair_order__is_late
 #: model_terms:ir.ui.view,arch_db:print3d_warranty.repair_order_view_search_warranty
 msgid "Late Return"
+msgstr ""
+
+#. module: print3d_warranty
+#. odoo-javascript
+#: code:addons/print3d_warranty/data/files/warranty_dashboard.json:0
+#: code:addons/print3d_warranty/data/files/warranty_sample_dashboard.json:0
+msgid "Late repairs"
 msgstr ""
 
 #. module: print3d_warranty
@@ -538,6 +599,12 @@ msgid "Machine Intake Slip"
 msgstr ""
 
 #. module: print3d_warranty
+#. odoo-javascript
+#: code:addons/print3d_warranty/data/files/warranty_sample_dashboard.json:0
+msgid "Mainboard"
+msgstr ""
+
+#. module: print3d_warranty
 #: model:print3d.warranty.fault.type,name:print3d_warranty.fault_board
 msgid "Mainboard or power supply"
 msgstr ""
@@ -545,6 +612,12 @@ msgstr ""
 #. module: print3d_warranty
 #: model:res.groups,name:print3d_warranty.group_warranty_manager
 msgid "Manager"
+msgstr ""
+
+#. module: print3d_warranty
+#. odoo-javascript
+#: code:addons/print3d_warranty/data/files/warranty_sample_dashboard.json:0
+msgid "Mechanical"
 msgstr ""
 
 #. module: print3d_warranty
@@ -560,6 +633,20 @@ msgstr ""
 #. module: print3d_warranty
 #: model_terms:ir.ui.view,arch_db:print3d_warranty.warranty_part_report_view_search
 msgid "Month"
+msgstr ""
+
+#. module: print3d_warranty
+#. odoo-javascript
+#: code:addons/print3d_warranty/data/files/warranty_dashboard.json:0
+#: code:addons/print3d_warranty/data/files/warranty_sample_dashboard.json:0
+msgid "Most common fault types"
+msgstr ""
+
+#. module: print3d_warranty
+#. odoo-javascript
+#: code:addons/print3d_warranty/data/files/warranty_dashboard.json:0
+#: code:addons/print3d_warranty/data/files/warranty_sample_dashboard.json:0
+msgid "Most replaced parts"
 msgstr ""
 
 #. module: print3d_warranty
@@ -628,6 +715,12 @@ msgid "Not Sold"
 msgstr ""
 
 #. module: print3d_warranty
+#. odoo-javascript
+#: code:addons/print3d_warranty/data/files/warranty_sample_dashboard.json:0
+msgid "Nozzle"
+msgstr ""
+
+#. module: print3d_warranty
 #. odoo-python
 #: code:addons/print3d_warranty/models/repair_order.py:0
 msgid ""
@@ -664,6 +757,13 @@ msgid ""
 msgstr ""
 
 #. module: print3d_warranty
+#. odoo-javascript
+#: code:addons/print3d_warranty/data/files/warranty_dashboard.json:0
+#: code:addons/print3d_warranty/data/files/warranty_sample_dashboard.json:0
+msgid "Open repairs"
+msgstr ""
+
+#. module: print3d_warranty
 #: model:print3d.warranty.accessory,name:print3d_warranty.accessory_original_box
 msgid "Original box"
 msgstr ""
@@ -691,9 +791,18 @@ msgid "Paid by Customer"
 msgstr ""
 
 #. module: print3d_warranty
+#. odoo-javascript
+#: code:addons/print3d_warranty/data/files/warranty_dashboard.json:0
+#: code:addons/print3d_warranty/data/files/warranty_sample_dashboard.json:0
 #: model:ir.model.fields,field_description:print3d_warranty.field_print3d_warranty_part_report__product_id
 #: model_terms:ir.ui.view,arch_db:print3d_warranty.warranty_part_report_view_search
 msgid "Part"
+msgstr ""
+
+#. module: print3d_warranty
+#. odoo-javascript
+#: code:addons/print3d_warranty/data/files/warranty_dashboard.json:0
+msgid "Period"
 msgstr ""
 
 #. module: print3d_warranty
@@ -717,11 +826,20 @@ msgid "Print Intake Slip"
 msgstr ""
 
 #. module: print3d_warranty
+#. odoo-javascript
+#: code:addons/print3d_warranty/data/files/warranty_sample_dashboard.json:0
+msgid "Print head clog"
+msgstr ""
+
+#. module: print3d_warranty
 #: model:ir.model.fields,field_description:print3d_warranty.field_repair_order__processing_days
 msgid "Processing Days"
 msgstr ""
 
 #. module: print3d_warranty
+#. odoo-javascript
+#: code:addons/print3d_warranty/data/files/warranty_dashboard.json:0
+#: code:addons/print3d_warranty/data/files/warranty_sample_dashboard.json:0
 #: model:ir.model,name:print3d_warranty.model_product_template
 #: model_terms:ir.ui.view,arch_db:print3d_warranty.report_repair_intake_document
 #: model_terms:ir.ui.view,arch_db:print3d_warranty.stock_lot_view_search_lookup
@@ -739,12 +857,17 @@ msgid "Product Variant"
 msgstr ""
 
 #. module: print3d_warranty
+#. odoo-javascript
+#: code:addons/print3d_warranty/data/files/warranty_sample_dashboard.json:0
 #: model:ir.model.fields,field_description:print3d_warranty.field_repair_order__promised_date
 #: model_terms:ir.ui.view,arch_db:print3d_warranty.report_repair_intake_document
 msgid "Promised Return"
 msgstr ""
 
 #. module: print3d_warranty
+#. odoo-javascript
+#: code:addons/print3d_warranty/data/files/warranty_dashboard.json:0
+#: code:addons/print3d_warranty/data/files/warranty_sample_dashboard.json:0
 #: model:ir.model.fields,field_description:print3d_warranty.field_print3d_warranty_part_report__quantity
 msgid "Quantity"
 msgstr ""
@@ -821,6 +944,27 @@ msgid "Repair Orders"
 msgstr ""
 
 #. module: print3d_warranty
+#. odoo-javascript
+#: code:addons/print3d_warranty/data/files/warranty_dashboard.json:0
+#: code:addons/print3d_warranty/data/files/warranty_sample_dashboard.json:0
+msgid "Repair order"
+msgstr ""
+
+#. module: print3d_warranty
+#. odoo-javascript
+#: code:addons/print3d_warranty/data/files/warranty_dashboard.json:0
+#: code:addons/print3d_warranty/data/files/warranty_sample_dashboard.json:0
+msgid "Repair orders by month received"
+msgstr ""
+
+#. module: print3d_warranty
+#. odoo-javascript
+#: code:addons/print3d_warranty/data/files/warranty_dashboard.json:0
+#: code:addons/print3d_warranty/data/files/warranty_sample_dashboard.json:0
+msgid "Repairs"
+msgstr ""
+
+#. module: print3d_warranty
 #: model:ir.actions.act_window,name:print3d_warranty.warranty_report_part_action
 #: model:ir.ui.menu,name:print3d_warranty.warranty_menu_report_parts
 #: model_terms:ir.ui.view,arch_db:print3d_warranty.warranty_part_report_view_graph
@@ -872,6 +1016,12 @@ msgstr ""
 #. module: print3d_warranty
 #: model:ir.model.fields,field_description:print3d_warranty.field_stock_lot__warranty_sale_order_id
 msgid "Sale Order"
+msgstr ""
+
+#. module: print3d_warranty
+#. odoo-javascript
+#: code:addons/print3d_warranty/data/files/warranty_sample_dashboard.json:0
+msgid "Screen"
 msgstr ""
 
 #. module: print3d_warranty
@@ -936,6 +1086,12 @@ msgstr ""
 #. module: print3d_warranty
 #: model_terms:ir.ui.view,arch_db:print3d_warranty.report_repair_intake_document
 msgid "Sign and write your full name"
+msgstr ""
+
+#. module: print3d_warranty
+#. odoo-javascript
+#: code:addons/print3d_warranty/data/files/warranty_sample_dashboard.json:0
+msgid "Software"
 msgstr ""
 
 #. module: print3d_warranty
@@ -1157,6 +1313,13 @@ msgid "Transfer"
 msgstr ""
 
 #. module: print3d_warranty
+#. odoo-javascript
+#: code:addons/print3d_warranty/data/files/warranty_dashboard.json:0
+#: code:addons/print3d_warranty/data/files/warranty_sample_dashboard.json:0
+msgid "Value"
+msgstr ""
+
+#. module: print3d_warranty
 #: model:ir.model.fields,field_description:print3d_warranty.field_repair_order__vendor_state
 #: model_terms:ir.ui.view,arch_db:print3d_warranty.repair_order_view_form_vendor
 msgid "Vendor"
@@ -1183,6 +1346,8 @@ msgstr ""
 #: model:ir.model.fields,field_description:print3d_warranty.field_stock_move__warranty_covered
 #: model:ir.ui.menu,name:print3d_warranty.warranty_menu_root
 #: model:res.groups.privilege,name:print3d_warranty.res_groups_privilege_warranty
+#: model:spreadsheet.dashboard,name:print3d_warranty.dashboard_warranty
+#: model:spreadsheet.dashboard.group,name:print3d_warranty.dashboard_group_warranty
 #: model_terms:ir.ui.view,arch_db:print3d_warranty.product_template_form_view_warranty
 #: model_terms:ir.ui.view,arch_db:print3d_warranty.stock_lot_view_form_warranty
 msgid "Warranty"

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- nhóm riêng, xếp trước các nhóm bảng của Odoo (Bán hàng 100, Tài chính 300...) -->
+    <record id="dashboard_group_warranty" model="spreadsheet.dashboard.group">
+        <field name="name">Warranty</field>
+        <field name="sequence">1</field>
+    </record>
+
+    <record id="dashboard_warranty" model="spreadsheet.dashboard">
+        <field name="name">Warranty</field>
+        <field name="spreadsheet_binary_data" type="base64" file="print3d_warranty/data/files/warranty_dashboard.json"/>
+        <field name="main_data_model_ids" eval="[(4, ref('repair.model_repair_order'))]"/>
+        <field name="sample_dashboard_file_path">print3d_warranty/data/files/warranty_sample_dashboard.json</field>
+        <field name="dashboard_group_id" ref="dashboard_group_warranty"/>
+        <field name="group_ids" eval="[Command.set([ref('group_warranty_user')])]"/>
+        <field name="sequence">1</field>
+        <field name="is_published">True</field>
+    </record>
+</odoo>
