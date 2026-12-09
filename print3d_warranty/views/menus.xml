@@ -34,6 +34,11 @@
     <menuitem id="warranty_menu_fault_types" name="Fault Types" parent="warranty_menu_configuration"
               action="warranty_fault_type_action" groups="group_warranty_manager" sequence="40"/>
 
+    <!-- Odoo Community liệt kê cả app Enterprise trả phí ở menu Ứng dụng: chỉ quản trị mới cần thấy -->
+    <record id="base.menu_management" model="ir.ui.menu">
+        <field name="group_ids" eval="[(6, 0, [ref('base.group_system')])]"/>
+    </record>
+
     <!-- ứng dụng Sửa chữa gốc của Odoo: Bảo hành đã có màn hình lệnh sửa chữa, báo cáo và sản phẩm,
          nên chỉ hiện khi bật chế độ nhà phát triển -->
     <record id="repair.menu_repair_order" model="ir.ui.menu">
