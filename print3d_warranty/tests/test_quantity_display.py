@@ -14,6 +14,11 @@ QUANTITY_FIELDS = [
     ('stock.move.line', 'quantity'),
     ('account.move.line', 'quantity'),
 ]
+# Đơn giá cũng vậy: tiền đồng không có số lẻ, "0" chứ không "0.00".
+PRICE_FIELDS = [
+    ('sale.order.line', 'price_unit'),
+    ('account.move.line', 'price_unit'),
+]
 
 
 @tagged('post_install', '-at_install')
@@ -43,15 +48,24 @@ class TestQuantityDisplay(TransactionCase):
                 record = self.env[model].new({field_name: 2.5})
                 self.assertEqual(self._float_html(record, field_name), '2.5')
 
+    def test_whole_unit_prices_print_without_decimals(self):
+        for model, field_name in PRICE_FIELDS:
+            with self.subTest(field=f'{model}.{field_name}'):
+                for value, shown in ((0.0, '0'), (120000.0, '120,000'), (12.5, '12.5')):
+                    record = self.env[model].new({field_name: value})
+                    self.assertEqual(self._float_html(record, field_name), shown)
+
     def test_quotation_prints_whole_quantities(self):
         order = self.env['sale.order'].create({
             'partner_id': self.customer.id,
             'order_line': [
-                Command.create({'product_id': self.part.id, 'product_uom_qty': 1.0}),
-                Command.create({'product_id': self.part.id, 'product_uom_qty': 2.5}),
+                Command.create({'product_id': self.part.id, 'product_uom_qty': 1.0, 'price_unit': 0.0}),
+                Command.create({'product_id': self.part.id, 'product_uom_qty': 2.5, 'price_unit': 120000.0}),
             ],
         })
         content, _ = self.env['ir.actions.report']._render_qweb_html('sale.action_report_saleorder', order.ids)
         cells = html.fromstring(content).xpath("//td[@name='td_product_quantity']")
         quantities = [cell.xpath('.//span')[0].text_content().strip() for cell in cells]
         self.assertEqual(quantities, ['1', '2.5'])
+        prices = [cell.text_content().strip() for cell in html.fromstring(content).xpath("//td[@name='td_product_priceunit']")]
+        self.assertEqual(prices, ['0', '120,000'])
