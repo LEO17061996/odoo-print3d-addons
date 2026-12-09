@@ -132,14 +132,27 @@ class WarrantyDemo(models.AbstractModel):
 
     def _retitle_creation_logs(self, company):
         # tin "được tạo" do Odoo ghi khi bản dịch chưa nạp, nên còn lẫn tên tiếng Anh: viết lại cho bản ghi mẫu
-        for model, old, new in (
-            ('repair.order', 'Repair Order được tạo', 'Lệnh sửa chữa được tạo'),
-            ('stock.lot', 'Lot/Serial được tạo', 'Số sê-ri được tạo'),
-        ):
-            records = self.env[model].search([('company_id', '=', company.id)])
-            self.env['mail.message'].sudo().search([
-                ('model', '=', model), ('res_id', 'in', records.ids), ('body', '=', f'<p>{old}</p>'),
-            ]).write({'body': f'<p>{new}</p>'})
+        # bằng đúng tên Odoo dịch cho model. Riêng số sê-ri giữ cách gọi của module, và lệnh sửa chữa ghi thẳng
+        # vì hook sau cài mới sửa lỗi chính tả "sữa" của bản dịch gốc, sau bước nạp dữ liệu mẫu này
+        names = {'stock.lot': 'Số sê-ri', 'repair.order': 'Lệnh sửa chữa'}
+        partners = self.env['ir.model.data'].search([
+            ('module', '=', 'print3d_warranty'), ('model', '=', 'res.partner'),
+        ])
+        scopes = [(model, self.env[model].with_context(active_test=False).search([('company_id', '=', company.id)]))
+                  for model in ('repair.order', 'stock.lot', 'sale.order', 'stock.picking', 'product.template', 'product.product')]
+        scopes.append(('res.partner', self.env['res.partner'].browse(partners.mapped('res_id'))))
+        for model, records in scopes:
+            ir_model = self.env['ir.model']._get(model)
+            old = ir_model.with_context(lang='en_US').name
+            new = names.get(model) or ir_model.with_context(lang='vi_VN').name
+            messages = self.env['mail.message'].sudo().search([('model', '=', model), ('res_id', 'in', records.ids)])
+            messages.filtered(lambda message: message.body == f'<p>{old} được tạo</p>').write({'body': f'<p>{new} được tạo</p>'})
+            if model == 'stock.picking':
+                # tin "tạo từ đơn bán": Odoo ghép chữ "This" + tên model + câu cố định, bản dịch ghép lại như sau
+                for message in messages.filtered(lambda message: f'This {old.lower()} has been created from:' in message.body):
+                    message.body = message.body.replace(
+                        f'This {old.lower()} has been created from:', f'Đây {new.lower()} đã được tạo ra từ:',
+                    )
 
     def _tidy_discuss(self):
         # Odoo mẫu kèm các kênh Thảo luận tiếng Anh: giữ một kênh chung, lưu trữ phần còn lại
