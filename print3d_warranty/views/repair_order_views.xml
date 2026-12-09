@@ -14,6 +14,7 @@
             </field>
             <button name="action_validate" position="attributes">
                 <attribute name="context">{'check_machine_and_customer': True}</attribute>
+                <attribute name="invisible">state != 'draft' or not product_id or not partner_id</attribute>
             </button>
             <field name="partner_id" position="attributes">
                 <attribute name="required">state != 'draft'</attribute>
@@ -95,6 +96,9 @@
                 <attribute name="width">140</attribute>
             </field>
             <field name="schedule_date" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </field>
+            <field name="sale_order_id" position="attributes">
                 <attribute name="optional">hide</attribute>
             </field>
             <xpath expr="//field[@name='company_id'][@optional]" position="attributes">
