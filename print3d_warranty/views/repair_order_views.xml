@@ -61,8 +61,7 @@
                                readonly="state in ('done', 'cancel')"
                                required="warranty_decision == 'refused' and state != 'draft'"/>
                         <field name="fault_type_id" options="{'no_create': True}"
-                               readonly="state in ('done', 'cancel')"
-                               required="state == 'under_repair'"/>
+                               readonly="state in ('done', 'cancel')"/>
                         <field name="done_date" invisible="not done_date"/>
                         <field name="processing_days" invisible="not done_date"/>
                     </group>
