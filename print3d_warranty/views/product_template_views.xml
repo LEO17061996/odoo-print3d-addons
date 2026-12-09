@@ -27,11 +27,25 @@
         </field>
     </record>
 
+    <record id="product_template_view_search_warranty" model="ir.ui.view">
+        <field name="name">product.template.search.warranty</field>
+        <field name="model">product.template</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <filter name="warranty_relevant" string="Serial Tracked or With Warranty"
+                        domain="['|', ('tracking', '=', 'serial'), ('warranty_months', '>', 0)]"/>
+            </search>
+        </field>
+    </record>
+
     <record id="product_template_warranty_action" model="ir.actions.act_window">
         <field name="name">Warranty Products</field>
         <field name="res_model">product.template</field>
         <field name="view_mode">list,form</field>
         <field name="view_id" ref="product_template_view_list_warranty"/>
+        <field name="search_view_id" ref="product_template_view_search_warranty"/>
+        <field name="context">{'search_default_warranty_relevant': 1}</field>
         <field name="domain">[('is_storable', '=', True)]</field>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">

@@ -47,15 +47,15 @@
                 <field name="name" string="Serial Number" decoration-bf="1"/>
                 <field name="product_id"/>
                 <field name="warranty_partner_id"/>
-                <field name="warranty_start_date"/>
-                <field name="warranty_end_date"/>
+                <field name="warranty_start_date" options="{'numeric': True}"/>
+                <field name="warranty_end_date" options="{'numeric': True}"/>
                 <field name="warranty_days_left" invisible="warranty_state != 'active'"/>
                 <field name="warranty_state" widget="badge"
                        decoration-success="warranty_state == 'active'"
                        decoration-danger="warranty_state == 'expired'"
                        decoration-warning="warranty_state == 'none'"
                        decoration-muted="warranty_state == 'not_sold'"/>
-                <field name="repaired_count" string="Repairs"/>
+                <field name="repaired_count" string="Finished Repairs"/>
             </list>
         </field>
     </record>
