@@ -51,10 +51,16 @@ class WarrantyDemo(models.AbstractModel):
         today = fields.Date.context_today(self.with_context(tz='Asia/Ho_Chi_Minh'))
         self._stock_parts(warehouse)
         vietnamese = bool(self.env['res.lang'].search([('code', '=', 'vi_VN')]))
+        staff = self.env.ref('print3d_warranty.user_staff')
+        manager = self.env.ref('print3d_warranty.user_manager')
+        if vietnamese:
+            (staff | manager).lang = 'vi_VN'
+        # máy, đơn bán và lệnh sửa chữa mẫu đứng tên hai người dùng mẫu, không phải OdooBot
+        as_staff = self.with_user(staff).sudo()
         lots = {}
         for xmlid, code, sales, unsold_count in DEMO_PLAN:
             product = self.env.ref(f'print3d_warranty.{xmlid}').product_variant_id
-            product_lots = self.env['stock.lot'].create([{
+            product_lots = as_staff.env['stock.lot'].create([{
                 'name': f'DEMO-{code}-{number:04d}',
                 'product_id': product.id,
                 'company_id': company.id,
@@ -64,11 +70,11 @@ class WarrantyDemo(models.AbstractModel):
                 partner = self.env.ref(f'print3d_warranty.{partner_xmlid}')
                 if vietnamese:
                     partner.lang = 'vi_VN'
-                self._deliver(lot, partner, warehouse)
+                self._deliver(lot, partner, warehouse, staff)
                 # máy bán trước khi dùng Odoo: lùi ngày giao về quá khứ
                 lot.warranty_start_date = today - timedelta(days=days_ago)
             lots.update({lot.name: lot for lot in product_lots})
-        self._create_repairs(lots, warehouse, today)
+        self._create_repairs(lots, warehouse, today, staff, manager)
 
     def _stock(self, warehouse, product, lots=None, quantity=1):
         values = [{'lot_id': lot.id, 'inventory_quantity': 1} for lot in lots] if lots else [
@@ -85,8 +91,8 @@ class WarrantyDemo(models.AbstractModel):
             product = self.env.ref(f'print3d_warranty.{xmlid}').product_variant_id
             self._stock(warehouse, product, quantity=quantity)
 
-    def _deliver(self, lot, partner, warehouse):
-        order = self.env['sale.order'].create({
+    def _deliver(self, lot, partner, warehouse, user):
+        order = self.env['sale.order'].with_user(user).sudo().create({
             'partner_id': partner.id,
             'warehouse_id': warehouse.id,
             'order_line': [Command.create({'product_id': lot.product_id.id})],
@@ -111,19 +117,17 @@ class WarrantyDemo(models.AbstractModel):
         if picking.state != 'done':
             raise UserError(f'Demo transfer {picking.name} was not validated.')
 
-    def _create_repairs(self, lots, warehouse, today):
+    def _create_repairs(self, lots, warehouse, today, staff, manager):
         def ref(xmlid):
             return self.env.ref(f'print3d_warranty.{xmlid}')
 
-        admin = self.env.ref('base.user_admin')
-
-        def repair(serial, days_ago, issue, parts, fault, promised_in=None, **values):
+        def repair(serial, days_ago, issue, parts, fault, promised_in=None, by=staff, **values):
             lot = lots[serial]
-            return self.env['repair.order'].create({
+            return self.env['repair.order'].with_user(by).sudo().create({
                 'product_id': lot.product_id.id,
                 'lot_id': lot.id,
                 'picking_type_id': warehouse.repair_type_id.id,
-                'user_id': admin.id,
+                'user_id': by.id,
                 'received_date': today - timedelta(days=days_ago),
                 'schedule_date': datetime.combine(today - timedelta(days=days_ago), time(2, 0)),
                 'promised_date': promised_in is not None and today + timedelta(days=promised_in),
@@ -182,14 +186,14 @@ class WarrantyDemo(models.AbstractModel):
         # 5. máy hết hạn vài ngày, quản lý chốt bảo hành ưu đãi
         order = repair(
             'DEMO-K1C-0002', 4, 'Báo lỗi nhiệt độ đầu in, hotend không nóng.',
-            ['part_k1c_hotend', 'part_k1c_belt', 'part_k1c_board'], 'fault_board', promised_in=3,
+            ['part_k1c_hotend', 'part_k1c_belt', 'part_k1c_board'], 'fault_board', promised_in=3, by=manager,
             accessory_ids=[Command.set([ref('accessory_power_cord').id, ref('accessory_memory_card').id])],
         )
         days_over = (order.received_date - order.lot_id.warranty_end_date).days
         order.write({'warranty_decision': 'in_warranty'})
         order.message_post(
             body=f'Máy hết bảo hành {days_over} ngày. Quản lý đồng ý bảo hành ưu đãi một lần.',
-            author_id=admin.partner_id.id,
+            author_id=manager.partner_id.id,
         )
         order.action_create_sale_order()
         order.action_repair_start()
@@ -226,7 +230,7 @@ class WarrantyDemo(models.AbstractModel):
         # 9. máy mới mua lỗi phần cứng, đổi máy mới ngay trong hạn đổi
         order = repair(
             'DEMO-A1-0004', 3, 'Màn hình cảm ứng không nhận chạm, bàn in lệch ngay từ lần in đầu tiên.',
-            [], 'fault_sensor', promised_in=1,
+            [], 'fault_sensor', promised_in=1, by=manager,
             accessory_ids=[Command.set([ref('accessory_power_cord').id, ref('accessory_original_box').id])],
             condition_note='Máy còn nguyên hộp, vỏ không trầy.',
         )

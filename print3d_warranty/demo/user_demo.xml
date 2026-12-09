@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- tài khoản dùng thử trên máy cá nhân, mật khẩu trùng tên đăng nhập: không dùng cho máy thật -->
+    <record id="user_staff" model="res.users">
+        <field name="login">nhanvien</field>
+        <field name="name">Nhân viên bảo hành</field>
+        <field name="password">nhanvien</field>
+        <field name="tz">Asia/Ho_Chi_Minh</field>
+        <field name="company_id" ref="company_thu_duc"/>
+        <field name="company_ids" eval="[(6, 0, [ref('company_thu_duc')])]"/>
+        <field name="group_ids" eval="[(6, 0, [ref('base.group_user'), ref('group_warranty_user')])]"/>
+    </record>
+
+    <record id="user_manager" model="res.users">
+        <field name="login">quanly</field>
+        <field name="name">Quản lý bảo hành</field>
+        <field name="password">quanly</field>
+        <field name="tz">Asia/Ho_Chi_Minh</field>
+        <field name="company_id" ref="company_thu_duc"/>
+        <field name="company_ids" eval="[(6, 0, [ref('company_thu_duc')])]"/>
+        <field name="group_ids" eval="[(6, 0, [ref('base.group_user'), ref('group_warranty_manager')])]"/>
+    </record>
+</odoo>
