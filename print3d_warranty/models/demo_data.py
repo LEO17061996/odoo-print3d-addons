@@ -55,10 +55,11 @@ class WarrantyDemo(models.AbstractModel):
         manager = self.env.ref('print3d_warranty.user_manager')
         if vietnamese:
             (staff | manager).lang = 'vi_VN'
+        admin = self.env.ref('base.user_admin')
         if 'odoobot_state' in self.env['res.users']._fields:
-            # không mở khung chat OdooBot khi hai người dùng mẫu vào lần đầu
-            (staff | manager).sudo().odoobot_state = 'disabled'
-        self.env.ref('base.user_admin').name = 'Quản trị viên'
+            # không mở khung chat OdooBot khi ba người dùng mẫu vào lần đầu
+            (staff | manager | admin).sudo().odoobot_state = 'disabled'
+        admin.name = 'Quản trị viên'
         warehouse.repair_type_id.with_context(lang='en_US').name = 'Repair Orders'
         if vietnamese:
             warehouse.repair_type_id.with_context(lang='vi_VN').name = 'Lệnh sửa chữa'
