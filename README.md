@@ -27,6 +27,7 @@ Nhóm lỗi và báo cáo
 - Menu Báo cáo, dành cho quản lý, dùng pivot và biểu đồ có sẵn của Odoo:
   - "Lệnh sửa chữa": số lệnh và số ngày xử lý trung bình theo model máy và kết luận; nhóm thêm theo nhóm lỗi, tháng nhận. Mở sẵn với bộ lọc đã sửa xong, vì lệnh chưa xong chưa có số ngày xử lý.
   - "Linh kiện đã thay": số lượng và tiền theo linh kiện, model máy, bảo hành hay khách trả, tháng trả máy. Tiền lấy theo dòng báo giá, sau chiết khấu, nên chưa phải tiền đã thu.
+- Bảng "Bảo hành" trong Báo cáo tổng quan (module `spreadsheet_dashboard` của Odoo), nhân viên bảo hành cũng xem được nên không có tiền. Bốn ô số: lệnh đang mở, lệnh trễ hẹn, lệnh đang ở hãng và số ngày xử lý trung bình; biểu đồ số lệnh theo tháng nhận máy; nhóm lỗi gặp nhiều nhất; linh kiện thay nhiều nhất theo số lượng; danh sách lệnh trễ hẹn. Bộ lọc thời gian mở sẵn 12 tháng qua và áp cho biểu đồ, nhóm lỗi, linh kiện và số ngày xử lý; bốn ô số lệnh và danh sách trễ hẹn là số tại thời điểm xem. Khi chưa có lệnh sửa chữa nào, bảng hiện số liệu mẫu.
 
 ## Ảnh màn hình
 
@@ -59,6 +60,10 @@ Báo cáo lệnh sửa chữa:
 Báo cáo linh kiện đã thay:
 
 ![Báo cáo linh kiện](docs/images/07-bao-cao-linh-kien.png)
+
+Bảng Bảo hành trong Báo cáo tổng quan:
+
+![Bảng Bảo hành](docs/images/08-bang-bao-hanh.png)
 
 ## Chạy bằng Docker
 
