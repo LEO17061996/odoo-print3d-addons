@@ -8,6 +8,7 @@ from . import repair_order
 from . import stock_move
 from . import stock_move_line
 from . import stock_picking
+from . import quantity_display
 from . import exchange_wizard
 from . import part_report
 from . import demo_data

@@ -30,6 +30,9 @@
         'demo/intake_demo.xml',
         'demo/warranty_demo.xml',
     ],
+    'assets': {
+        'web.assets_backend': ['print3d_warranty/static/src/quantity_display.js'],
+    },
     'application': True,
     'post_init_hook': '_post_init',
     'uninstall_hook': '_uninstall',
