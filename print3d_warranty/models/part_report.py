@@ -14,7 +14,7 @@ class WarrantyPartReport(models.Model):
     company_id = fields.Many2one('res.company', string='Company', readonly=True)
     warranty_covered = fields.Boolean(string='Covered by Warranty', readonly=True)
     date = fields.Date(string='Returned On', readonly=True)
-    quantity = fields.Float(string='Quantity', readonly=True)
+    quantity = fields.Float(string='Quantity', readonly=True, min_display_digits=0)
     currency_id = fields.Many2one('res.currency', readonly=True)
     amount = fields.Monetary(string='Amount', readonly=True)
 
