@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261203\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 10:06+0000\n"
-"PO-Revision-Date: 2026-12-09 10:06+0000\n"
+"POT-Creation-Date: 2026-12-09 10:52+0000\n"
+"PO-Revision-Date: 2026-12-09 10:52+0000\n"
 "Last-Translator: Leo <lethanhthuan17061996@gmail.com>\n"
 "Language-Team: Vietnamese\n"
 "Language: vi\n"
@@ -630,6 +630,14 @@ msgstr "Chưa bán"
 
 #. module: print3d_warranty
 #. odoo-python
+#: code:addons/print3d_warranty/models/repair_order.py:0
+msgid ""
+"Only repairs in the New state can be deleted. Press \"Cancel Repair\" to "
+"cancel this one."
+msgstr "Chỉ xoá được lệnh sửa chữa ở trạng thái Mới. Bấm \"Hủy Sửa chữa\" để hủy lệnh này."
+
+#. module: print3d_warranty
+#. odoo-python
 #: code:addons/print3d_warranty/models/stock_lot.py:0
 msgid ""
 "Only warranty managers can change the warranty details of a serial number."
@@ -640,6 +648,14 @@ msgstr "Chỉ quản lý bảo hành mới sửa được thông tin bảo hành
 #: code:addons/print3d_warranty/models/repair_order.py:0
 msgid "Only warranty managers can exchange a machine for a new one."
 msgstr "Chỉ quản lý bảo hành mới đổi được máy mới."
+
+#. module: print3d_warranty
+#. odoo-python
+#: code:addons/print3d_warranty/models/stock_lot.py:0
+msgid ""
+"Only warranty managers can rename the serial number of a machine already "
+"delivered."
+msgstr "Chỉ quản lý bảo hành đổi được số sê-ri của máy đã giao cho khách."
 
 #. module: print3d_warranty
 #. odoo-python

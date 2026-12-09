@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261203\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 10:06+0000\n"
-"PO-Revision-Date: 2026-12-09 10:06+0000\n"
+"POT-Creation-Date: 2026-12-09 10:52+0000\n"
+"PO-Revision-Date: 2026-12-09 10:52+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -629,6 +629,14 @@ msgstr ""
 
 #. module: print3d_warranty
 #. odoo-python
+#: code:addons/print3d_warranty/models/repair_order.py:0
+msgid ""
+"Only repairs in the New state can be deleted. Press \"Cancel Repair\" to "
+"cancel this one."
+msgstr ""
+
+#. module: print3d_warranty
+#. odoo-python
 #: code:addons/print3d_warranty/models/stock_lot.py:0
 msgid ""
 "Only warranty managers can change the warranty details of a serial number."
@@ -638,6 +646,14 @@ msgstr ""
 #. odoo-python
 #: code:addons/print3d_warranty/models/repair_order.py:0
 msgid "Only warranty managers can exchange a machine for a new one."
+msgstr ""
+
+#. module: print3d_warranty
+#. odoo-python
+#: code:addons/print3d_warranty/models/stock_lot.py:0
+msgid ""
+"Only warranty managers can rename the serial number of a machine already "
+"delivered."
 msgstr ""
 
 #. module: print3d_warranty

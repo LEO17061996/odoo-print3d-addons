@@ -14,6 +14,9 @@
                     Can be exchanged for a new unit until <field name="exchange_end_date" options="{'numeric': True}"/>
                 </div>
             </div>
+            <field name="name" position="attributes">
+                <attribute name="readonly">warranty_start_date and not warranty_can_edit</attribute>
+            </field>
             <field name="partner_ids" position="attributes">
                 <attribute name="invisible">not partner_ids or not location_id or warranty_partner_id</attribute>
             </field>

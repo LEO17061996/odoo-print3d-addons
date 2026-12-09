@@ -112,6 +112,10 @@ class StockLot(models.Model):
         if not self._can_edit_warranty() and any(WARRANTY_FIELDS & vals.keys() for vals in vals_list):
             raise AccessError(self.env._('Only warranty managers can change the warranty details of a serial number.'))
 
+    def _check_sold_serial_rename(self, vals):
+        if 'name' in vals and not self._can_edit_warranty() and any(lot.warranty_start_date for lot in self):
+            raise AccessError(self.env._('Only warranty managers can rename the serial number of a machine already delivered.'))
+
     def _check_exchange_links(self, vals_list):
         if not self.env.su and any(EXCHANGE_LINK_FIELDS & vals.keys() for vals in vals_list):
             raise AccessError(self.env._('The exchange links are set only by the "Exchange for New Unit" button.'))
@@ -124,6 +128,7 @@ class StockLot(models.Model):
 
     def write(self, vals):
         self._check_warranty_edit([vals])
+        self._check_sold_serial_rename(vals)
         self._check_exchange_links([vals])
         if not {'warranty_start_date', 'warranty_months'} & vals.keys():
             return super().write(vals)

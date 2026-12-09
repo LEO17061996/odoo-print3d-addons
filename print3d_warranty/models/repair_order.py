@@ -367,6 +367,17 @@ class RepairOrder(models.Model):
             )
         return super()._read_group_select(aggregate_spec, query)
 
+    def unlink(self):
+        # nhân viên bảo hành chỉ xoá được lệnh nháp; quản lý và người ngoài nhóm bảo hành theo Odoo gốc
+        if (
+            not self.env.su and not self._can_decide() and self.env.user.has_group('print3d_warranty.group_warranty_user')
+            and any(repair.state != 'draft' for repair in self)
+        ):
+            raise UserError(self.env._(
+                'Only repairs in the New state can be deleted. Press "Cancel Repair" to cancel this one.'
+            ))
+        return super().unlink()
+
     def action_repair_cancel(self):
         if any(picking.state == 'done' for picking in self.exchange_picking_ids):
             raise UserError(self.env._(
