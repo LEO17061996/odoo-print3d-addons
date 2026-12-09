@@ -80,9 +80,9 @@ docker compose run --rm odoo odoo -d demo -i print3d_warranty --with-demo --load
 docker compose up -d
 ```
 
-Tài khoản `admin`, mật khẩu `admin`, chỉ dùng ở máy này. Dữ liệu mẫu còn tạo hai tài khoản dùng thử trong công ty mẫu, đã đặt tiếng Việt: `nhanvien` (nhóm nhân viên bảo hành) và `quanly` (nhóm quản lý bảo hành), mật khẩu trùng tên đăng nhập. Hai tài khoản này cũng chỉ dùng ở máy này, không đưa lên máy chủ thật. Vào Tuỳ chọn của người dùng để đổi ngôn ngữ sang tiếng Việt, rồi chọn công ty "Cửa hàng máy in 3D Thủ Đức" ở góc phải trên.
+Tài khoản `admin`, mật khẩu `admin`, chỉ dùng ở máy này. Dữ liệu mẫu còn tạo hai tài khoản dùng thử trong công ty mẫu, đã đặt tiếng Việt: `nhanvien` (nhóm nhân viên bảo hành) và `quanly` (nhóm quản lý bảo hành), mật khẩu trùng tên đăng nhập. Hai tài khoản này cũng chỉ dùng ở máy này, không đưa lên máy chủ thật. Với dòng lệnh trên, `admin` vào thẳng công ty "Cửa hàng máy in 3D Thủ Đức" và đã ở tiếng Việt, không cần đổi gì. Muốn xem công ty khác thì chọn ở góc phải trên.
 
-Chạy test (170 test, chạy được cả có và không dữ liệu mẫu):
+Chạy test (171 test, chạy được cả có và không dữ liệu mẫu):
 
 ```
 docker compose run --rm odoo odoo -d test -i print3d_warranty --test-enable --test-tags /print3d_warranty --stop-after-init
