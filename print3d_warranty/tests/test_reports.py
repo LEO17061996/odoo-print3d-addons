@@ -154,17 +154,25 @@ class TestReports(TransactionCase):
         repair.with_user(self.staff).fault_type_id = self.fault
         self.assertEqual(repair.fault_type_id, self.fault)
 
-    def test_form_requires_fault_type_while_the_repair_is_under_repair(self):
+    def test_form_does_not_require_fault_type_before_finishing(self):
+        # thợ ghi linh kiện trước, chọn nhóm lỗi sau; máy chủ chặn ở bước kết thúc
         arch = self.env['repair.order'].with_user(self.manager).get_view(view_type='form')['arch']
         field = etree.fromstring(arch).xpath("//field[@name='fault_type_id']")
         self.assertEqual(len(field), 1)
         required = field[0].get('required') or 'False'
-        by_state = {state: bool(safe_eval(required, {'state': state})) for state in (
-            'draft', 'confirmed', 'under_repair', 'done', 'cancel',
-        )}
-        self.assertEqual(by_state, {
-            'draft': False, 'confirmed': False, 'under_repair': True, 'done': False, 'cancel': False,
-        })
+        for state in ('draft', 'confirmed', 'under_repair', 'done', 'cancel'):
+            with self.subTest(state=state):
+                self.assertFalse(safe_eval(required, {'state': state}))
+
+    def test_staff_can_save_parts_before_choosing_the_fault_type(self):
+        repair = self._under_repair(partner_id=self.customer.id)
+        form = Form(repair.with_user(self.staff))
+        with form.move_ids.new() as line:
+            line.product_id = self.part_12m
+        repair = form.save()
+        self.assertEqual(repair.state, 'under_repair')
+        self.assertFalse(repair.fault_type_id)
+        self.assertIn(self.part_12m, repair.move_ids.product_id)
 
     def test_can_finish_with_fault_type_by_every_path(self):
         by_button = self._under_repair(fault_type_id=self.fault.id)
