@@ -25,6 +25,9 @@
                 <attribute name="string">Serial Number</attribute>
                 <attribute name="options">{'no_create': True, 'no_quick_create': True, 'no_create_edit': True}</attribute>
             </xpath>
+            <button name="action_generate_serial" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </button>
             <sheet position="before">
                 <div class="alert alert-warning mb-0" role="alert"
                      invisible="state != 'under_repair' or fault_type_id">
