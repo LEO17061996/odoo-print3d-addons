@@ -250,7 +250,7 @@
      "size": 110
     },
     "4": {
-     "size": 220
+     "size": 340
     },
     "5": {
      "size": 160
@@ -263,7 +263,7 @@
    "cells": {
     "A6": "=_t(\"Repair orders by month received\")",
     "A22": "=_t(\"Most common fault types\")",
-    "E22": "=_t(\"Most replaced parts\")",
+    "E22": "=_t(\"10 most replaced parts\")",
     "A35": "=_t(\"Late repairs\")",
     "A23": "=_t(\"Fault type\")",
     "B23": "=_t(\"Repairs\")",
