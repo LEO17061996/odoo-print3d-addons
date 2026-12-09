@@ -75,7 +75,7 @@ docker compose run --rm odoo odoo -d demo -i print3d_warranty --with-demo --load
 docker compose up -d
 ```
 
-Tài khoản `admin`, mật khẩu `admin`, chỉ dùng ở máy này. Vào Tuỳ chọn của người dùng để đổi ngôn ngữ sang tiếng Việt, rồi chọn công ty "Cửa hàng máy in 3D Thủ Đức" ở góc phải trên.
+Tài khoản `admin`, mật khẩu `admin`, chỉ dùng ở máy này. Dữ liệu mẫu còn tạo hai tài khoản dùng thử trong công ty mẫu, đã đặt tiếng Việt: `nhanvien` (nhóm nhân viên bảo hành) và `quanly` (nhóm quản lý bảo hành), mật khẩu trùng tên đăng nhập. Hai tài khoản này cũng chỉ dùng ở máy này, không đưa lên máy chủ thật. Vào Tuỳ chọn của người dùng để đổi ngôn ngữ sang tiếng Việt, rồi chọn công ty "Cửa hàng máy in 3D Thủ Đức" ở góc phải trên.
 
 Chạy test (170 test, chạy được cả có và không dữ liệu mẫu):
 
@@ -87,6 +87,8 @@ docker compose run --rm odoo odoo -d test_demo -i print3d_warranty --with-demo -
 Khi chạy bằng Docker, in phiếu ra PDF cần đặt địa chỉ mà trình in trong container vào được. Cổng 8070 chỉ có ở máy chủ, trong container Odoo nghe ở 8069, nên đặt tham số hệ thống `report.url` (Cài đặt > Kỹ thuật > Tham số hệ thống) thành `http://localhost:8069`. Không đặt thì PDF mất bảng và định dạng. Dữ liệu mẫu đã đặt sẵn tham số này.
 
 ## Phân quyền
+
+Module ẩn ứng dụng "Sửa chữa" gốc của Odoo khỏi menu, vì "Bảo hành" đã có màn hình lệnh sửa chữa, báo cáo và sản phẩm cho việc này. Ứng dụng gốc chỉ hiện khi bật chế độ nhà phát triển.
 
 Có hai nhóm trong mục "Bảo hành" của người dùng.
 
@@ -105,6 +107,8 @@ Giá của dòng linh kiện trên báo giá nháp đi theo kết luận. Mỗi 
 - Chỉ thử trên Odoo 19 Community.
 
 ## Dữ liệu mẫu
+
+Máy, đơn bán và lệnh sửa chữa mẫu đứng tên hai tài khoản `nhanvien` và `quanly`. Odoo mẫu kèm nhiều kênh Thảo luận tiếng Anh; khi có dữ liệu mẫu, module giữ một kênh "chung" và lưu trữ các kênh còn lại.
 
 Dữ liệu mẫu nằm trong công ty riêng "Cửa hàng máy in 3D Thủ Đức", tiền đồng, kho riêng, vì công ty mẫu của Odoo là công ty Mỹ dùng USD và đã có bút toán nên không đổi tiền được. Gồm 4 model máy, 13 linh kiện, 30 khách mẫu, khoảng 35 lệnh sửa chữa trải 6 tháng tính lùi từ ngày cài (phần lớn đã xong, vài lệnh đang làm, trễ hẹn, hủy, gửi hãng, đổi máy). Giá máy và linh kiện là giá minh hoạ, không phải giá bán thật. Tên linh kiện và thời hạn từng bộ phận theo chính sách công khai của hãng.
 
