@@ -51,7 +51,8 @@
   }
  },
  "formats": {
-  "1": "0"
+  "1": "0",
+  "2": "0.0"
  },
  "borders": {
   "1": {
@@ -246,13 +247,13 @@
      "size": 150
     },
     "3": {
-     "size": 150
+     "size": 110
     },
     "4": {
      "size": 220
     },
     "5": {
-     "size": 100
+     "size": 160
     },
     "6": {
      "size": 30
@@ -354,6 +355,9 @@
     "D46": "=ODOO.LIST(1,10,\"promised_date\")"
    },
    "styles": {
+    "A24:A33": 5,
+    "E24:E33": 5,
+    "A37:A46": 5,
     "A6": 1,
     "A22": 1,
     "E22": 1,
@@ -514,7 +518,13 @@
        "context": {
         "group_by": []
        },
-       "domain": [],
+       "domain": [
+        [
+         "state",
+         "!=",
+         "cancel"
+        ]
+       ],
        "groupBy": [
         "received_date:month"
        ],
@@ -625,7 +635,9 @@
    "styles": {
     "A1:B1": 8
    },
-   "formats": {},
+   "formats": {
+    "B5": 2
+   },
    "borders": {},
    "conditionalFormats": [],
    "dataValidationRules": [],
@@ -767,6 +779,11 @@
      "fault_type_id",
      "!=",
      false
+    ],
+    [
+     "state",
+     "!=",
+     "cancel"
     ]
    ],
    "id": "5",
@@ -842,7 +859,7 @@
    "id": "6b0a1f3e-5a43-4c9d-9d51-0c6a7b1e2f10",
    "type": "date",
    "label": "Period",
-   "defaultValue": "last_12_months"
+   "defaultValue": "this_year"
   }
  ],
  "lists": {
