@@ -338,6 +338,11 @@ class RepairOrder(models.Model):
             raise AccessError(self.env._('The exchange links are set only by the "Exchange for New Unit" button.'))
 
     def action_validate(self):
+        # chỉ nút "Xác nhận sửa chữa" trên form gửi khoá này; gọi `action_validate` trực tiếp thì không kiểm
+        if self.env.context.get('check_machine_and_customer') and any(
+            not repair.product_id or not repair.partner_id for repair in self
+        ):
+            raise UserError(self.env._('Choose the machine and the customer before confirming the repair.'))
         res = super().action_validate()
         # máy của khách không nằm trong kho cửa hàng nên không có tồn để cảnh báo
         if res is not True and self.lot_id and not self._lot_in_own_stock():
@@ -366,7 +371,7 @@ class RepairOrder(models.Model):
         if any(picking.state == 'done' for picking in self.exchange_picking_ids):
             raise UserError(self.env._(
                 'The machine was already exchanged and an exchange transfer is done, '
-                'so this repair cannot be cancelled.'
+                'so this repair cannot be deleted or cancelled.'
             ))
         if any(repair._has_live_exchange() for repair in self):
             raise UserError(self.env._('Cancel the exchange transfers before cancelling this repair.'))

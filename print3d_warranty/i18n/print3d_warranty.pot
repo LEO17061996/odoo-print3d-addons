@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261203\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 23:24+0000\n"
-"PO-Revision-Date: 2026-12-08 23:24+0000\n"
+"POT-Creation-Date: 2026-12-09 10:06+0000\n"
+"PO-Revision-Date: 2026-12-09 10:06+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -187,6 +187,7 @@ msgstr ""
 #. module: print3d_warranty
 #. odoo-python
 #: code:addons/print3d_warranty/models/repair_order.py:0
+#: model_terms:ir.ui.view,arch_db:print3d_warranty.repair_order_view_form_warranty
 msgid "Choose a fault type before finishing the repair."
 msgstr ""
 
@@ -194,6 +195,12 @@ msgstr ""
 #. odoo-python
 #: code:addons/print3d_warranty/models/repair_order.py:0
 msgid "Choose a refusal reason before going on with a refused repair."
+msgstr ""
+
+#. module: print3d_warranty
+#. odoo-python
+#: code:addons/print3d_warranty/models/repair_order.py:0
+msgid "Choose the machine and the customer before confirming the repair."
 msgstr ""
 
 #. module: print3d_warranty
@@ -438,6 +445,11 @@ msgstr ""
 #. module: print3d_warranty
 #: model:print3d.warranty.accessory,name:print3d_warranty.accessory_filament_spool
 msgid "Filament spool"
+msgstr ""
+
+#. module: print3d_warranty
+#: model_terms:ir.ui.view,arch_db:print3d_warranty.stock_lot_view_list_lookup
+msgid "Finished Repairs"
 msgstr ""
 
 #. module: print3d_warranty
@@ -788,12 +800,8 @@ msgstr ""
 #: model:ir.ui.menu,name:print3d_warranty.warranty_menu_report_repairs
 #: model_terms:ir.ui.view,arch_db:print3d_warranty.repair_order_view_graph_report
 #: model_terms:ir.ui.view,arch_db:print3d_warranty.repair_order_view_pivot_report
+#: model_terms:ir.ui.view,arch_db:print3d_warranty.sale_order_view_form_warranty
 msgid "Repair Orders"
-msgstr ""
-
-#. module: print3d_warranty
-#: model_terms:ir.ui.view,arch_db:print3d_warranty.stock_lot_view_list_lookup
-msgid "Repairs"
 msgstr ""
 
 #. module: print3d_warranty
@@ -877,6 +885,8 @@ msgid "Serial Lookup"
 msgstr ""
 
 #. module: print3d_warranty
+#: model_terms:ir.ui.view,arch_db:print3d_warranty.repair_order_view_form_warranty
+#: model_terms:ir.ui.view,arch_db:print3d_warranty.repair_order_view_search_warranty
 #: model_terms:ir.ui.view,arch_db:print3d_warranty.report_repair_intake_document
 #: model_terms:ir.ui.view,arch_db:print3d_warranty.stock_lot_view_list_lookup
 #: model_terms:ir.ui.view,arch_db:print3d_warranty.stock_lot_view_search_lookup
@@ -886,6 +896,11 @@ msgstr ""
 #. module: print3d_warranty
 #: model_terms:ir.ui.view,arch_db:print3d_warranty.stock_lot_view_list_lookup
 msgid "Serial Numbers"
+msgstr ""
+
+#. module: print3d_warranty
+#: model_terms:ir.ui.view,arch_db:print3d_warranty.product_template_view_search_warranty
+msgid "Serial Tracked or With Warranty"
 msgstr ""
 
 #. module: print3d_warranty
@@ -1011,7 +1026,7 @@ msgstr ""
 #: code:addons/print3d_warranty/models/repair_order.py:0
 msgid ""
 "The machine was already exchanged and an exchange transfer is done, so this "
-"repair cannot be cancelled."
+"repair cannot be deleted or cancelled."
 msgstr ""
 
 #. module: print3d_warranty

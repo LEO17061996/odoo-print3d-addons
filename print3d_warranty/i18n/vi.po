@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261203\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 12:15+0000\n"
-"PO-Revision-Date: 2026-12-08 12:15+0000\n"
+"POT-Creation-Date: 2026-12-09 10:06+0000\n"
+"PO-Revision-Date: 2026-12-09 10:06+0000\n"
 "Last-Translator: Leo <lethanhthuan17061996@gmail.com>\n"
 "Language-Team: Vietnamese\n"
 "Language: vi\n"
@@ -188,6 +188,7 @@ msgstr "Kiểm lại số trên tem máy, hoặc máy chưa được nhập kho 
 #. module: print3d_warranty
 #. odoo-python
 #: code:addons/print3d_warranty/models/repair_order.py:0
+#: model_terms:ir.ui.view,arch_db:print3d_warranty.repair_order_view_form_warranty
 msgid "Choose a fault type before finishing the repair."
 msgstr "Chọn nhóm lỗi trước khi kết thúc sửa chữa."
 
@@ -196,6 +197,12 @@ msgstr "Chọn nhóm lỗi trước khi kết thúc sửa chữa."
 #: code:addons/print3d_warranty/models/repair_order.py:0
 msgid "Choose a refusal reason before going on with a refused repair."
 msgstr "Chọn lý do từ chối trước khi tiếp tục lệnh sửa chữa bị từ chối bảo hành."
+
+#. module: print3d_warranty
+#. odoo-python
+#: code:addons/print3d_warranty/models/repair_order.py:0
+msgid "Choose the machine and the customer before confirming the repair."
+msgstr "Chọn máy và khách trước khi xác nhận sửa chữa."
 
 #. module: print3d_warranty
 #. odoo-python
@@ -440,6 +447,11 @@ msgstr "Nhóm lỗi"
 #: model:print3d.warranty.accessory,name:print3d_warranty.accessory_filament_spool
 msgid "Filament spool"
 msgstr "Cuộn nhựa"
+
+#. module: print3d_warranty
+#: model_terms:ir.ui.view,arch_db:print3d_warranty.stock_lot_view_list_lookup
+msgid "Finished Repairs"
+msgstr "Số lần đã sửa xong"
 
 #. module: print3d_warranty
 #: model:ir.model.fields,field_description:print3d_warranty.field_print3d_warranty_accessory__id
@@ -789,13 +801,9 @@ msgstr "Lệnh sửa chữa"
 #: model:ir.ui.menu,name:print3d_warranty.warranty_menu_report_repairs
 #: model_terms:ir.ui.view,arch_db:print3d_warranty.repair_order_view_graph_report
 #: model_terms:ir.ui.view,arch_db:print3d_warranty.repair_order_view_pivot_report
+#: model_terms:ir.ui.view,arch_db:print3d_warranty.sale_order_view_form_warranty
 msgid "Repair Orders"
 msgstr "Lệnh sửa chữa"
-
-#. module: print3d_warranty
-#: model_terms:ir.ui.view,arch_db:print3d_warranty.stock_lot_view_list_lookup
-msgid "Repairs"
-msgstr "Số lần sửa"
 
 #. module: print3d_warranty
 #: model:ir.actions.act_window,name:print3d_warranty.warranty_report_part_action
@@ -878,6 +886,8 @@ msgid "Serial Lookup"
 msgstr "Tra số sê-ri"
 
 #. module: print3d_warranty
+#: model_terms:ir.ui.view,arch_db:print3d_warranty.repair_order_view_form_warranty
+#: model_terms:ir.ui.view,arch_db:print3d_warranty.repair_order_view_search_warranty
 #: model_terms:ir.ui.view,arch_db:print3d_warranty.report_repair_intake_document
 #: model_terms:ir.ui.view,arch_db:print3d_warranty.stock_lot_view_list_lookup
 #: model_terms:ir.ui.view,arch_db:print3d_warranty.stock_lot_view_search_lookup
@@ -888,6 +898,11 @@ msgstr "Số sê-ri"
 #: model_terms:ir.ui.view,arch_db:print3d_warranty.stock_lot_view_list_lookup
 msgid "Serial Numbers"
 msgstr "Số sê-ri"
+
+#. module: print3d_warranty
+#: model_terms:ir.ui.view,arch_db:print3d_warranty.product_template_view_search_warranty
+msgid "Serial Tracked or With Warranty"
+msgstr "Có số sê-ri hoặc có bảo hành"
 
 #. module: print3d_warranty
 #. odoo-python
@@ -1012,8 +1027,8 @@ msgstr "Lệnh sửa chữa này đã đổi máy và có phiếu kho đã xong,
 #: code:addons/print3d_warranty/models/repair_order.py:0
 msgid ""
 "The machine was already exchanged and an exchange transfer is done, so this "
-"repair cannot be cancelled."
-msgstr "Lệnh sửa chữa này đã đổi máy và có phiếu kho đã xong, nên không hủy được."
+"repair cannot be deleted or cancelled."
+msgstr "Lệnh sửa chữa này đã đổi máy và có phiếu kho đã xong, nên không xoá hay hủy được."
 
 #. module: print3d_warranty
 #. odoo-python
