@@ -148,10 +148,10 @@ class WarrantyDemo(models.AbstractModel):
             messages = self.env['mail.message'].sudo().search([('model', '=', model), ('res_id', 'in', records.ids)])
             messages.filtered(lambda message: message.body == f'<p>{old} được tạo</p>').write({'body': f'<p>{new} được tạo</p>'})
             if model == 'stock.picking':
-                # tin "tạo từ đơn bán": Odoo ghép chữ "This" + tên model + câu cố định, bản dịch ghép lại như sau
+                # tin "tạo từ đơn bán": Odoo ghép "This" + tên model + câu cố định, viết lại thành câu tiếng Việt
                 for message in messages.filtered(lambda message: f'This {old.lower()} has been created from:' in message.body):
                     message.body = message.body.replace(
-                        f'This {old.lower()} has been created from:', f'Đây {new.lower()} đã được tạo ra từ:',
+                        f'This {old.lower()} has been created from:', f'{new} này được tạo từ:',
                     )
 
     def _tidy_discuss(self):
