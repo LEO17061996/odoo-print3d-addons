@@ -88,11 +88,11 @@ Khi chạy bằng Docker, in phiếu ra PDF cần đặt địa chỉ mà trình
 
 ## Phân quyền
 
-Module ẩn ứng dụng "Sửa chữa" gốc của Odoo khỏi menu, vì "Bảo hành" đã có màn hình lệnh sửa chữa, báo cáo và sản phẩm cho việc này. Ứng dụng gốc chỉ hiện khi bật chế độ nhà phát triển.
+Module ẩn ứng dụng "Sửa chữa" gốc của Odoo khỏi menu, vì "Bảo hành" đã có màn hình lệnh sửa chữa, báo cáo và sản phẩm cho việc này. Ứng dụng gốc chỉ hiện khi bật chế độ nhà phát triển. Menu Ứng dụng chỉ hiện với quản trị: Odoo Community liệt kê ở đó cả các app Enterprise, là bản trả phí và chỉ có nút "Nâng cấp".
 
 Có hai nhóm trong mục "Bảo hành" của người dùng.
 
-Nhân viên bảo hành tạo và sửa lệnh sửa chữa, ghi tiếp nhận, chọn nhóm lỗi, chốt kết luận trùng với gợi ý, ghi ngày gửi hãng và mã hồ sơ, xem phiếu kho đổi máy. Nhân viên xem và sửa được mọi báo giá sửa chữa vì người nhận máy và thợ làm chung một phiếu. Nhân viên không thấy menu Báo cáo và Cấu hình.
+Nhân viên bảo hành tạo và sửa lệnh sửa chữa, ghi tiếp nhận, chọn nhóm lỗi, chốt kết luận trùng với gợi ý, ghi ngày gửi hãng và mã hồ sơ, xem phiếu kho đổi máy. Nhân viên xem và sửa được mọi báo giá sửa chữa vì người nhận máy và thợ làm chung một phiếu. Nhân viên không thấy menu Báo cáo và Cấu hình. Nhân viên chỉ xoá được lệnh sửa chữa còn ở trạng thái Mới; lệnh khác thì bấm "Hủy Sửa chữa". Nhân viên không đổi được số sê-ri của máy đã giao.
 
 Quản lý bảo hành làm được mọi việc trên, và chốt kết luận khác gợi ý, thêm phụ kiện, lý do từ chối và nhóm lỗi, sửa thông tin bảo hành của số sê-ri, đổi máy mới, đặt thời hạn bảo hành trên sản phẩm, xem hai báo cáo. Báo cáo linh kiện theo công ty như lệnh sửa chữa.
 
@@ -104,6 +104,7 @@ Giá của dòng linh kiện trên báo giá nháp đi theo kết luận. Mỗi 
 - Ngày trả máy chỉ ghi khi lệnh chuyển sang xong, không sửa tay được. Lệnh đã xong không mở lại được trong `repair` của Odoo 19.
 - Báo cáo linh kiện tính tiền theo dòng báo giá sau chiết khấu, một tiền tệ của công ty; không đối chiếu với hoá đơn hay thanh toán.
 - Một số chữ do `repair` và `stock` của Odoo sinh ra vẫn là tiếng Anh hoặc viết hoa mỗi chữ, ví dụ "Missing required fields" và "Lỗi Truy Cập". Module chỉ dịch chữ của mình.
+- Nút "Xác nhận sửa chữa" trên form chặn lệnh thiếu máy hoặc khách, nhưng gọi `action_validate` qua API thì không chặn, vì bộ test có ca tạo lệnh không khách rồi xác nhận.
 - Chỉ thử trên Odoo 19 Community.
 
 ## Dữ liệu mẫu
