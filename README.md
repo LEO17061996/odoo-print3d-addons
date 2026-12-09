@@ -11,7 +11,7 @@ Cửa hàng bán máy in 3D (FDM và resin) và nhận bảo hành tại quầy.
 Tra cứu và tiếp nhận
 - Hạn bảo hành theo số sê-ri, tính từ ngày giao máy cho khách. Mỗi sản phẩm đặt số tháng bảo hành và số ngày được đổi máy mới; linh kiện có thời hạn riêng.
 - Màn hình "Tra số sê-ri": khách, đơn bán, ngày giao, ngày hết bảo hành, số ngày còn lại, hạn đổi máy.
-- Lệnh sửa chữa có phần tiếp nhận (ngày nhận, nơi nhận, hẹn trả, tem bảo hành, mã lỗi, phụ kiện kèm theo, tình trạng bên ngoài) và in phiếu tiếp nhận ra PDF.
+- Lệnh sửa chữa có phần tiếp nhận (ngày nhận, nơi nhận, hẹn trả, tem bảo hành, mã lỗi, phụ kiện kèm theo, tình trạng bên ngoài) và in phiếu tiếp nhận ra PDF. Danh sách lệnh sửa chữa tìm được theo số sê-ri và xếp theo ngày nhận mới nhất trước; lệnh thiếu máy hoặc khách thì chưa xác nhận được.
 
 Kết luận bảo hành và tiền
 - Hệ thống gợi ý "Bảo hành", "Ngoài bảo hành" hoặc "Từ chối bảo hành" theo hạn của số sê-ri và tem bảo hành. Nhân viên chốt kết luận trùng gợi ý; quản lý được chốt khác gợi ý, kèm lý do từ chối.
@@ -108,7 +108,7 @@ Giá của dòng linh kiện trên báo giá nháp đi theo kết luận. Mỗi 
 
 ## Dữ liệu mẫu
 
-Máy, đơn bán và lệnh sửa chữa mẫu đứng tên hai tài khoản `nhanvien` và `quanly`. Odoo mẫu kèm nhiều kênh Thảo luận tiếng Anh; khi có dữ liệu mẫu, module giữ một kênh "chung" và lưu trữ các kênh còn lại.
+Máy, đơn bán và lệnh sửa chữa mẫu đứng tên hai tài khoản `nhanvien` và `quanly`. Ba tài khoản `nhanvien`, `quanly` và `admin` (đổi tên thành "Quản trị viên") vào thẳng màn Lệnh sửa chữa. Đơn bán máy mang ngày giao máy, báo giá sửa chữa mang ngày nhận máy, báo giá của lệnh đã xong đã thành đơn bán. Odoo mẫu kèm nhiều kênh Thảo luận tiếng Anh; khi có dữ liệu mẫu, module giữ một kênh "chung" chỉ có một tin chào tiếng Việt và lưu trữ các kênh còn lại. Odoo tự thêm lại người dùng mẫu Marc Demo vào kênh mỗi khi nâng cấp module, nên cài mới là cách có kênh sạch.
 
 Dữ liệu mẫu nằm trong công ty riêng "Cửa hàng máy in 3D Thủ Đức", tiền đồng, kho riêng, vì công ty mẫu của Odoo là công ty Mỹ dùng USD và đã có bút toán nên không đổi tiền được. Gồm 4 model máy, 13 linh kiện, 30 khách mẫu, khoảng 35 lệnh sửa chữa trải 6 tháng tính lùi từ ngày cài (phần lớn đã xong, vài lệnh đang làm, trễ hẹn, hủy, gửi hãng, đổi máy). Giá máy và linh kiện là giá minh hoạ, không phải giá bán thật. Tên linh kiện và thời hạn từng bộ phận theo chính sách công khai của hãng.
 
