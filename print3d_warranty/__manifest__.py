@@ -31,4 +31,5 @@
     ],
     'application': True,
     'post_init_hook': '_post_init',
+    'uninstall_hook': '_uninstall',
 }
