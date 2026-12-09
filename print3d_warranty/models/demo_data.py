@@ -55,6 +55,13 @@ class WarrantyDemo(models.AbstractModel):
         manager = self.env.ref('print3d_warranty.user_manager')
         if vietnamese:
             (staff | manager).lang = 'vi_VN'
+        if 'odoobot_state' in self.env['res.users']._fields:
+            # không mở khung chat OdooBot khi hai người dùng mẫu vào lần đầu
+            (staff | manager).sudo().odoobot_state = 'disabled'
+        self.env.ref('base.user_admin').name = 'Quản trị viên'
+        warehouse.repair_type_id.with_context(lang='en_US').name = 'Repair Orders'
+        if vietnamese:
+            warehouse.repair_type_id.with_context(lang='vi_VN').name = 'Lệnh sửa chữa'
         # máy, đơn bán và lệnh sửa chữa mẫu đứng tên hai người dùng mẫu, không phải OdooBot
         as_staff = self.with_user(staff).sudo()
         lots = {}
@@ -70,7 +77,7 @@ class WarrantyDemo(models.AbstractModel):
                 partner = self.env.ref(f'print3d_warranty.{partner_xmlid}')
                 if vietnamese:
                     partner.lang = 'vi_VN'
-                self._deliver(lot, partner, warehouse, staff)
+                self._deliver(lot, partner, warehouse, staff, today - timedelta(days=days_ago))
                 # máy bán trước khi dùng Odoo: lùi ngày giao về quá khứ
                 lot.warranty_start_date = today - timedelta(days=days_ago)
             lots.update({lot.name: lot for lot in product_lots})
@@ -92,13 +99,15 @@ class WarrantyDemo(models.AbstractModel):
             product = self.env.ref(f'print3d_warranty.{xmlid}').product_variant_id
             self._stock(warehouse, product, quantity=quantity)
 
-    def _deliver(self, lot, partner, warehouse, user):
+    def _deliver(self, lot, partner, warehouse, user, day):
         order = self.env['sale.order'].with_user(user).sudo().create({
             'partner_id': partner.id,
             'warehouse_id': warehouse.id,
             'order_line': [Command.create({'product_id': lot.product_id.id})],
         })
         order.action_confirm()
+        # máy bán trước khi dùng Odoo: đơn bán mang ngày giao máy, không phải ngày cài
+        order.date_order = datetime.combine(day, time(3, 0))
         picking = order.picking_ids
         picking.do_unreserve()
         picking.move_ids.write({'move_line_ids': [Command.create({
@@ -123,10 +132,20 @@ class WarrantyDemo(models.AbstractModel):
         general = self.env.ref('mail.channel_all_employees', raise_if_not_found=False)
         if not general:
             return
+        # bỏ tin mẫu tiếng Anh và người mẫu của Odoo, đăng một tin chào bằng tiếng Việt
+        general.message_ids.sudo().unlink()
+        general.channel_member_ids.filtered(
+            lambda member: member.partner_id == self.env.ref('base.partner_demo')
+        ).sudo().unlink()
         self.env['discuss.channel'].search([
             ('channel_type', '=', 'channel'), ('id', '!=', general.id),
         ]).write({'active': False})
         general.write({'name': 'chung', 'description': 'Thông báo chung cho cả cửa hàng.'})
+        manager = self.env.ref('print3d_warranty.user_manager')
+        general.with_user(manager).sudo().message_post(
+            body='Kênh chung của cửa hàng. Lịch trực, máy cần sửa gấp và hàng mới về đăng ở đây.',
+            author_id=manager.partner_id.id, message_type='comment', subtype_xmlid='mail.mt_comment',
+        )
 
     def _create_repairs(self, lots, warehouse, today, staff, manager):
         def ref(xmlid):
@@ -373,3 +392,12 @@ class WarrantyDemo(models.AbstractModel):
         repair(
             'DEMO-S4-0004', 28, 'Khách hỏi giá thay màn LCD rồi không sửa nữa.', [], 'fault_screen',
         ).action_repair_cancel()
+
+        # báo giá mang ngày nhận máy; lệnh đã xong thì báo giá đã được khách đồng ý thành đơn bán
+        for order in self.env['repair.order'].sudo().search([
+            ('company_id', '=', warehouse.company_id.id), ('sale_order_id', '!=', False),
+        ]):
+            quote = order.sale_order_id
+            if order.state == 'done':
+                quote.action_confirm()
+            quote.date_order = datetime.combine(order.received_date, time(3, 0))

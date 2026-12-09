@@ -25,6 +25,7 @@
 
     <record id="base.user_admin" model="res.users">
         <field name="company_id" ref="company_thu_duc"/>
+        <field name="action_id" ref="repair_order_warranty_action"/>
         <field name="tz">Asia/Ho_Chi_Minh</field>
     </record>
 
