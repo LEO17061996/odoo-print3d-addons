@@ -83,6 +83,8 @@ class WarrantyDemo(models.AbstractModel):
                 lot.warranty_start_date = today - timedelta(days=days_ago)
             lots.update({lot.name: lot for lot in product_lots})
         self._create_repairs(lots, warehouse, today, staff, manager)
+        if vietnamese:
+            self._retitle_creation_logs(company)
         self._tidy_discuss()
 
     def _stock(self, warehouse, product, lots=None, quantity=1):
@@ -127,6 +129,17 @@ class WarrantyDemo(models.AbstractModel):
         picking.with_context(skip_sms=True).button_validate()
         if picking.state != 'done':
             raise UserError(f'Demo transfer {picking.name} was not validated.')
+
+    def _retitle_creation_logs(self, company):
+        # tin "được tạo" do Odoo ghi khi bản dịch chưa nạp, nên còn lẫn tên tiếng Anh: viết lại cho bản ghi mẫu
+        for model, old, new in (
+            ('repair.order', 'Repair Order được tạo', 'Lệnh sửa chữa được tạo'),
+            ('stock.lot', 'Lot/Serial được tạo', 'Số sê-ri được tạo'),
+        ):
+            records = self.env[model].search([('company_id', '=', company.id)])
+            self.env['mail.message'].sudo().search([
+                ('model', '=', model), ('res_id', 'in', records.ids), ('body', '=', f'<p>{old}</p>'),
+            ]).write({'body': f'<p>{new}</p>'})
 
     def _tidy_discuss(self):
         # Odoo mẫu kèm các kênh Thảo luận tiếng Anh: giữ một kênh chung, lưu trữ phần còn lại
