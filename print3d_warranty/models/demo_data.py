@@ -75,6 +75,7 @@ class WarrantyDemo(models.AbstractModel):
                 lot.warranty_start_date = today - timedelta(days=days_ago)
             lots.update({lot.name: lot for lot in product_lots})
         self._create_repairs(lots, warehouse, today, staff, manager)
+        self._tidy_discuss()
 
     def _stock(self, warehouse, product, lots=None, quantity=1):
         values = [{'lot_id': lot.id, 'inventory_quantity': 1} for lot in lots] if lots else [
@@ -116,6 +117,16 @@ class WarrantyDemo(models.AbstractModel):
         picking.with_context(skip_sms=True).button_validate()
         if picking.state != 'done':
             raise UserError(f'Demo transfer {picking.name} was not validated.')
+
+    def _tidy_discuss(self):
+        # Odoo mẫu kèm các kênh Thảo luận tiếng Anh: giữ một kênh chung, lưu trữ phần còn lại
+        general = self.env.ref('mail.channel_all_employees', raise_if_not_found=False)
+        if not general:
+            return
+        self.env['discuss.channel'].search([
+            ('channel_type', '=', 'channel'), ('id', '!=', general.id),
+        ]).write({'active': False})
+        general.write({'name': 'chung', 'description': 'Thông báo chung cho cả cửa hàng.'})
 
     def _create_repairs(self, lots, warehouse, today, staff, manager):
         def ref(xmlid):
