@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261203\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 11:16+0000\n"
-"PO-Revision-Date: 2026-12-09 11:16+0000\n"
+"POT-Creation-Date: 2026-12-09 12:45+0000\n"
+"PO-Revision-Date: 2026-12-09 12:45+0000\n"
 "Last-Translator: Leo <lethanhthuan17061996@gmail.com>\n"
 "Language-Team: Vietnamese\n"
 "Language: vi\n"
@@ -930,6 +930,7 @@ msgstr "Lệnh sửa chữa %(repair)s đổi sang máy số sê-ri %(expected)s
 #. module: print3d_warranty
 #: model:ir.model,name:print3d_warranty.model_repair_order
 #: model:ir.model.fields,field_description:print3d_warranty.field_print3d_warranty_part_report__repair_id
+#: model_terms:ir.ui.view,arch_db:print3d_warranty.repair_order_view_search_warranty
 msgid "Repair Order"
 msgstr "Lệnh sửa chữa"
 
@@ -941,6 +942,7 @@ msgstr "Lệnh sửa chữa"
 #: model_terms:ir.ui.view,arch_db:print3d_warranty.repair_order_view_graph_report
 #: model_terms:ir.ui.view,arch_db:print3d_warranty.repair_order_view_pivot_report
 #: model_terms:ir.ui.view,arch_db:print3d_warranty.sale_order_view_form_warranty
+#: model_terms:ir.ui.view,arch_db:print3d_warranty.stock_lot_view_form_warranty
 msgid "Repair Orders"
 msgstr "Lệnh sửa chữa"
 
